@@ -9,3 +9,6 @@ require_once get_stylesheet_directory() . '/inc/top-ten.php';
 
 // Yelp-style directory page: [topten_directory]
 require_once get_stylesheet_directory() . '/inc/topten-directory.php';
+
+// Lets the HivePress Location field accept typed addresses when no map API key is set.
+require_once get_stylesheet_directory() . '/inc/location-fallback.php';
