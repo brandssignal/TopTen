@@ -6,3 +6,6 @@ add_action('wp_enqueue_scripts', function () {
 
 // Top 10 ranking shortcode: [top_ten category="spas"]
 require_once get_stylesheet_directory() . '/inc/top-ten.php';
+
+// TEMPORARY diagnostic: remove when done
+require_once get_stylesheet_directory() . '/inc/topten-debug.php';
