@@ -26,7 +26,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-/* ---------- Cache: results are cached, and refreshed whenever ratings change ---------- */
+/* ---------- Cache: results are cached, and refreshed whenever reviews or listings change ---------- */
 
 function topten_cache_version() {
     return (int) get_option('topten_cache_version', 1);
@@ -51,30 +51,71 @@ add_action('transition_post_status', function ($new_status, $old_status, $post) 
     }
 }, 10, 3);
 
-/* ---------- Ranking ---------- */
+// Any review added, approved, edited or deleted refreshes the ranking.
+add_action('wp_insert_comment', 'topten_flush_cache');
+add_action('edit_comment', 'topten_flush_cache');
+add_action('deleted_comment', 'topten_flush_cache');
+add_action('transition_comment_status', 'topten_flush_cache');
 
-function topten_get_ranked($category, $limit, $min_reviews, $min_count) {
-    $cache_key = 'topten_' . md5(implode('|', [
-        $category, $limit, $min_reviews, $min_count, topten_cache_version(),
-    ]));
+/* ---------- Review data ---------- */
 
-    $cached = get_transient($cache_key);
-    if ($cached !== false) {
-        return $cached;
+/**
+ * Reads ratings straight from approved HivePress reviews
+ * (comment type "hp_review", star value in comment meta "hp_rating"),
+ * and falls back to the listing's own hp_rating / hp_rating_count fields.
+ * Returns [listing_id => ['rating' => float, 'count' => int]].
+ */
+function topten_collect_ratings($listing_ids) {
+    global $wpdb;
+
+    $data = [];
+    if (!$listing_ids) {
+        return $data;
     }
 
+    $ids_sql = implode(',', array_map('intval', $listing_ids));
+
+    $results = $wpdb->get_results(
+        "SELECT c.comment_post_ID AS id,
+                COUNT(*) AS cnt,
+                AVG(CAST(cm.meta_value AS DECIMAL(4,2))) AS avg_rating
+         FROM {$wpdb->comments} c
+         INNER JOIN {$wpdb->commentmeta} cm
+                 ON cm.comment_id = c.comment_ID AND cm.meta_key = 'hp_rating'
+         WHERE c.comment_type = 'hp_review'
+           AND c.comment_approved = '1'
+           AND c.comment_post_ID IN ($ids_sql)
+         GROUP BY c.comment_post_ID"
+    );
+
+    foreach ((array) $results as $r) {
+        if ((int) $r->cnt > 0 && (float) $r->avg_rating > 0) {
+            $data[(int) $r->id] = ['rating' => round((float) $r->avg_rating, 2), 'count' => (int) $r->cnt];
+        }
+    }
+
+    update_meta_cache('post', $listing_ids);
+    foreach ($listing_ids as $id) {
+        if (isset($data[$id])) {
+            continue;
+        }
+        $rating = (float) get_post_meta($id, 'hp_rating', true);
+        $count  = (int) get_post_meta($id, 'hp_rating_count', true);
+        if ($rating > 0 && $count > 0) {
+            $data[$id] = ['rating' => $rating, 'count' => $count];
+        }
+    }
+
+    return $data;
+}
+
+function topten_listing_ids($category) {
     $args = [
         'post_type'      => 'hp_listing',
         'post_status'    => 'publish',
         'posts_per_page' => -1,
         'fields'         => 'ids',
         'no_found_rows'  => true,
-        'meta_query'     => [[
-            'key'     => 'hp_rating_count',
-            'value'   => $min_count,
-            'compare' => '>=',
-            'type'    => 'NUMERIC',
-        ]],
     ];
 
     if ($category !== '') {
@@ -85,29 +126,35 @@ function topten_get_ranked($category, $limit, $min_reviews, $min_count) {
         ]];
     }
 
-    $ids = get_posts($args);
-    if (!$ids) {
-        set_transient($cache_key, [], HOUR_IN_SECONDS);
-        return [];
+    return get_posts($args);
+}
+
+/* ---------- Ranking ---------- */
+
+function topten_get_ranked($category, $limit, $min_reviews, $min_count, $use_cache = true) {
+    $cache_key = 'topten_' . md5(implode('|', [
+        'v2', $category, $limit, $min_reviews, $min_count, topten_cache_version(),
+    ]));
+
+    if ($use_cache) {
+        $cached = get_transient($cache_key);
+        if ($cached !== false) {
+            return $cached;
+        }
     }
 
-    update_meta_cache('post', $ids);
-
+    $ratings       = topten_collect_ratings(topten_listing_ids($category));
     $rows          = [];
     $rating_sum    = 0;
     $reviews_total = 0;
 
-    foreach ($ids as $id) {
-        $rating = (float) get_post_meta($id, 'hp_rating', true);
-        $count  = (int) get_post_meta($id, 'hp_rating_count', true);
-
-        if ($count < 1 || $rating <= 0) {
+    foreach ($ratings as $id => $r) {
+        if ($r['count'] < $min_count) {
             continue;
         }
-
-        $rows[]         = ['id' => $id, 'rating' => $rating, 'count' => $count];
-        $rating_sum    += $rating * $count;
-        $reviews_total += $count;
+        $rows[]         = ['id' => $id, 'rating' => $r['rating'], 'count' => $r['count']];
+        $rating_sum    += $r['rating'] * $r['count'];
+        $reviews_total += $r['count'];
     }
 
     $category_avg = $reviews_total ? $rating_sum / $reviews_total : 0;
@@ -127,9 +174,62 @@ function topten_get_ranked($category, $limit, $min_reviews, $min_count) {
     });
 
     $rows = array_slice($rows, 0, $limit);
-    set_transient($cache_key, $rows, HOUR_IN_SECONDS);
+
+    if ($use_cache) {
+        set_transient($cache_key, $rows, HOUR_IN_SECONDS);
+    }
 
     return $rows;
+}
+
+/* ---------- Debug report (admins only): [top_ten debug="1"] ---------- */
+
+function topten_debug_report($category) {
+    global $wpdb;
+
+    $lines   = [];
+    $lines[] = 'TopTen debug  |  category filter: ' . ($category === '' ? '(all)' : $category);
+    $lines[] = '';
+
+    $all = get_posts([
+        'post_type'      => 'hp_listing',
+        'post_status'    => 'any',
+        'posts_per_page' => 50,
+    ]);
+
+    if (!$all) {
+        $lines[] = 'No hp_listing posts found at all.';
+    }
+
+    foreach ($all as $p) {
+        $terms = wp_get_post_terms($p->ID, 'hp_listing_category', ['fields' => 'slugs']);
+
+        $counts = $wpdb->get_results($wpdb->prepare(
+            "SELECT comment_type, comment_approved, COUNT(*) AS n
+             FROM {$wpdb->comments} WHERE comment_post_ID = %d
+             GROUP BY comment_type, comment_approved",
+            $p->ID
+        ));
+        $comment_summary = [];
+        foreach ((array) $counts as $c) {
+            $type  = $c->comment_type === '' ? 'comment' : $c->comment_type;
+            $state = $c->comment_approved === '1' ? 'approved' : ($c->comment_approved === '0' ? 'pending' : $c->comment_approved);
+            $comment_summary[] = $type . '/' . $state . ': ' . $c->n;
+        }
+
+        $lines[] = sprintf('#%d  "%s"', $p->ID, $p->post_title);
+        $lines[] = '   status: ' . $p->post_status
+            . '   categories: ' . (is_wp_error($terms) || !$terms ? '(none)' : implode(', ', $terms));
+        $lines[] = '   meta hp_rating: ' . var_export(get_post_meta($p->ID, 'hp_rating', true), true)
+            . '   hp_rating_count: ' . var_export(get_post_meta($p->ID, 'hp_rating_count', true), true);
+        $lines[] = '   comments: ' . ($comment_summary ? implode(' | ', $comment_summary) : '(none)');
+        $lines[] = '';
+    }
+
+    $lines[] = 'Ranked result (no cache): ' . count(topten_get_ranked($category, 50, 5, 1, false)) . ' listing(s)';
+
+    return '<pre dir="ltr" style="white-space:pre-wrap;text-align:left;font-size:12px;line-height:1.5;background:#f6f7f9;padding:1rem;border-radius:8px">'
+        . esc_html(implode("\n", $lines)) . '</pre>';
 }
 
 /* ---------- Styles (printed once per page) ---------- */
@@ -195,7 +295,12 @@ add_shortcode('top_ten', function ($atts) {
         'title'       => '',
         'price_field' => 'price',
         'currency'    => '$',
+        'debug'       => '',
     ], $atts, 'top_ten');
+
+    if ($a['debug'] !== '' && current_user_can('manage_options')) {
+        return topten_debug_report(sanitize_text_field($a['category']));
+    }
 
     $rows = topten_get_ranked(
         sanitize_text_field($a['category']),
