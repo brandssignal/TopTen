@@ -195,6 +195,19 @@ function topten_get_ranked($category, $limit, $min_reviews, $min_count, $use_cac
     return $rows;
 }
 
+/* ---------- Bubble rating (shared with the directory page) ---------- */
+
+/** Five rating bubbles, filled to the nearest half. */
+function topten_bubbles($rating, $count = 1) {
+    $rating = max(0, min(5, round((float) $rating * 2) / 2));
+    $label  = $count > 0 ? sprintf(__('Rated %s out of 5', 'topten'), number_format_i18n($rating, 1)) : __('No reviews yet', 'topten');
+    $out    = '<span class="tt-bubbles" role="img" aria-label="' . esc_attr($label) . '">';
+    for ($i = 0; $i < 5; $i++) {
+        $out .= '<span style="--f:' . (int) (max(0, min(1, $rating - $i)) * 100) . '%"></span>';
+    }
+    return $out . '</span>';
+}
+
 /* ---------- Debug report (admins only): [top_ten debug="1"] ---------- */
 
 function topten_debug_report($category) {
@@ -255,22 +268,23 @@ function topten_print_styles() {
     $printed = true;
     ?>
     <style>
-    .topten{--tt-accent:#4f46e5;--tt-star:#f5b301;--tt-muted:#6b7280;--tt-line:#e5e7eb;--tt-card:#fff;margin-block:2rem}
-    .topten__title{margin-block-end:1.25rem}
-    .topten__list{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
-    .topten__card{display:grid;grid-template-columns:184px minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding:1.25rem;background:var(--tt-card);border:1px solid var(--tt-line);border-radius:16px;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:box-shadow .2s,border-color .2s}
-    .topten__card:hover{border-color:#d1d5db;box-shadow:0 6px 20px rgba(17,24,39,.08)}
-    .topten__media{position:relative;display:block;width:184px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#f3f4f6}
-    .topten__media img{display:block;width:100%;height:100%;object-fit:cover}
-    .topten__rank{position:absolute;inset-block-start:10px;inset-inline-start:10px;min-width:34px;height:34px;padding:0 8px;display:grid;place-items:center;border-radius:999px;background:rgba(17,24,39,.78);color:#fff;font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums}
-    .topten__card:nth-child(-n+3) .topten__rank{background:var(--tt-star);color:#111827}
-    .topten__featured{position:absolute;inset-block-end:10px;inset-inline-start:10px;padding:3px 10px;border-radius:999px;background:var(--tt-accent);color:#fff;font-size:.75rem;font-weight:600}
+    .topten{--tt-ink:#1a1a1a;--tt-muted:#5c5c5c;--tt-line:#e0e0e0;--tt-mint:#34e0a1;--tt-green:#00aa6c;margin-block:2rem;color:var(--tt-ink)}
+    .topten__title{font-size:clamp(1.5rem,2.5vw,2rem);font-weight:800;letter-spacing:-.02em;margin-block-end:1.25rem}
+    .topten__list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+    .topten__card{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding:.85rem;background:#fff;border:1px solid var(--tt-line);border-radius:14px;transition:box-shadow .2s,border-color .2s}
+    .topten__card:hover{border-color:transparent;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+    .topten__media{position:relative;display:block;width:200px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#f2f2f2}
+    .topten__media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+    .topten__card:hover .topten__media img{transform:scale(1.05)}
+    .topten__rank{position:absolute;inset-block-start:10px;inset-inline-start:10px;min-width:32px;height:32px;padding:0 8px;display:grid;place-items:center;border-radius:999px;background:var(--tt-ink);color:#fff;font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+    .topten__card:nth-child(-n+3) .topten__rank{background:var(--tt-mint);color:var(--tt-ink)}
+    .topten__featured{position:absolute;inset-block-end:10px;inset-inline-start:10px;padding:3px 10px;border-radius:999px;background:#fff;color:var(--tt-ink);font-size:.75rem;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.15)}
     .topten__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .9rem;margin-block-end:.4rem}
-    .topten__name{font-size:1.2rem;line-height:1.3;font-weight:700;margin:0}
+    .topten__name{font-size:1.2rem;line-height:1.3;font-weight:800;margin:0}
     .topten__name a{color:inherit;text-decoration:none}
-    .topten__name a:hover,.topten__name a:focus-visible{color:var(--tt-accent)}
-    .topten__cat{display:inline-flex;align-items:center;gap:.3rem;color:var(--tt-accent);font-size:.9rem;text-decoration:none}
-    .topten__cat:hover{text-decoration:underline}
+    .topten__name a:hover,.topten__name a:focus-visible{text-decoration:underline}
+    .topten__cat{display:inline-flex;align-items:center;gap:.3rem;color:var(--tt-muted);font-size:.9rem;text-decoration:none}
+    .topten__cat:hover{color:var(--tt-ink);text-decoration:underline}
     .topten__cat svg{width:14px;height:14px}
     .topten__desc{margin:0 0 .6rem;color:var(--tt-muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
     .topten__meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;font-size:.9rem;color:var(--tt-muted)}
@@ -279,20 +293,21 @@ function topten_print_styles() {
     .topten__loc{display:inline-flex;align-items:center;gap:.3rem}
     .topten__loc svg{width:14px;height:14px}
     .topten__rating{display:inline-flex;align-items:center;gap:.4rem}
-    .topten__stars{position:relative;display:inline-block;line-height:1;letter-spacing:2px;color:#d1d5db}
-    .topten__stars::before{content:"\2605\2605\2605\2605\2605"}
-    .topten__stars::after{content:"\2605\2605\2605\2605\2605";position:absolute;inset-block-start:0;inset-inline-start:0;width:var(--tt-fill);overflow:hidden;white-space:nowrap;color:var(--tt-star)}
-    .topten__score{font-weight:700;color:#111827}
+    .topten__score{font-weight:800;color:var(--tt-ink)}
     .topten__price{text-align:end;white-space:nowrap}
     .topten__price small{display:block;color:var(--tt-muted);font-size:.85rem}
-    .topten__price strong{font-size:1.2rem;color:#111827}
+    .topten__price strong{font-size:1.25rem;color:var(--tt-ink)}
     .topten__empty{color:var(--tt-muted)}
+    .tt-bubbles{display:inline-flex;gap:3px;vertical-align:middle}
+    .tt-bubbles span{width:14px;height:14px;border-radius:50%;border:1.5px solid #00aa6c;background:linear-gradient(to right,#00aa6c var(--f),transparent 0)}
+    .rtl .tt-bubbles span,[dir="rtl"] .tt-bubbles span{background:linear-gradient(to left,#00aa6c var(--f),transparent 0)}
     @media (max-width:720px){
       .topten__card{grid-template-columns:1fr;gap:1rem}
       .topten__media{width:100%;aspect-ratio:16/9}
       .topten__price{text-align:start}
       .topten__desc{-webkit-line-clamp:2}
     }
+    @media (prefers-reduced-motion:reduce){.topten *{transition:none!important}}
     </style>
     <?php
 }
@@ -341,7 +356,6 @@ add_shortcode('top_ten', function ($atts) {
                 <?php foreach ($rows as $i => $row) :
                     $id       = $row['id'];
                     $url      = get_permalink($id);
-                    $fill     = round($row['rating'] / 5 * 100, 1);
                     $featured = (bool) get_post_meta($id, 'hp_featured', true);
                     $location = get_post_meta($id, 'hp_location', true);
                     $price    = get_post_meta($id, $price_key, true);
@@ -392,12 +406,9 @@ add_shortcode('top_ten', function ($atts) {
                                 <?php endif; ?>
 
                                 <span class="topten__rating">
-                                    <span class="topten__stars"
-                                          style="--tt-fill: <?php echo esc_attr($fill); ?>%"
-                                          role="img"
-                                          aria-label="<?php echo esc_attr(sprintf('Rated %s out of 5', number_format_i18n($row['rating'], 1))); ?>"></span>
+                                    <?php echo topten_bubbles($row['rating'], $row['count']); ?>
                                     <span class="topten__score"><?php echo esc_html(number_format_i18n($row['rating'], 1)); ?></span>
-                                    <span>(<?php echo esc_html(number_format_i18n($row['count'])); ?>)</span>
+                                    <span><?php echo esc_html(sprintf(_n('%s review', '%s reviews', $row['count'], 'topten'), number_format_i18n($row['count']))); ?></span>
                                 </span>
                             </div>
                         </div>
