@@ -5,6 +5,7 @@
  * ranked horizontal results with bubble ratings, a map, and a "why trust us" section.
  * The hero, carousel and trust sections show in full only before the visitor searches or filters.
  * The site header, menu and footer come from the WordPress theme.
+ * Map pins use the listing's HivePress coordinates, or its address geocoded once with OpenStreetMap.
  *
  * Usage:
  *   [topten_directory]
@@ -233,14 +234,141 @@ function ttd_listing($id, $price_key) {
         'title'    => get_the_title($id),
         'image'    => has_post_thumbnail($id) ? get_the_post_thumbnail($id, 'medium_large', ['loading' => 'lazy', 'alt' => '']) : '',
         'location' => (string) get_post_meta($id, 'hp_location', true),
-        'lat'      => get_post_meta($id, 'hp_latitude', true),
-        'lng'      => get_post_meta($id, 'hp_longitude', true),
         'price'    => get_post_meta($id, $price_key, true),
         'desc'     => wp_trim_words($content, 30, '…'),
         'terms'    => is_wp_error($terms) ? [] : $terms,
         'vendor'   => ($vendor_id && get_post_type($vendor_id) === 'hp_vendor') ? get_the_title($vendor_id) : '',
     ];
 }
+
+/* ---------- Locations ---------- */
+
+/**
+ * Places visitors can pick from: the parts of every listing address ("Dubai Marina", "Dubai"),
+ * plus HivePress regions when the Geolocation extension creates them. Most used first.
+ */
+function ttd_locations($limit = 60) {
+    $cache_key = 'ttd_locations_' . topten_cache_version();
+    $cached    = get_transient($cache_key);
+    if ($cached !== false) {
+        return array_slice($cached, 0, $limit);
+    }
+
+    global $wpdb;
+    $addresses = $wpdb->get_col(
+        "SELECT pm.meta_value FROM {$wpdb->postmeta} pm
+         INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+         WHERE pm.meta_key = 'hp_location' AND pm.meta_value <> ''
+           AND p.post_type = 'hp_listing' AND p.post_status = 'publish'"
+    );
+
+    $counts = [];
+    foreach ((array) $addresses as $address) {
+        foreach (array_unique(array_map('trim', explode(',', $address))) as $part) {
+            // Skip street numbers, postcodes and other fragments that aren't place names.
+            if (mb_strlen($part) < 2 || preg_match('/\d/', $part)) {
+                continue;
+            }
+            $counts[$part] = (isset($counts[$part]) ? $counts[$part] : 0) + 1;
+        }
+    }
+
+    if (taxonomy_exists('hp_listing_region')) {
+        $regions = get_terms(['taxonomy' => 'hp_listing_region', 'hide_empty' => true]);
+        foreach (is_wp_error($regions) ? [] : $regions as $region) {
+            $counts[$region->name] = max(isset($counts[$region->name]) ? $counts[$region->name] : 0, (int) $region->count);
+        }
+    }
+
+    arsort($counts);
+    $places = array_slice(array_keys($counts), 0, 200);
+    set_transient($cache_key, $places, DAY_IN_SECONDS);
+
+    return array_slice($places, 0, $limit);
+}
+
+/* ---------- Map coordinates ---------- */
+
+/**
+ * Looks up an address with OpenStreetMap Nominatim. Returns [lat, lng] or null.
+ */
+function ttd_geocode($address) {
+    static $last = 0.0;
+    $wait = $last + 1.0 - microtime(true);
+    if ($wait > 0) {
+        usleep((int) ($wait * 1000000));  // Nominatim allows one request a second
+    }
+    $last = microtime(true);
+
+    $response = wp_remote_get(add_query_arg([
+        'format' => 'json',
+        'limit'  => 1,
+        'q'      => rawurlencode($address),
+    ], 'https://nominatim.openstreetmap.org/search'), [
+        'timeout' => 5,
+        'headers' => [
+            'User-Agent'      => 'TopTen directory (' . home_url('/') . ')',
+            'Accept-Language' => get_locale() ? str_replace('_', '-', get_locale()) : 'en',
+        ],
+    ]);
+    if (is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200) {
+        return null;
+    }
+    $data = json_decode(wp_remote_retrieve_body($response), true);
+    if (empty($data[0]['lat']) || empty($data[0]['lon'])) {
+        return null;
+    }
+    return [(float) $data[0]['lat'], (float) $data[0]['lon']];
+}
+
+/**
+ * Map position for a listing: its HivePress coordinates, or its address geocoded once and saved.
+ * $allow_lookup = false only reads what is saved; $looked_up tells whether an address lookup ran.
+ * Failed lookups are retried after a day.
+ */
+function ttd_coords($id, $allow_lookup = true, &$looked_up = false) {
+    $looked_up = false;
+    $lat = get_post_meta($id, 'hp_latitude', true);
+    $lng = get_post_meta($id, 'hp_longitude', true);
+    if (is_numeric($lat) && is_numeric($lng) && ((float) $lat || (float) $lng)) {
+        return [(float) $lat, (float) $lng];
+    }
+
+    $address = trim((string) get_post_meta($id, 'hp_location', true));
+    if ($address === '') {
+        return null;
+    }
+
+    $saved = get_post_meta($id, '_ttd_geo', true);
+    if (is_array($saved) && isset($saved['key']) && $saved['key'] === md5($address)) {
+        if (isset($saved['lat'], $saved['lng'])) {
+            return [(float) $saved['lat'], (float) $saved['lng']];
+        }
+        if (isset($saved['time']) && $saved['time'] > time() - DAY_IN_SECONDS) {
+            return null;
+        }
+    }
+
+    if (!$allow_lookup) {
+        return null;
+    }
+
+    $looked_up = true;
+    $point     = ttd_geocode($address);
+    update_post_meta($id, '_ttd_geo', $point
+        ? ['key' => md5($address), 'lat' => $point[0], 'lng' => $point[1]]
+        : ['key' => md5($address), 'time' => time()]);
+
+    return $point;
+}
+
+// Geocode a listing as soon as it is saved, so the map is ready before anyone visits.
+add_action('save_post_hp_listing', function ($id, $post) {
+    if (wp_is_post_revision($id) || $post->post_status !== 'publish') {
+        return;
+    }
+    ttd_coords($id);
+}, 20, 2);
 
 /* ---------- Assets ---------- */
 
@@ -644,25 +772,33 @@ add_shortcode('topten_directory', function ($atts) {
     $clear_url      = add_query_arg(urlencode_deep(array_filter(['tt_q' => $f['q'], 'tt_loc' => $f['loc'], 'tt_cat' => $all_cats])), $base);
     $submit_url     = home_url('/submit-listing/');
 
-    $points = [];
-    $cards  = [];
+    $points  = [];
+    $cards   = [];
+    $lookups = 3;  // new address lookups per page view; the rest are done on later views
     foreach ($shown as $i => $row) {
         $data         = ttd_listing($row['id'], $price_key);
         $data['row']  = $row;
         $data['rank'] = $offset + $i + 1;
         $cards[]      = $data;
-        if (is_numeric($data['lat']) && is_numeric($data['lng'])) {
+        if (!$with_map) {
+            continue;
+        }
+        $coords = ttd_coords($row['id'], $lookups > 0, $looked_up);
+        $lookups -= (int) $looked_up;
+        if ($coords) {
             $points[] = [
                 'id'       => $row['id'],
                 'n'        => $data['rank'],
-                'lat'      => (float) $data['lat'],
-                'lng'      => (float) $data['lng'],
+                'lat'      => $coords[0],
+                'lng'      => $coords[1],
                 'title'    => $data['title'],
                 'url'      => $data['url'],
                 'featured' => $row['featured'],
             ];
         }
     }
+
+    $places = ttd_locations();
 
     ttd_enqueue($with_map);
 
@@ -702,7 +838,14 @@ add_shortcode('topten_directory', function ($atts) {
                         <div class="ttd-search__field">
                             <?php echo ttd_icon('pin'); ?>
                             <label class="screen-reader-text" for="ttd-loc"><?php esc_html_e('Location', 'topten'); ?></label>
-                            <input id="ttd-loc" type="text" name="tt_loc" value="<?php echo esc_attr($f['loc']); ?>" placeholder="<?php echo esc_attr($a['city'] !== '' ? $a['city'] : __('City or area', 'topten')); ?>">
+                            <input id="ttd-loc" type="text" name="tt_loc" list="ttd-places" autocomplete="off" value="<?php echo esc_attr($f['loc']); ?>" placeholder="<?php echo esc_attr($a['city'] !== '' ? $a['city'] : __('City or area', 'topten')); ?>">
+                            <?php if ($places) : ?>
+                                <datalist id="ttd-places">
+                                    <?php foreach ($places as $place) : ?>
+                                        <option value="<?php echo esc_attr($place); ?>"></option>
+                                    <?php endforeach; ?>
+                                </datalist>
+                            <?php endif; ?>
                         </div>
                         <?php if ($f['cat'] !== '') : ?>
                             <input type="hidden" name="tt_cat" value="<?php echo esc_attr($f['cat']); ?>">
@@ -787,6 +930,23 @@ add_shortcode('topten_directory', function ($atts) {
                             <label class="ttd-check"><input class="ttd-autosubmit" type="checkbox" name="tt_featured" value="1" <?php checked($f['featured']); ?>> <?php esc_html_e('Featured', 'topten'); ?></label>
                             <noscript><button class="ttd-btn" type="submit"><?php esc_html_e('Apply', 'topten'); ?></button></noscript>
                         </form>
+
+                        <?php if ($places || $f['loc'] !== '') : ?>
+                            <div class="ttd-group">
+                                <h3><?php esc_html_e('Location', 'topten'); ?></h3>
+                                <div class="ttd-chips">
+                                    <?php if ($f['loc'] !== '') : ?>
+                                        <a class="ttd-chip is-on" href="<?php echo esc_url(ttd_url($base, ['tt_loc' => null])); ?>" aria-label="<?php echo esc_attr(sprintf(__('Remove location %s', 'topten'), $f['loc'])); ?>"><?php echo esc_html($f['loc']); ?> &times;</a>
+                                    <?php endif; ?>
+                                    <?php foreach (array_slice($places, 0, 10) as $place) :
+                                        if (strcasecmp($place, $f['loc']) === 0) {
+                                            continue;
+                                        } ?>
+                                        <a class="ttd-chip" href="<?php echo esc_url(ttd_url($base, ['tt_loc' => $place])); ?>"><?php echo esc_html($place); ?></a>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                        <?php endif; ?>
 
                         <?php if ($chip_terms) : ?>
                             <div class="ttd-group">
