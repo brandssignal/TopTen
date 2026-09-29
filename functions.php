@@ -12,3 +12,6 @@ require_once get_stylesheet_directory() . '/inc/topten-directory.php';
 
 // Lets the HivePress Location field accept typed addresses when no map API key is set.
 require_once get_stylesheet_directory() . '/inc/location-fallback.php';
+
+// "Pick on map" button that fills the listing Location and coordinates.
+require_once get_stylesheet_directory() . '/inc/location-picker.php';
