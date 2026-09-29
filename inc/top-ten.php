@@ -10,7 +10,8 @@
  * limit       How many businesses to show (default 10, max 50).
  * min_reviews Weight "m" in the formula. Higher = businesses need more reviews
  *             before they can outrank well-established ones (default 5).
- * min_count   Minimum reviews a business needs to appear at all (default 1).
+ * min_count   Minimum reviews a business needs to appear (default 0 = show all;
+ *             listings without reviews are listed after reviewed ones).
  * title       Optional heading above the list.
  * price_field HivePress attribute name holding the price (default "price").
  *             Shown only if the listing has a value.
@@ -133,7 +134,7 @@ function topten_listing_ids($category) {
 
 function topten_get_ranked($category, $limit, $min_reviews, $min_count, $use_cache = true) {
     $cache_key = 'topten_' . md5(implode('|', [
-        'v2', $category, $limit, $min_reviews, $min_count, topten_cache_version(),
+        'v3', $category, $limit, $min_reviews, $min_count, topten_cache_version(),
     ]));
 
     if ($use_cache) {
@@ -143,34 +144,46 @@ function topten_get_ranked($category, $limit, $min_reviews, $min_count, $use_cac
         }
     }
 
-    $ratings       = topten_collect_ratings(topten_listing_ids($category));
+    $ids           = topten_listing_ids($category);
+    $ratings       = topten_collect_ratings($ids);
     $rows          = [];
     $rating_sum    = 0;
     $reviews_total = 0;
 
-    foreach ($ratings as $id => $r) {
+    foreach ($ids as $id) {
+        $r = isset($ratings[$id]) ? $ratings[$id] : ['rating' => 0, 'count' => 0];
         if ($r['count'] < $min_count) {
             continue;
         }
-        $rows[]         = ['id' => $id, 'rating' => $r['rating'], 'count' => $r['count']];
-        $rating_sum    += $r['rating'] * $r['count'];
-        $reviews_total += $r['count'];
+        $rows[] = [
+            'id'       => $id,
+            'rating'   => $r['rating'],
+            'count'    => $r['count'],
+            'featured' => (bool) get_post_meta($id, 'hp_featured', true),
+            'date'     => get_post_time('U', true, $id),
+        ];
+        if ($r['count'] > 0) {
+            $rating_sum    += $r['rating'] * $r['count'];
+            $reviews_total += $r['count'];
+        }
     }
 
     $category_avg = $reviews_total ? $rating_sum / $reviews_total : 0;
     $m            = max(0, $min_reviews);
 
     foreach ($rows as &$row) {
-        $v            = $row['count'];
-        $row['score'] = ($v / ($v + $m)) * $row['rating'] + ($m / ($v + $m)) * $category_avg;
+        $v = $row['count'];
+        // Reviewed listings get the weighted score; listings without reviews go below them.
+        $row['score'] = $v > 0
+            ? ($v / ($v + $m)) * $row['rating'] + ($m / ($v + $m)) * $category_avg
+            : -1;
     }
     unset($row);
 
+    // Order: score, then featured first, then more reviews, then newest.
     usort($rows, function ($a, $b) {
-        if ($a['score'] === $b['score']) {
-            return $b['count'] <=> $a['count'];
-        }
-        return $b['score'] <=> $a['score'];
+        return [$b['score'], (int) $b['featured'], $b['count'], $b['date']]
+           <=> [$a['score'], (int) $a['featured'], $a['count'], $a['date']];
     });
 
     $rows = array_slice($rows, 0, $limit);
@@ -226,7 +239,7 @@ function topten_debug_report($category) {
         $lines[] = '';
     }
 
-    $lines[] = 'Ranked result (no cache): ' . count(topten_get_ranked($category, 50, 5, 1, false)) . ' listing(s)';
+    $lines[] = 'Ranked result (no cache): ' . count(topten_get_ranked($category, 50, 5, 0, false)) . ' listing(s)';
 
     return '<pre dir="ltr" style="white-space:pre-wrap;text-align:left;font-size:12px;line-height:1.5;background:#f6f7f9;padding:1rem;border-radius:8px">'
         . esc_html(implode("\n", $lines)) . '</pre>';
@@ -291,7 +304,7 @@ add_shortcode('top_ten', function ($atts) {
         'category'    => '',
         'limit'       => 10,
         'min_reviews' => 5,
-        'min_count'   => 1,
+        'min_count'   => 0,
         'title'       => '',
         'price_field' => 'price',
         'currency'    => '$',
@@ -306,7 +319,7 @@ add_shortcode('top_ten', function ($atts) {
         sanitize_text_field($a['category']),
         max(1, min(50, (int) $a['limit'])),
         max(0, (int) $a['min_reviews']),
-        max(1, (int) $a['min_count'])
+        max(0, (int) $a['min_count'])
     );
 
     $price_key = 'hp_' . sanitize_key($a['price_field']);
@@ -322,7 +335,7 @@ add_shortcode('top_ten', function ($atts) {
         <?php endif; ?>
 
         <?php if (!$rows) : ?>
-            <p class="topten__empty">No rated businesses here yet. The ranking appears as soon as listings in this category receive reviews.</p>
+            <p class="topten__empty">No businesses in this category yet. Add a listing to start the ranking.</p>
         <?php else : ?>
             <ol class="topten__list">
                 <?php foreach ($rows as $i => $row) :
