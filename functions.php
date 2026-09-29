@@ -6,3 +6,6 @@ add_action('wp_enqueue_scripts', function () {
 
 // Top 10 ranking shortcode: [top_ten category="salons-spas"]
 require_once get_stylesheet_directory() . '/inc/top-ten.php';
+
+// Yelp-style directory page: [topten_directory]
+require_once get_stylesheet_directory() . '/inc/topten-directory.php';
