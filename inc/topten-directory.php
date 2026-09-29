@@ -5,7 +5,7 @@
  * ranked horizontal results with bubble ratings, a map, and a "why trust us" section.
  * The hero, carousel and trust sections show in full only before the visitor searches or filters.
  * The site header, menu and footer come from the WordPress theme.
- * Map pins use the listing's HivePress coordinates, or its address geocoded once with OpenStreetMap.
+ * Map pins use the listing's coordinates, or its address geocoded once with OpenStreetMap.
  *
  * Usage:
  *   [topten_directory]
@@ -328,10 +328,13 @@ function ttd_geocode($address) {
  */
 function ttd_coords($id, $allow_lookup = true, &$looked_up = false) {
     $looked_up = false;
-    $lat = get_post_meta($id, 'hp_latitude', true);
-    $lng = get_post_meta($id, 'hp_longitude', true);
-    if (is_numeric($lat) && is_numeric($lng) && ((float) $lat || (float) $lng)) {
-        return [(float) $lat, (float) $lng];
+    // HivePress coordinates, then custom "lat"/"long" listing attributes.
+    foreach ([['hp_latitude', 'hp_longitude'], ['hp_lat', 'hp_long']] as $keys) {
+        $lat = get_post_meta($id, $keys[0], true);
+        $lng = get_post_meta($id, $keys[1], true);
+        if (is_numeric($lat) && is_numeric($lng) && ((float) $lat || (float) $lng)) {
+            return [(float) $lat, (float) $lng];
+        }
     }
 
     $address = trim((string) get_post_meta($id, 'hp_location', true));
