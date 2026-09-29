@@ -17,6 +17,8 @@
  *   center       "lat,lng" for the map when no listing has coordinates.
  *   price_field  HivePress attribute holding the price (default "price").
  *   currency     Symbol before the price (default "$").
+ *   fullwidth    "yes" (default) stretches the page edge to edge, even inside a boxed
+ *                container. "no" keeps it inside the container.
  *
  * Requires inc/top-ten.php (uses topten_collect_ratings()).
  */
@@ -259,31 +261,34 @@ function ttd_print_styles() {
     $done = true;
     ?>
     <style>
-    .ttd{--ttd-accent:#4338ca;--ttd-accent-soft:#eef2ff;--ttd-star:#f5a300;--ttd-ink:#111827;--ttd-muted:#6b7280;--ttd-line:#e5e7eb;--ttd-bg:#fff;color:var(--ttd-ink);background:var(--ttd-bg);width:100%;max-width:100%;overflow-x:clip}
+    body{overflow-x:clip}
+    .ttd{--ttd-accent:#4338ca;--ttd-accent-soft:#eef2ff;--ttd-star:#f5a300;--ttd-ink:#111827;--ttd-muted:#6b7280;--ttd-line:#e5e7eb;--ttd-bg:#f8f9fb;
+         container:ttd/inline-size;color:var(--ttd-ink);background:var(--ttd-bg)}
+    .ttd--bleed{width:100vw;max-width:100vw;margin-inline:calc(50% - 50vw)}
     .ttd *{box-sizing:border-box}
     .ttd a{color:inherit}
     .ttd .ttd-i{width:1.1em;height:1.1em;flex:none}
     .ttd :focus-visible{outline:2px solid var(--ttd-accent);outline-offset:2px}
 
     /* Header */
-    .ttd-top{display:flex;align-items:center;gap:1.5rem;padding:1rem clamp(1rem,3vw,2.5rem)}
+    .ttd-top{display:flex;align-items:center;gap:1.5rem;padding:1rem clamp(1rem,2.5vw,2rem);background:#fff}
     .ttd-logo{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
     .ttd-logo img{max-height:44px;width:auto;display:block}
-    .ttd-search{flex:1;max-width:760px;display:flex;align-items:stretch;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(17,24,39,.14),0 0 0 1px rgba(17,24,39,.05)}
-    .ttd-search input{flex:1;min-width:0;border:0;background:transparent;padding:.85rem 1rem;font:inherit;font-size:1rem;color:var(--ttd-ink)}
+    .ttd-search{flex:1;max-width:760px;display:flex;align-items:stretch;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(17,24,39,.14),0 0 0 1px rgba(17,24,39,.06)}
+    .ttd-search input{flex:1;min-width:0;border:0!important;background:transparent;padding:.85rem 1rem;font:inherit;font-size:1rem;color:var(--ttd-ink);box-shadow:none!important}
     .ttd-search input:focus{outline:none}
-    .ttd-search__loc{border-inline-start:1px solid var(--ttd-line)!important}
+    .ttd-search .ttd-search__loc{border-inline-start:1px solid var(--ttd-line)!important}
     .ttd-search button{border:0;background:var(--ttd-accent);color:#fff;padding:0 1.25rem;border-start-end-radius:10px;border-end-end-radius:10px;cursor:pointer;display:grid;place-items:center}
     .ttd-search button .ttd-i{width:1.35rem;height:1.35rem}
     .ttd-account{display:flex;align-items:center;gap:.75rem;margin-inline-start:auto;white-space:nowrap}
     .ttd-account a{text-decoration:none;font-weight:600}
-    .ttd-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.6rem 1.1rem;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--ttd-line);background:#fff;cursor:pointer;font:inherit;font-weight:600}
+    .ttd-btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.6rem 1.1rem;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;border:1px solid var(--ttd-line);background:#fff;cursor:pointer;white-space:nowrap}
     .ttd-btn:hover{border-color:#cbd5e1}
     .ttd-btn--primary{background:var(--ttd-accent);border-color:var(--ttd-accent);color:#fff!important}
-    .ttd-btn--primary:hover{filter:brightness(1.08)}
+    .ttd-btn--primary:hover{filter:brightness(1.1)}
 
     /* Category menu */
-    .ttd-cats{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;padding:0 clamp(1rem,3vw,2.5rem) .9rem;border-block-end:1px solid var(--ttd-line)}
+    .ttd-cats{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;padding:0 clamp(1rem,2.5vw,2rem) .9rem;background:#fff;border-block-end:1px solid var(--ttd-line)}
     .ttd-cats__item{position:relative}
     .ttd-cats__item>a{display:inline-flex;align-items:center;gap:.3rem;padding:.35rem 0;text-decoration:none;font-weight:500}
     .ttd-cats__item>a:hover,.ttd-cats__item.is-current>a{color:var(--ttd-accent)}
@@ -292,77 +297,83 @@ function ttd_print_styles() {
     .ttd-cats__menu a{display:block;padding:.5rem .75rem;border-radius:6px;text-decoration:none}
     .ttd-cats__menu a:hover{background:var(--ttd-accent-soft)}
 
-    /* Layout */
-    .ttd-layout{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(320px,36%);grid-template-areas:"side main map";align-items:start}
-    .ttd--nomap .ttd-layout{grid-template-columns:250px minmax(0,1fr);grid-template-areas:"side main"}
-    .ttd-side{grid-area:side;padding:1.75rem clamp(1rem,2vw,1.75rem)}
-    .ttd-main{grid-area:main;padding:1.75rem clamp(1rem,2.5vw,2.5rem);min-width:0}
+    /* Layout: sidebar | results | map */
+    .ttd-layout{display:grid;grid-template-columns:260px minmax(0,1fr) minmax(300px,34%);grid-template-areas:"side main map";align-items:start}
+    .ttd--nomap .ttd-layout{grid-template-columns:260px minmax(0,1fr);grid-template-areas:"side main"}
+    .ttd-side{grid-area:side;padding:1.5rem clamp(1rem,1.5vw,1.5rem)}
+    .ttd-main{grid-area:main;padding:1.5rem clamp(1rem,1.5vw,1.5rem);min-width:0;container:ttdmain/inline-size}
     .ttd-mapwrap{grid-area:map;position:sticky;top:0;height:100vh;border-inline-start:1px solid var(--ttd-line)}
     .admin-bar .ttd-mapwrap{top:32px;height:calc(100vh - 32px)}
     #ttd-map{width:100%;height:100%;background:#eef1f4}
 
     /* Filters */
-    .ttd-filters summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+    .ttd-filters{background:#fff;border:1px solid var(--ttd-line);border-radius:14px;padding:1.1rem 1.1rem .25rem}
+    .ttd-filters summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;padding-block-end:.9rem}
     .ttd-filters summary::-webkit-details-marker{display:none}
-    .ttd-filters__title{font-size:1.1rem;font-weight:700;margin:0}
+    .ttd-filters__title{font-size:1.1rem;font-weight:700}
     .ttd-filters__summary{color:var(--ttd-muted);font-size:.9rem}
     .ttd-clear{font-size:.9rem;color:var(--ttd-accent)!important;text-decoration:none}
-    .ttd-group{padding-block:1.25rem;border-block-end:1px solid var(--ttd-line)}
-    .ttd-group:last-child{border-block-end:0}
-    .ttd-group h3{font-size:1rem;font-weight:700;margin:0 0 .8rem}
+    .ttd-group{padding-block:1rem;border-block-start:1px solid var(--ttd-line);margin:0}
+    .ttd-group h3{font-size:1rem;font-weight:700;margin:0 0 .75rem}
     .ttd-seg{display:flex;border:1px solid var(--ttd-line);border-radius:999px;overflow:hidden}
-    .ttd-seg a{flex:1;text-align:center;padding:.5rem .25rem;text-decoration:none;font-size:.9rem;font-weight:600}
+    .ttd-seg a{flex:1;text-align:center;padding:.45rem .2rem;text-decoration:none;font-size:.88rem;font-weight:600}
     .ttd-seg a+a{border-inline-start:1px solid var(--ttd-line)}
     .ttd-seg a:hover{background:#f9fafb}
     .ttd-seg a.is-on{background:var(--ttd-accent-soft);color:var(--ttd-accent)}
     .ttd-check{display:flex;align-items:center;gap:.6rem;padding:.3rem 0;cursor:pointer}
     .ttd-check input{width:18px;height:18px;accent-color:var(--ttd-accent);margin:0}
     .ttd-chips{display:flex;flex-wrap:wrap;gap:.5rem}
-    .ttd-chip{display:inline-block;padding:.4rem .85rem;border:1px solid var(--ttd-line);border-radius:999px;font-size:.9rem;text-decoration:none}
+    .ttd-chip{display:inline-block;padding:.35rem .8rem;border:1px solid var(--ttd-line);border-radius:999px;font-size:.88rem;text-decoration:none;background:#fff}
     .ttd-chip:hover{border-color:#cbd5e1}
     .ttd-chip.is-on{background:var(--ttd-accent-soft);border-color:#c7d2fe;color:var(--ttd-accent);font-weight:600}
 
     /* Results header */
-    .ttd-crumbs{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.9rem;color:var(--ttd-muted);margin-block-end:.5rem}
+    .ttd-crumbs{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.9rem;color:var(--ttd-muted);margin-block-end:.4rem}
     .ttd-crumbs a{text-decoration:none;font-weight:600;color:var(--ttd-ink)}
     .ttd-crumbs a:hover{text-decoration:underline}
-    .ttd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;margin-block-end:1.5rem}
-    .ttd-h1{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:0}
-    .ttd-count{margin:.4rem 0 0;color:var(--ttd-muted)}
-    .ttd-sort{display:flex;align-items:center;gap:.4rem;white-space:nowrap}
-    .ttd-sort select{font:inherit;font-weight:700;border:0;background:transparent;padding:.25rem;cursor:pointer;color:var(--ttd-ink)}
+    .ttd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;margin-block-end:1.25rem}
+    .ttd-h1{font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:0}
+    .ttd-count{margin:.35rem 0 0;color:var(--ttd-muted)}
+    .ttd-sort{display:flex;align-items:center;gap:.4rem;white-space:nowrap;background:#fff;border:1px solid var(--ttd-line);border-radius:999px;padding:.2rem .4rem .2rem .9rem}
+    .ttd-sort select{font:inherit;font-weight:700;border:0;background:transparent;padding:.3rem;cursor:pointer;color:var(--ttd-ink)}
 
-    /* Cards */
-    .ttd-list{list-style:none;margin:0;padding:0}
-    .ttd-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:1.5rem;padding-block:1.75rem;border-block-end:1px solid var(--ttd-line)}
-    .ttd-card:first-child{padding-block-start:.25rem}
-    .ttd-card__media{display:block;width:200px;height:200px;border-radius:12px;overflow:hidden;background:#f3f4f6;color:#cbd5e1}
+    /* Horizontal cards */
+    .ttd-list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+    .ttd-card{display:grid;grid-template-columns:184px minmax(0,1fr) auto;gap:1.25rem;align-items:center;padding:1rem;background:#fff;border:1px solid var(--ttd-line);border-radius:16px;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:box-shadow .2s,border-color .2s}
+    .ttd-card:hover{border-color:#d1d5db;box-shadow:0 8px 24px rgba(17,24,39,.08)}
+    .ttd-card__media{position:relative;display:block;width:184px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#f3f4f6;color:#cbd5e1}
     .ttd-card__media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-    .ttd-card:hover .ttd-card__media img{transform:scale(1.03)}
+    .ttd-card:hover .ttd-card__media img{transform:scale(1.04)}
     .ttd-card__ph{width:100%;height:100%;display:grid;place-items:center}
-    .ttd-card__ph .ttd-i{width:56px;height:56px}
-    .ttd-card__title{font-size:1.35rem;line-height:1.25;font-weight:800;margin:0 0 .45rem}
+    .ttd-card__ph .ttd-i{width:48px;height:48px}
+    .ttd-rank{position:absolute;inset-block-start:8px;inset-inline-start:8px;min-width:32px;height:32px;padding:0 8px;display:grid;place-items:center;border-radius:999px;background:rgba(17,24,39,.8);color:#fff;font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums}
+    .ttd-card:nth-child(-n+3) .ttd-rank{background:var(--ttd-star);color:#111827}
+    .ttd-badge{position:absolute;inset-block-end:8px;inset-inline-start:8px;padding:.15rem .6rem;border-radius:999px;background:var(--ttd-accent);color:#fff;font-size:.72rem;font-weight:700}
+    .ttd-card__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-block-end:.35rem}
+    .ttd-card__title{font-size:1.2rem;line-height:1.3;font-weight:700;margin:0}
     .ttd-card__title a{text-decoration:none}
-    .ttd-card__title a:hover{text-decoration:underline}
-    .ttd-badge{display:inline-block;vertical-align:middle;margin-inline-start:.5rem;padding:.15rem .55rem;border-radius:999px;background:var(--ttd-accent);color:#fff;font-size:.72rem;font-weight:700}
-    .ttd-rating{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-block-end:.5rem}
-    .ttd-stars{position:relative;display:inline-block;font-size:1.15rem;line-height:1;letter-spacing:2px;color:#d1d5db}
+    .ttd-card__title a:hover{color:var(--ttd-accent)}
+    .ttd-tag{color:var(--ttd-accent)!important;font-size:.88rem;text-decoration:none}
+    .ttd-tag::before{content:"#";opacity:.6;margin-inline-end:1px}
+    .ttd-tag:hover{text-decoration:underline}
+    .ttd-desc{margin:0 0 .55rem;color:var(--ttd-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+    .ttd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.1rem;font-size:.9rem;color:var(--ttd-muted)}
+    .ttd-meta__loc{display:inline-flex;align-items:center;gap:.3rem}
+    .ttd-rating{display:inline-flex;align-items:center;gap:.35rem}
+    .ttd-rating strong{color:var(--ttd-ink)}
+    .ttd-stars{position:relative;display:inline-block;line-height:1;letter-spacing:2px;color:#d1d5db}
     .ttd-stars::before{content:"\2605\2605\2605\2605\2605"}
     .ttd-stars::after{content:"\2605\2605\2605\2605\2605";position:absolute;inset-block-start:0;inset-inline-start:0;width:var(--ttd-fill);overflow:hidden;white-space:nowrap;color:var(--ttd-star)}
-    .ttd-rating strong{font-weight:700}
-    .ttd-rating span.ttd-muted,.ttd-muted{color:var(--ttd-muted)}
-    .ttd-loc{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem;margin:0 0 .6rem;font-weight:600}
-    .ttd-loc>span{display:inline-flex;align-items:center;gap:.35rem}
-    .ttd-desc{margin:0 0 1rem;color:#374151;line-height:1.55}
-    .ttd-desc a{color:var(--ttd-accent);font-weight:600;text-decoration:none}
-    .ttd-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+    .ttd-card__aside{display:flex;flex-direction:column;align-items:flex-end;gap:.75rem;text-align:end}
+    .ttd-price small{display:block;color:var(--ttd-muted);font-size:.85rem}
+    .ttd-price strong{font-size:1.2rem}
 
     /* Empty & pagination */
-    .ttd-empty{padding:3rem 1.5rem;text-align:center;border:1px dashed var(--ttd-line);border-radius:12px}
+    .ttd-empty{padding:3rem 1.5rem;text-align:center;background:#fff;border:1px dashed var(--ttd-line);border-radius:14px}
     .ttd-empty h2{font-size:1.25rem;margin:0 0 .5rem}
     .ttd-empty p{color:var(--ttd-muted);margin:0 0 1.25rem}
-    .ttd-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-block-start:2rem}
-    .ttd-pages a,.ttd-pages span{min-width:40px;height:40px;padding:0 .75rem;display:inline-grid;place-items:center;border:1px solid var(--ttd-line);border-radius:999px;text-decoration:none;font-weight:600}
+    .ttd-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-block-start:1.75rem}
+    .ttd-pages a,.ttd-pages span{min-width:40px;height:40px;padding:0 .75rem;display:inline-grid;place-items:center;border:1px solid var(--ttd-line);border-radius:999px;text-decoration:none;font-weight:600;background:#fff}
     .ttd-pages span[aria-current]{background:var(--ttd-accent);border-color:var(--ttd-accent);color:#fff}
 
     /* Map pins */
@@ -374,22 +385,25 @@ function ttd_print_styles() {
     .ttd-pin.is-active span{transform:rotate(-45deg) scale(1.25)}
     .leaflet-popup-content a{font-weight:700;color:#4338ca;text-decoration:none}
 
-    /* Responsive */
-    @media (max-width:1100px){
-      .ttd-layout{grid-template-columns:230px minmax(0,1fr);grid-template-areas:"side map" "side main"}
-      .ttd-mapwrap{position:relative;top:auto!important;height:320px!important;border-inline-start:0;border-block-end:1px solid var(--ttd-line)}
+    /* Responsive: based on the space the page actually has, not the screen size */
+    @container ttd (max-width:1150px){
+      .ttd-layout{grid-template-columns:240px minmax(0,1fr);grid-template-areas:"side map" "side main"}
+      .ttd-mapwrap{position:relative;top:auto!important;height:300px!important;border-inline-start:0;border-block-end:1px solid var(--ttd-line)}
     }
-    @media (max-width:800px){
+    @container ttd (max-width:760px){
       .ttd-top{flex-wrap:wrap;gap:.75rem}
       .ttd-search{order:3;flex-basis:100%;max-width:none}
       .ttd-layout,.ttd--nomap .ttd-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "map" "main"}
-      .ttd-side{padding-block:1rem 0}
+      .ttd-side{padding-block-end:0}
       .ttd-mapwrap{height:240px!important}
       .ttd-head{flex-direction:column;gap:.75rem}
-      .ttd-card{grid-template-columns:110px minmax(0,1fr);gap:1rem}
-      .ttd-card__media{width:110px;height:110px}
-      .ttd-card__title{font-size:1.1rem}
-      .ttd-desc{display:none}
+    }
+    @container ttdmain (max-width:640px){
+      .ttd-card{grid-template-columns:120px minmax(0,1fr);gap:.9rem;align-items:start}
+      .ttd-card__media{width:120px}
+      .ttd-card__aside{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;text-align:start}
+      .ttd-card__title{font-size:1.05rem}
+      .ttd-desc{-webkit-line-clamp:1}
     }
     @media (prefers-reduced-motion:reduce){.ttd *{transition:none!important}}
     </style>
@@ -409,6 +423,7 @@ add_shortcode('topten_directory', function ($atts) {
         'center'      => '',
         'price_field' => 'price',
         'currency'    => '$',
+        'fullwidth'   => 'yes',
     ], $atts, 'topten_directory');
 
     $base      = get_permalink(get_queried_object_id()) ?: home_url('/');
@@ -490,7 +505,7 @@ add_shortcode('topten_directory', function ($atts) {
     ob_start();
     ttd_print_styles();
     ?>
-    <div class="ttd<?php echo $with_map ? '' : ' ttd--nomap'; ?>">
+    <div class="ttd<?php echo $with_map ? '' : ' ttd--nomap'; ?><?php echo $a['fullwidth'] !== 'no' ? ' ttd--bleed' : ''; ?>">
 
         <?php if ($a['header'] !== 'no') : ?>
             <header class="ttd-top">
@@ -673,47 +688,47 @@ add_shortcode('topten_directory', function ($atts) {
                             <li class="ttd-card" data-ttd-id="<?php echo (int) $row['id']; ?>">
                                 <a class="ttd-card__media" href="<?php echo esc_url($c['url']); ?>" tabindex="-1" aria-hidden="true">
                                     <?php echo $c['image'] ? $c['image'] : '<span class="ttd-card__ph">' . ttd_icon('place') . '</span>'; ?>
+                                    <span class="ttd-rank"><?php echo (int) $c['rank']; ?></span>
+                                    <?php if ($row['featured']) : ?><span class="ttd-badge"><?php esc_html_e('Featured', 'topten'); ?></span><?php endif; ?>
                                 </a>
 
                                 <div class="ttd-card__body">
-                                    <h2 class="ttd-card__title">
-                                        <a href="<?php echo esc_url($c['url']); ?>"><?php echo (int) $c['rank']; ?>. <?php echo esc_html($c['title']); ?></a>
-                                        <?php if ($row['featured']) : ?><span class="ttd-badge"><?php esc_html_e('Featured', 'topten'); ?></span><?php endif; ?>
-                                    </h2>
-
-                                    <div class="ttd-rating">
-                                        <?php echo ttd_stars($row['rating'], $row['count']); ?>
-                                        <?php if ($row['count'] > 0) : ?>
-                                            <strong><?php echo esc_html(number_format_i18n($row['rating'], 1)); ?></strong>
-                                            <span class="ttd-muted">(<?php echo esc_html(sprintf(_n('%s review', '%s reviews', $row['count'], 'topten'), number_format_i18n($row['count']))); ?>)</span>
-                                        <?php else : ?>
-                                            <span class="ttd-muted"><?php esc_html_e('No reviews yet', 'topten'); ?></span>
-                                        <?php endif; ?>
-                                        <?php if ($c['price'] !== '' && is_scalar($c['price'])) : ?>
-                                            <span class="ttd-muted">·</span>
-                                            <span><?php echo esc_html(sprintf(__('From %s', 'topten'), $a['currency'] . (is_numeric($c['price']) ? number_format_i18n((float) $c['price']) : $c['price']))); ?></span>
-                                        <?php endif; ?>
+                                    <div class="ttd-card__head">
+                                        <h2 class="ttd-card__title">
+                                            <a href="<?php echo esc_url($c['url']); ?>"><span class="screen-reader-text"><?php echo esc_html(sprintf(__('Rank %d:', 'topten'), $c['rank'])); ?> </span><?php echo esc_html($c['title']); ?></a>
+                                        </h2>
+                                        <?php foreach (array_slice($c['terms'], 0, 2) as $t) : ?>
+                                            <a class="ttd-tag" href="<?php echo esc_url(ttd_url($base, ['tt_cat' => $t->slug])); ?>"><?php echo esc_html($t->name); ?></a>
+                                        <?php endforeach; ?>
                                     </div>
-
-                                    <?php if ($c['location'] !== '' || $c['vendor'] !== '') : ?>
-                                        <p class="ttd-loc">
-                                            <?php if ($c['location'] !== '') : ?><span><?php echo ttd_icon('pin'); ?><?php echo esc_html($c['location']); ?></span><?php endif; ?>
-                                            <?php if ($c['vendor'] !== '') : ?><span class="ttd-muted"><?php echo esc_html(sprintf(__('By %s', 'topten'), $c['vendor'])); ?></span><?php endif; ?>
-                                        </p>
-                                    <?php endif; ?>
 
                                     <?php if ($c['desc'] !== '') : ?>
-                                        <p class="ttd-desc"><?php echo esc_html($c['desc']); ?> <a href="<?php echo esc_url($c['url']); ?>"><?php esc_html_e('more', 'topten'); ?></a></p>
+                                        <p class="ttd-desc"><?php echo esc_html($c['desc']); ?></p>
                                     <?php endif; ?>
 
-                                    <div class="ttd-foot">
-                                        <div class="ttd-chips">
-                                            <?php foreach (array_slice($c['terms'], 0, 3) as $t) : ?>
-                                                <a class="ttd-chip" href="<?php echo esc_url(ttd_url($base, ['tt_cat' => $t->slug])); ?>"><?php echo esc_html($t->name); ?></a>
-                                            <?php endforeach; ?>
-                                        </div>
-                                        <a class="ttd-btn ttd-btn--primary" href="<?php echo esc_url($c['url']); ?>#reviews"><?php esc_html_e('Write a review', 'topten'); ?></a>
+                                    <div class="ttd-meta">
+                                        <?php if ($c['vendor'] !== '') : ?>
+                                            <span><?php echo esc_html(sprintf(__('By %s', 'topten'), $c['vendor'])); ?></span>
+                                        <?php endif; ?>
+                                        <?php if ($c['location'] !== '') : ?>
+                                            <span class="ttd-meta__loc"><?php echo ttd_icon('pin'); ?><?php echo esc_html($c['location']); ?></span>
+                                        <?php endif; ?>
+                                        <span class="ttd-rating">
+                                            <?php echo ttd_stars($row['rating'], $row['count']); ?>
+                                            <strong><?php echo esc_html(number_format_i18n($row['rating'], 1)); ?></strong>
+                                            <span>(<?php echo esc_html(number_format_i18n($row['count'])); ?>)</span>
+                                        </span>
                                     </div>
+                                </div>
+
+                                <div class="ttd-card__aside">
+                                    <?php if ($c['price'] !== '' && is_scalar($c['price'])) : ?>
+                                        <div class="ttd-price">
+                                            <small><?php esc_html_e('From', 'topten'); ?></small>
+                                            <strong><?php echo esc_html($a['currency'] . (is_numeric($c['price']) ? number_format_i18n((float) $c['price']) : $c['price'])); ?></strong>
+                                        </div>
+                                    <?php endif; ?>
+                                    <a class="ttd-btn ttd-btn--primary" href="<?php echo esc_url($c['url']); ?>#reviews"><?php esc_html_e('Write a review', 'topten'); ?></a>
                                 </div>
                             </li>
                         <?php endforeach; ?>
