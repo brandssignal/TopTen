@@ -12,6 +12,9 @@
  *             before they can outrank well-established ones (default 5).
  * min_count   Minimum reviews a business needs to appear at all (default 1).
  * title       Optional heading above the list.
+ * price_field HivePress attribute name holding the price (default "price").
+ *             Shown only if the listing has a value.
+ * currency    Symbol shown before the price (default "$").
  *
  * Ranking uses a weighted (Bayesian) rating:
  *   score = (v / (v + m)) * R + (m / (v + m)) * C
@@ -139,29 +142,43 @@ function topten_print_styles() {
     $printed = true;
     ?>
     <style>
-    .topten{margin-block:2rem}
+    .topten{--tt-accent:#4f46e5;--tt-star:#f5b301;--tt-muted:#6b7280;--tt-line:#e5e7eb;--tt-card:#fff;margin-block:2rem}
     .topten__title{margin-block-end:1.25rem}
-    .topten__list{list-style:none;margin:0;padding:0}
-    .topten__item{display:grid;grid-template-columns:3rem 72px 1fr;gap:1rem;align-items:center;padding-block:1rem;border-block-end:1px solid rgba(127,127,127,.2)}
-    .topten__item:last-child{border-block-end:0}
-    .topten__rank{font-size:2rem;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums;opacity:.35}
-    .topten__item:nth-child(-n+3) .topten__rank{opacity:1;color:#e0a100}
-    .topten__thumb img,.topten__thumb-empty{display:block;width:72px;height:72px;object-fit:cover;border-radius:10px;background:rgba(127,127,127,.15)}
-    .topten__name{font-size:1.1rem;line-height:1.3;margin:0 0 .3rem}
+    .topten__list{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
+    .topten__card{display:grid;grid-template-columns:184px minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding:1.25rem;background:var(--tt-card);border:1px solid var(--tt-line);border-radius:16px;box-shadow:0 1px 2px rgba(17,24,39,.04);transition:box-shadow .2s,border-color .2s}
+    .topten__card:hover{border-color:#d1d5db;box-shadow:0 6px 20px rgba(17,24,39,.08)}
+    .topten__media{position:relative;display:block;width:184px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#f3f4f6}
+    .topten__media img{display:block;width:100%;height:100%;object-fit:cover}
+    .topten__rank{position:absolute;inset-block-start:10px;inset-inline-start:10px;min-width:34px;height:34px;padding:0 8px;display:grid;place-items:center;border-radius:999px;background:rgba(17,24,39,.78);color:#fff;font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums}
+    .topten__card:nth-child(-n+3) .topten__rank{background:var(--tt-star);color:#111827}
+    .topten__featured{position:absolute;inset-block-end:10px;inset-inline-start:10px;padding:3px 10px;border-radius:999px;background:var(--tt-accent);color:#fff;font-size:.75rem;font-weight:600}
+    .topten__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .9rem;margin-block-end:.4rem}
+    .topten__name{font-size:1.2rem;line-height:1.3;font-weight:700;margin:0}
     .topten__name a{color:inherit;text-decoration:none}
-    .topten__name a:hover,.topten__name a:focus-visible{text-decoration:underline}
-    .topten__rating{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.9rem}
-    .topten__stars{position:relative;display:inline-block;line-height:1;letter-spacing:2px;color:rgba(127,127,127,.35)}
+    .topten__name a:hover,.topten__name a:focus-visible{color:var(--tt-accent)}
+    .topten__cat{display:inline-flex;align-items:center;gap:.3rem;color:var(--tt-accent);font-size:.9rem;text-decoration:none}
+    .topten__cat:hover{text-decoration:underline}
+    .topten__cat svg{width:14px;height:14px}
+    .topten__desc{margin:0 0 .6rem;color:var(--tt-muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+    .topten__meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;font-size:.9rem;color:var(--tt-muted)}
+    .topten__meta a{color:inherit;text-decoration:none}
+    .topten__meta a:hover{text-decoration:underline}
+    .topten__loc{display:inline-flex;align-items:center;gap:.3rem}
+    .topten__loc svg{width:14px;height:14px}
+    .topten__rating{display:inline-flex;align-items:center;gap:.4rem}
+    .topten__stars{position:relative;display:inline-block;line-height:1;letter-spacing:2px;color:#d1d5db}
     .topten__stars::before{content:"\2605\2605\2605\2605\2605"}
-    .topten__stars::after{content:"\2605\2605\2605\2605\2605";position:absolute;inset-block-start:0;inset-inline-start:0;width:var(--topten-fill);overflow:hidden;white-space:nowrap;color:#f5b301}
-    .topten__score{font-weight:700}
-    .topten__count,.topten__location{opacity:.7}
-    .topten__location{margin:.3rem 0 0;font-size:.9rem}
-    .topten__empty{opacity:.75}
-    @media (max-width:480px){
-      .topten__item{grid-template-columns:2.25rem 56px 1fr;gap:.75rem}
-      .topten__thumb img,.topten__thumb-empty{width:56px;height:56px}
-      .topten__rank{font-size:1.5rem}
+    .topten__stars::after{content:"\2605\2605\2605\2605\2605";position:absolute;inset-block-start:0;inset-inline-start:0;width:var(--tt-fill);overflow:hidden;white-space:nowrap;color:var(--tt-star)}
+    .topten__score{font-weight:700;color:#111827}
+    .topten__price{text-align:end;white-space:nowrap}
+    .topten__price small{display:block;color:var(--tt-muted);font-size:.85rem}
+    .topten__price strong{font-size:1.2rem;color:#111827}
+    .topten__empty{color:var(--tt-muted)}
+    @media (max-width:720px){
+      .topten__card{grid-template-columns:1fr;gap:1rem}
+      .topten__media{width:100%;aspect-ratio:16/9}
+      .topten__price{text-align:start}
+      .topten__desc{-webkit-line-clamp:2}
     }
     </style>
     <?php
@@ -176,6 +193,8 @@ add_shortcode('top_ten', function ($atts) {
         'min_reviews' => 5,
         'min_count'   => 1,
         'title'       => '',
+        'price_field' => 'price',
+        'currency'    => '$',
     ], $atts, 'top_ten');
 
     $rows = topten_get_ranked(
@@ -184,6 +203,10 @@ add_shortcode('top_ten', function ($atts) {
         max(0, (int) $a['min_reviews']),
         max(1, (int) $a['min_count'])
     );
+
+    $price_key = 'hp_' . sanitize_key($a['price_field']);
+    $tag_icon  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
+    $pin_icon  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 
     ob_start();
     topten_print_styles();
@@ -201,46 +224,72 @@ add_shortcode('top_ten', function ($atts) {
                     $id       = $row['id'];
                     $url      = get_permalink($id);
                     $fill     = round($row['rating'] / 5 * 100, 1);
+                    $featured = (bool) get_post_meta($id, 'hp_featured', true);
                     $location = get_post_meta($id, 'hp_location', true);
-                    ?>
-                    <li class="topten__item">
-                        <span class="topten__rank"><?php echo (int) ($i + 1); ?></span>
+                    $price    = get_post_meta($id, $price_key, true);
+                    $desc     = wp_trim_words(wp_strip_all_tags(strip_shortcodes(get_post_field('post_content', $id))), 24, '…');
 
-                        <a class="topten__thumb" href="<?php echo esc_url($url); ?>" tabindex="-1" aria-hidden="true">
+                    $terms = wp_get_post_terms($id, 'hp_listing_category');
+                    $term  = (!is_wp_error($terms) && $terms) ? $terms[0] : null;
+
+                    $vendor_id = (int) wp_get_post_parent_id($id);
+                    $vendor    = ($vendor_id && get_post_type($vendor_id) === 'hp_vendor') ? $vendor_id : 0;
+                    ?>
+                    <li class="topten__card">
+                        <a class="topten__media" href="<?php echo esc_url($url); ?>" tabindex="-1" aria-hidden="true">
                             <?php
                             if (has_post_thumbnail($id)) {
-                                echo get_the_post_thumbnail($id, 'thumbnail', ['loading' => 'lazy', 'alt' => '']);
-                            } else {
-                                echo '<span class="topten__thumb-empty"></span>';
+                                echo get_the_post_thumbnail($id, 'medium', ['loading' => 'lazy', 'alt' => '']);
                             }
                             ?>
+                            <span class="topten__rank"><?php echo (int) ($i + 1); ?></span>
+                            <?php if ($featured) : ?>
+                                <span class="topten__featured">Featured</span>
+                            <?php endif; ?>
                         </a>
 
                         <div class="topten__body">
-                            <h3 class="topten__name">
-                                <a href="<?php echo esc_url($url); ?>"><?php echo esc_html(get_the_title($id)); ?></a>
-                            </h3>
-
-                            <div class="topten__rating">
-                                <span class="topten__stars"
-                                      style="--topten-fill: <?php echo esc_attr($fill); ?>%"
-                                      role="img"
-                                      aria-label="<?php echo esc_attr(sprintf('Rated %s out of 5', number_format_i18n($row['rating'], 1))); ?>"></span>
-                                <span class="topten__score"><?php echo esc_html(number_format_i18n($row['rating'], 1)); ?></span>
-                                <span class="topten__count">
-                                    <?php
-                                    echo esc_html(sprintf(
-                                        _n('%s review', '%s reviews', $row['count'], 'listinghive-child'),
-                                        number_format_i18n($row['count'])
-                                    ));
-                                    ?>
-                                </span>
+                            <div class="topten__head">
+                                <h3 class="topten__name">
+                                    <a href="<?php echo esc_url($url); ?>">
+                                        <span class="screen-reader-text"><?php echo esc_html(sprintf('Rank %d: ', $i + 1)); ?></span><?php echo esc_html(get_the_title($id)); ?>
+                                    </a>
+                                </h3>
+                                <?php if ($term) : ?>
+                                    <a class="topten__cat" href="<?php echo esc_url(get_term_link($term)); ?>"><?php echo $tag_icon; ?><?php echo esc_html($term->name); ?></a>
+                                <?php endif; ?>
                             </div>
 
-                            <?php if (!empty($location) && is_string($location)) : ?>
-                                <p class="topten__location"><?php echo esc_html($location); ?></p>
+                            <?php if ($desc) : ?>
+                                <p class="topten__desc"><?php echo esc_html($desc); ?></p>
                             <?php endif; ?>
+
+                            <div class="topten__meta">
+                                <?php if ($vendor) : ?>
+                                    <span>By <a href="<?php echo esc_url(get_permalink($vendor)); ?>"><?php echo esc_html(get_the_title($vendor)); ?></a></span>
+                                <?php endif; ?>
+
+                                <?php if (!empty($location) && is_string($location)) : ?>
+                                    <span class="topten__loc"><?php echo $pin_icon; ?><?php echo esc_html($location); ?></span>
+                                <?php endif; ?>
+
+                                <span class="topten__rating">
+                                    <span class="topten__stars"
+                                          style="--tt-fill: <?php echo esc_attr($fill); ?>%"
+                                          role="img"
+                                          aria-label="<?php echo esc_attr(sprintf('Rated %s out of 5', number_format_i18n($row['rating'], 1))); ?>"></span>
+                                    <span class="topten__score"><?php echo esc_html(number_format_i18n($row['rating'], 1)); ?></span>
+                                    <span>(<?php echo esc_html(number_format_i18n($row['count'])); ?>)</span>
+                                </span>
+                            </div>
                         </div>
+
+                        <?php if ($price !== '' && $price !== null && is_scalar($price)) : ?>
+                            <div class="topten__price">
+                                <small>From</small>
+                                <strong><?php echo esc_html($a['currency'] . (is_numeric($price) ? number_format_i18n((float) $price, 0) : $price)); ?></strong>
+                            </div>
+                        <?php endif; ?>
                     </li>
                 <?php endforeach; ?>
             </ol>
