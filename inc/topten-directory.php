@@ -1,9 +1,10 @@
 <?php
 /**
  * TopTen directory / home page (Tripadvisor-style):
- * header, hero with category tabs and search, category carousel, filters sidebar,
+ * hero with category tabs and search, category carousel, filters sidebar,
  * ranked horizontal results with bubble ratings, a map, and a "why trust us" section.
  * The hero, carousel and trust sections show in full only before the visitor searches or filters.
+ * The site header, menu and footer come from the WordPress theme.
  *
  * Usage:
  *   [topten_directory]
@@ -14,7 +15,6 @@
  *   city         Place name used in the heading when the visitor hasn't typed a location.
  *   per_page     Results per page (default 10).
  *   min_reviews  Weight "m" in the ranking formula (default 5).
- *   header       "yes" (default) shows the logo and account links. "no" hides them.
  *   hero         "yes" (default) shows the hero with category tabs and search. "no" hides it.
  *   map          "yes" (default) shows the map. "no" hides it.
  *   center       "lat,lng" for the map when no listing has coordinates.
@@ -368,16 +368,6 @@ function ttd_print_styles() {
     .ttd-btn:hover{background:var(--ttd-soft)}
     .ttd-btn--dark{background:var(--ttd-ink);color:#fff!important}
     .ttd-btn--dark:hover{background:#333}
-    .ttd-btn--ghost{border-color:transparent;background:transparent}
-
-    /* Header */
-    .ttd-top{border-block-end:1px solid var(--ttd-line);background:#fff}
-    .ttd-top .ttd-wrap{display:flex;align-items:center;gap:1.5rem;min-height:72px;max-width:none}
-    .ttd-logo{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:.5rem}
-    .ttd-logo img{max-height:42px;width:auto;display:block}
-    .ttd-logo__mark{width:34px;height:34px;border-radius:50%;background:var(--ttd-mint);display:grid;place-items:center}
-    .ttd-logo__mark .ttd-i{width:20px;height:20px}
-    .ttd-account{display:flex;align-items:center;gap:.5rem;margin-inline-start:auto;white-space:nowrap}
 
     /* Hero */
     .ttd-hero{padding-block:clamp(2.25rem,6vw,4.5rem) clamp(1.5rem,3vw,2.5rem);text-align:center}
@@ -538,8 +528,6 @@ function ttd_print_styles() {
       .ttd-rail{grid-auto-columns:minmax(200px,calc((100% - 2 * 1.25rem) / 3))}
     }
     @container ttd (max-width:760px){
-      .ttd-top .ttd-wrap{min-height:60px;gap:.75rem}
-      .ttd-account .ttd-btn--ghost{display:none}
       .ttd-search{flex-wrap:wrap;border-radius:18px;padding:.4rem}
       .ttd-search__field{flex-basis:100%;padding-inline:.75rem}
       .ttd-search__field + .ttd-search__field{border-inline-start:0;border-block-start:1px solid var(--ttd-line)}
@@ -579,7 +567,6 @@ add_shortcode('topten_directory', function ($atts) {
         'city'        => '',
         'per_page'    => 10,
         'min_reviews' => 5,
-        'header'      => 'yes',
         'hero'        => 'yes',
         'map'         => 'yes',
         'center'      => '',
@@ -683,33 +670,6 @@ add_shortcode('topten_directory', function ($atts) {
     ttd_print_styles();
     ?>
     <div class="ttd<?php echo $with_map ? '' : ' ttd--nomap'; ?><?php echo $a['fullwidth'] !== 'no' ? ' ttd--bleed' : ''; ?>">
-
-        <?php if ($a['header'] !== 'no') : ?>
-            <header class="ttd-top">
-                <div class="ttd-wrap">
-                    <a class="ttd-logo" href="<?php echo esc_url(home_url('/')); ?>">
-                        <?php
-                        $logo_id = get_theme_mod('custom_logo');
-                        echo $logo_id
-                            ? wp_get_attachment_image($logo_id, 'medium', false, ['alt' => get_bloginfo('name')])
-                            : '<span class="ttd-logo__mark">' . ttd_icon('award') . '</span>' . esc_html(get_bloginfo('name'));
-                        ?>
-                    </a>
-
-                    <nav class="ttd-account" aria-label="<?php esc_attr_e('Account', 'topten'); ?>">
-                        <a class="ttd-btn ttd-btn--ghost" href="<?php echo esc_url($submit_url); ?>"><?php echo ttd_icon('plus'); ?><?php esc_html_e('Add a business', 'topten'); ?></a>
-                        <?php if (is_user_logged_in()) : ?>
-                            <a class="ttd-btn ttd-btn--dark" href="<?php echo esc_url(home_url('/account/')); ?>"><?php echo esc_html(wp_get_current_user()->display_name); ?></a>
-                        <?php else : ?>
-                            <?php if (get_option('users_can_register')) : ?>
-                                <a class="ttd-btn ttd-btn--ghost" href="<?php echo esc_url(wp_registration_url()); ?>"><?php esc_html_e('Sign up', 'topten'); ?></a>
-                            <?php endif; ?>
-                            <a class="ttd-btn ttd-btn--dark" href="<?php echo esc_url(wp_login_url($base)); ?>"><?php esc_html_e('Sign in', 'topten'); ?></a>
-                        <?php endif; ?>
-                    </nav>
-                </div>
-            </header>
-        <?php endif; ?>
 
         <?php if ($show_hero) : ?>
             <section class="ttd-hero<?php echo $big_hero ? '' : ' ttd-hero--compact'; ?>">
