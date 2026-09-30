@@ -215,7 +215,8 @@ function topten_seed_page() {
         $next = $step + TOPTEN_SEED_BATCH;
 
         if ($next < $total) {
-            $url = wp_nonce_url(add_query_arg(['topten_seed' => 'run', 'step' => $next], $page), 'topten_seed_run');
+            // Plain URL for the redirect script: wp_nonce_url() returns it HTML-escaped (&amp;).
+            $url = add_query_arg(['topten_seed' => 'run', 'step' => $next, '_wpnonce' => wp_create_nonce('topten_seed_run')], $page);
             echo '<p><strong>' . esc_html(sprintf(__('Importing… %1$d of %2$d done. Keep this page open.', 'topten'), $next, $total)) . '</strong></p>';
             echo '<progress max="' . (int) $total . '" value="' . (int) $next . '" style="width:100%;max-width:520px"></progress>';
             echo '<script>setTimeout(function(){location.href=' . wp_json_encode($url) . ';},400);</script>';
