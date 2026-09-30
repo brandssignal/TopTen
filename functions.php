@@ -18,3 +18,8 @@ require_once get_stylesheet_directory() . '/inc/location-picker.php';
 
 // Paid access to adding listings (HivePress Paid Listings) and the [topten_pricing] page.
 require_once get_stylesheet_directory() . '/inc/listing-access.php';
+
+// Tools > TopTen Import: starter UAE listings (admin only).
+if (is_admin()) {
+    require_once get_stylesheet_directory() . '/inc/seed/importer.php';
+}
