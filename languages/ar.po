@@ -1,0 +1,527 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TopTen\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Domain: topten\n"
+
+#: inc/location-fallback.php:35
+msgid "Latitude"
+msgstr "خط العرض"
+
+#: inc/location-fallback.php:36
+msgid "Longitude"
+msgstr "خط الطول"
+
+#: inc/seed/importer.php:190 inc/seed/importer.php:190 inc/seed/importer.php:204
+msgid "TopTen Import"
+msgstr "استيراد TopTen"
+
+#: inc/seed/importer.php:220
+#, php-format
+msgid "Importing… %1$d of %2$d done. Keep this page open."
+msgstr "جارٍ الاستيراد… اكتمل %1$d من %2$d. أبقِ هذه الصفحة مفتوحة."
+
+#: inc/seed/importer.php:223
+msgid "Continue"
+msgstr "متابعة"
+
+#: inc/seed/importer.php:229
+msgid "Import finished."
+msgstr "اكتمل الاستيراد."
+
+#: inc/seed/importer.php:235
+#, php-format
+msgid "Removed %d imported listing."
+msgid_plural "Removed %d imported listings."
+msgstr[0] "لم تتم إزالة أي قوائم مستوردة."
+msgstr[1] "تمت إزالة قائمة مستوردة واحدة."
+msgstr[2] "تمت إزالة قائمتين مستوردتين."
+msgstr[3] "تمت إزالة %d قوائم مستوردة."
+msgstr[4] "تمت إزالة %d قائمة مستوردة."
+msgstr[5] "تمت إزالة %d قائمة مستوردة."
+
+#: inc/seed/importer.php:248
+#, php-format
+msgid "Adds %1$d well-known UAE businesses (10 per category) with a category photo and a map position. Listings start with no reviews. Imported so far: %2$d."
+msgstr "يضيف %1$d من الأنشطة التجارية المعروفة في الإمارات (10 لكل فئة) مع صورة للفئة وموقع على الخريطة. تبدأ القوائم بدون تقييمات. تم استيراد: %2$d حتى الآن."
+
+#: inc/seed/importer.php:252
+msgid "It takes a few minutes: each listing downloads a photo and looks up its map position (one lookup per second)."
+msgstr "يستغرق ذلك بضع دقائق: يتم تنزيل صورة لكل قائمة والبحث عن موقعها على الخريطة (عملية بحث واحدة في الثانية)."
+
+#: inc/seed/importer.php:256
+msgid "Import missing listings"
+msgstr "استيراد القوائم الناقصة"
+
+#: inc/seed/importer.php:256
+msgid "Import listings"
+msgstr "استيراد القوائم"
+
+#: inc/seed/importer.php:258
+msgid "Delete all imported listings and their photos?"
+msgstr "حذف جميع القوائم المستوردة وصورها؟"
+
+#: inc/seed/importer.php:259
+msgid "Remove imported listings"
+msgstr "إزالة القوائم المستوردة"
+
+#: inc/seed/importer.php:264
+msgid "Log"
+msgstr "السجل"
+
+#: inc/seed/importer.php:270
+msgid "Photos: Unsplash (free to use under the Unsplash License). Map positions: © OpenStreetMap contributors."
+msgstr "الصور: Unsplash (مجانية الاستخدام بموجب ترخيص Unsplash). مواقع الخريطة: © مساهمو OpenStreetMap."
+
+#: inc/location-picker.php:26
+msgid "Pick on map"
+msgstr "اختر من الخريطة"
+
+#: inc/location-picker.php:27
+msgid "Choose the location"
+msgstr "اختر الموقع"
+
+#: inc/location-picker.php:28
+msgid "Search for a place or address"
+msgstr "ابحث عن مكان أو عنوان"
+
+#: inc/location-picker.php:29 inc/topten-directory.php:967
+msgid "Search"
+msgstr "بحث"
+
+#: inc/location-picker.php:30
+msgid "My location"
+msgstr "موقعي"
+
+#: inc/location-picker.php:31
+msgid "Click the map to drop a pin, then drag it to the exact spot."
+msgstr "انقر على الخريطة لوضع دبوس، ثم اسحبه إلى الموقع الدقيق."
+
+#: inc/location-picker.php:32
+msgid "Finding the address…"
+msgstr "جارٍ البحث عن العنوان…"
+
+#: inc/location-picker.php:33
+msgid "No address found here. The exact coordinates will still be saved."
+msgstr "لم يتم العثور على عنوان هنا. سيتم حفظ الإحداثيات الدقيقة على أي حال."
+
+#: inc/location-picker.php:34
+msgid "No places found. Try another search."
+msgstr "لم يتم العثور على أماكن. جرّب بحثًا آخر."
+
+#: inc/location-picker.php:35
+msgid "Your location is not available."
+msgstr "موقعك غير متاح."
+
+#: inc/location-picker.php:36
+msgid "The map could not load. Check your connection and try again."
+msgstr "تعذّر تحميل الخريطة. تحقّق من اتصالك وحاول مرة أخرى."
+
+#: inc/location-picker.php:37
+msgid "Use this location"
+msgstr "استخدم هذا الموقع"
+
+#: inc/location-picker.php:38
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: inc/location-picker.php:39
+msgid "Close"
+msgstr "إغلاق"
+
+#: inc/top-ten.php:203
+#, php-format
+msgid "Rated %s out of 5"
+msgstr "التقييم %s من 5"
+
+#: inc/top-ten.php:203 inc/topten-directory.php:1183
+msgid "No reviews yet"
+msgstr "لا توجد تقييمات بعد"
+
+#: inc/top-ten.php:353
+msgid "No businesses in this category yet. Add a listing to start the ranking."
+msgstr "لا توجد أنشطة تجارية في هذه الفئة بعد. أضف قائمة لبدء التصنيف."
+
+#: inc/top-ten.php:379 inc/topten-directory.php:1060 inc/topten-directory.php:1169
+msgid "Featured"
+msgstr "مميّز"
+
+#: inc/top-ten.php:387 inc/topten-directory.php:1174
+#, php-format
+msgid "Rank %d:"
+msgstr "المرتبة %d:"
+
+#: inc/top-ten.php:401 inc/topten-directory.php:1198
+#, php-format
+msgid "By %s"
+msgstr "بواسطة %s"
+
+#: inc/top-ten.php:411 inc/topten-directory.php:1181
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] "%s تقييم"
+msgstr[1] "تقييم واحد"
+msgstr[2] "تقييمان"
+msgstr[3] "%s تقييمات"
+msgstr[4] "%s تقييمًا"
+msgstr[5] "%s تقييم"
+
+#: inc/top-ten.php:418 inc/topten-directory.php:1210
+msgid "From"
+msgstr "ابتداءً من"
+
+#: inc/listing-access.php:95
+msgid "Choose a plan to list your business"
+msgstr "اختر باقة لإدراج نشاطك التجاري"
+
+#: inc/listing-access.php:96
+msgid "Pick a package, pay securely with PayPal, and add your listing right away."
+msgstr "اختر باقة، وادفع بأمان عبر PayPal، وأضف قائمتك فورًا."
+
+#: inc/listing-access.php:103
+msgid "Pricing: install HivePress Paid Listings and publish at least one listing package."
+msgstr "الأسعار: ثبّت إضافة HivePress Paid Listings وانشر باقة قوائم واحدة على الأقل."
+
+#: inc/listing-access.php:135
+#, php-format
+msgid "You can add %d more listing with your plan."
+msgid_plural "You can add %d more listings with your plan."
+msgstr[0] "لا يمكنك إضافة قوائم أخرى بباقتك."
+msgstr[1] "يمكنك إضافة قائمة واحدة أخرى بباقتك."
+msgstr[2] "يمكنك إضافة قائمتين أخريين بباقتك."
+msgstr[3] "يمكنك إضافة %d قوائم أخرى بباقتك."
+msgstr[4] "يمكنك إضافة %d قائمة أخرى بباقتك."
+msgstr[5] "يمكنك إضافة %d قائمة أخرى بباقتك."
+
+#: inc/listing-access.php:136
+msgid "Add a listing"
+msgstr "أضف قائمة"
+
+#: inc/listing-access.php:140
+msgid "You need an active plan before you can add a listing."
+msgstr "تحتاج إلى باقة فعّالة قبل أن تتمكن من إضافة قائمة."
+
+#: inc/listing-access.php:144
+msgid "Sign in or create an account, then choose a plan."
+msgstr "سجّل الدخول أو أنشئ حسابًا، ثم اختر باقة."
+
+#: inc/listing-access.php:145
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: inc/listing-access.php:152
+msgid "Secure payment with PayPal"
+msgstr "دفع آمن عبر PayPal"
+
+#: inc/listing-access.php:153
+msgid "Your listing is submitted as soon as payment is confirmed"
+msgstr "يتم إرسال قائمتك فور تأكيد الدفع"
+
+#: inc/topten-directory.php:186
+#, php-format
+msgid "%d m away"
+msgstr "على بُعد %d م"
+
+#: inc/topten-directory.php:187
+#, php-format
+msgid "%s km away"
+msgstr "على بُعد %s كم"
+
+#: inc/topten-directory.php:849
+msgid "Businesses"
+msgstr "الأنشطة التجارية"
+
+#: inc/topten-directory.php:852
+#, php-format
+msgid "Top %1$d Best %2$s Near You – Within %3$d km"
+msgstr "أفضل %1$d: %2$s بالقرب منك – ضمن %3$d كم"
+
+#: inc/topten-directory.php:854
+#, php-format
+msgid "Top %1$d Best %2$s Near %3$s – With Real Reviews"
+msgstr "أفضل %1$d: %2$s في %3$s – بتقييمات حقيقية"
+
+#: inc/topten-directory.php:855
+#, php-format
+msgid "Top %1$d Best %2$s – With Real Reviews"
+msgstr "أفضل %1$d: %2$s – بتقييمات حقيقية"
+
+#: inc/topten-directory.php:924
+#, php-format
+msgid "Discover the best of %s"
+msgstr "اكتشف أفضل ما في %s"
+
+#: inc/topten-directory.php:925
+msgid "Discover the best places near you"
+msgstr "اكتشف أفضل الأماكن بالقرب منك"
+
+#: inc/topten-directory.php:927
+msgid "Top 10 rankings built from real reviews, so you can choose with confidence."
+msgstr "قوائم أفضل 10 مبنية على تقييمات حقيقية، لتختار بثقة."
+
+#: inc/topten-directory.php:931
+msgid "Categories"
+msgstr "الفئات"
+
+#: inc/topten-directory.php:932
+msgid "Search all"
+msgstr "بحث شامل"
+
+#: inc/topten-directory.php:943
+msgid "What are you looking for?"
+msgstr "عمّ تبحث؟"
+
+#: inc/topten-directory.php:944
+#, php-format
+msgid "Search %s…"
+msgstr "ابحث في %s…"
+
+#: inc/topten-directory.php:944
+msgid "Spas, clinics, hotels, restaurants…"
+msgstr "منتجعات صحية، عيادات، فنادق، مطاعم…"
+
+#: inc/topten-directory.php:948 inc/topten-directory.php:1066
+msgid "Location"
+msgstr "الموقع"
+
+#: inc/topten-directory.php:949
+msgid "Near you"
+msgstr "بالقرب منك"
+
+#: inc/topten-directory.php:949
+msgid "City or area"
+msgstr "المدينة أو المنطقة"
+
+#: inc/topten-directory.php:950
+msgid "Location access is blocked. Allow it in your browser settings, or type a city or area."
+msgstr "الوصول إلى الموقع محظور. اسمح به من إعدادات المتصفح، أو اكتب مدينة أو منطقة."
+
+#: inc/topten-directory.php:950
+msgid "We couldn’t find your location. Please try again or type a city or area."
+msgstr "تعذّر تحديد موقعك. يُرجى المحاولة مرة أخرى أو كتابة مدينة أو منطقة."
+
+#: inc/topten-directory.php:950
+msgid "Your browser can’t share your location. Please type a city or area."
+msgstr "لا يمكن لمتصفحك مشاركة موقعك. يُرجى كتابة مدينة أو منطقة."
+
+#: inc/topten-directory.php:950
+msgid "Near me"
+msgstr "بالقرب مني"
+
+#: inc/topten-directory.php:979
+msgid "Explore by category"
+msgstr "تصفّح حسب الفئة"
+
+#: inc/topten-directory.php:980
+msgid "See the top-ranked places in every category."
+msgstr "اطّلع على الأماكن الأعلى تصنيفًا في كل فئة."
+
+#: inc/topten-directory.php:983
+msgid "Previous"
+msgstr "السابق"
+
+#: inc/topten-directory.php:984
+msgid "Next"
+msgstr "التالي"
+
+#: inc/topten-directory.php:995
+#, php-format
+msgid "%s place"
+msgid_plural "%s places"
+msgstr[0] "لا توجد أماكن"
+msgstr[1] "مكان واحد"
+msgstr[2] "مكانان"
+msgstr[3] "%s أماكن"
+msgstr[4] "%s مكانًا"
+msgstr[5] "%s مكان"
+
+#: inc/topten-directory.php:1010
+#, php-format
+msgid "%d filter"
+msgid_plural "%d filters"
+msgstr[0] "لا توجد عوامل تصفية"
+msgstr[1] "عامل تصفية واحد"
+msgstr[2] "عاملا تصفية"
+msgstr[3] "%d عوامل تصفية"
+msgstr[4] "%d عامل تصفية"
+msgstr[5] "%d عامل تصفية"
+
+#: inc/topten-directory.php:1010
+msgid "Filters"
+msgstr "عوامل التصفية"
+
+#: inc/topten-directory.php:1014
+msgid "Clear all"
+msgstr "مسح الكل"
+
+#: inc/topten-directory.php:1020
+msgid "Distance from you"
+msgstr "المسافة منك"
+
+#: inc/topten-directory.php:1025
+#, php-format
+msgid "Within %d km"
+msgstr "ضمن %d كم"
+
+#: inc/topten-directory.php:1030
+msgid "Anywhere"
+msgstr "أي مكان"
+
+#: inc/topten-directory.php:1036
+msgid "Traveler rating"
+msgstr "تقييم الزوار"
+
+#: inc/topten-directory.php:1043
+#, php-format
+msgid "%s & up"
+msgstr "%s فأعلى"
+
+#: inc/topten-directory.php:1045
+msgid "Any rating"
+msgstr "أي تقييم"
+
+#: inc/topten-directory.php:1052
+msgid "Suggested"
+msgstr "مقترحات"
+
+#: inc/topten-directory.php:1059
+msgid "Has reviews"
+msgstr "لديه تقييمات"
+
+#: inc/topten-directory.php:1061 inc/topten-directory.php:1151
+msgid "Apply"
+msgstr "تطبيق"
+
+#: inc/topten-directory.php:1069
+#, php-format
+msgid "Remove location %s"
+msgstr "إزالة الموقع %s"
+
+#: inc/topten-directory.php:1083
+msgid "Category"
+msgstr "الفئة"
+
+#: inc/topten-directory.php:1102
+msgid "Map of results"
+msgstr "خريطة النتائج"
+
+#: inc/topten-directory.php:1110
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
+#: inc/topten-directory.php:1111
+msgid "All categories"
+msgstr "كل الفئات"
+
+#: inc/topten-directory.php:1128
+#, php-format
+msgid "%s business"
+msgid_plural "%s businesses"
+msgstr[0] "لا توجد أنشطة تجارية"
+msgstr[1] "نشاط تجاري واحد"
+msgstr[2] "نشاطان تجاريان"
+msgstr[3] "%s أنشطة تجارية"
+msgstr[4] "%s نشاطًا تجاريًا"
+msgstr[5] "%s نشاط تجاري"
+
+#: inc/topten-directory.php:1140
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+#: inc/topten-directory.php:1143
+msgid "Recommended"
+msgstr "الموصى به"
+
+#: inc/topten-directory.php:1144
+msgid "Highest rated"
+msgstr "الأعلى تقييمًا"
+
+#: inc/topten-directory.php:1145
+msgid "Most reviewed"
+msgstr "الأكثر تقييمًا"
+
+#: inc/topten-directory.php:1146
+msgid "Newest"
+msgstr "الأحدث"
+
+#: inc/topten-directory.php:1147
+msgid "Nearest"
+msgstr "الأقرب"
+
+#: inc/topten-directory.php:1157
+msgid "No businesses match these filters"
+msgstr "لا توجد أنشطة تجارية تطابق عوامل التصفية هذه"
+
+#: inc/topten-directory.php:1158
+msgid "Try a different category or location, or clear the filters to see every business."
+msgstr "جرّب فئة أو موقعًا مختلفًا، أو امسح عوامل التصفية لعرض جميع الأنشطة التجارية."
+
+#: inc/topten-directory.php:1159
+msgid "Clear filters"
+msgstr "مسح عوامل التصفية"
+
+#: inc/topten-directory.php:1214
+msgid "View details"
+msgstr "عرض التفاصيل"
+
+#: inc/topten-directory.php:1215
+msgid "Write a review"
+msgstr "اكتب تقييمًا"
+
+#: inc/topten-directory.php:1222
+msgid "Pages"
+msgstr "الصفحات"
+
+#: inc/topten-directory.php:1224
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
+#: inc/topten-directory.php:1234
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+#: inc/topten-directory.php:1247
+msgid "Why trust our Top 10 rankings"
+msgstr "لماذا تثق بقوائم أفضل 10 لدينا"
+
+#: inc/topten-directory.php:1252
+msgid "Real reviews only"
+msgstr "تقييمات حقيقية فقط"
+
+#: inc/topten-directory.php:1253
+msgid "Every ranking comes from approved reviews written by real customers."
+msgstr "كل تصنيف مبني على تقييمات معتمدة كتبها عملاء حقيقيون."
+
+#: inc/topten-directory.php:1257
+msgid "Fair scoring"
+msgstr "تقييم عادل"
+
+#: inc/topten-directory.php:1258
+msgid "We weigh the rating by the number of reviews, so a few lucky scores can’t top the list."
+msgstr "نوازن التقييم حسب عدد المراجعات، حتى لا تتصدر القائمة بضع درجات محظوظة."
+
+#: inc/topten-directory.php:1262
+msgid "Always up to date"
+msgstr "محدّثة دائمًا"
+
+#: inc/topten-directory.php:1263
+msgid "Rankings refresh as soon as new reviews come in."
+msgstr "تتحدّث التصنيفات فور وصول تقييمات جديدة."
+
+#: inc/topten-directory.php:1273
+msgid "Own a business? Get it ranked."
+msgstr "تملك نشاطًا تجاريًا؟ اجعله ضمن التصنيف."
+
+#: inc/topten-directory.php:1274
+msgid "List your business, collect reviews and climb to the Top 10."
+msgstr "أدرج نشاطك التجاري، واجمع التقييمات، وتقدّم إلى قائمة أفضل 10."
+
+#: inc/topten-directory.php:1276
+msgid "Add your business"
+msgstr "أضف نشاطك التجاري"
+

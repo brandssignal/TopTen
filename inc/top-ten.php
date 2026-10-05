@@ -350,7 +350,7 @@ add_shortcode('top_ten', function ($atts) {
         <?php endif; ?>
 
         <?php if (!$rows) : ?>
-            <p class="topten__empty">No businesses in this category yet. Add a listing to start the ranking.</p>
+            <p class="topten__empty"><?php esc_html_e('No businesses in this category yet. Add a listing to start the ranking.', 'topten'); ?></p>
         <?php else : ?>
             <ol class="topten__list">
                 <?php foreach ($rows as $i => $row) :
@@ -376,7 +376,7 @@ add_shortcode('top_ten', function ($atts) {
                             ?>
                             <span class="topten__rank"><?php echo (int) ($i + 1); ?></span>
                             <?php if ($featured) : ?>
-                                <span class="topten__featured">Featured</span>
+                                <span class="topten__featured"><?php esc_html_e('Featured', 'topten'); ?></span>
                             <?php endif; ?>
                         </a>
 
@@ -384,7 +384,7 @@ add_shortcode('top_ten', function ($atts) {
                             <div class="topten__head">
                                 <h3 class="topten__name">
                                     <a href="<?php echo esc_url($url); ?>">
-                                        <span class="screen-reader-text"><?php echo esc_html(sprintf('Rank %d: ', $i + 1)); ?></span><?php echo esc_html(get_the_title($id)); ?>
+                                        <span class="screen-reader-text"><?php echo esc_html(sprintf(__('Rank %d:', 'topten'), $i + 1)) . ' '; ?></span><?php echo esc_html(get_the_title($id)); ?>
                                     </a>
                                 </h3>
                                 <?php if ($term) : ?>
@@ -398,7 +398,7 @@ add_shortcode('top_ten', function ($atts) {
 
                             <div class="topten__meta">
                                 <?php if ($vendor) : ?>
-                                    <span>By <a href="<?php echo esc_url(get_permalink($vendor)); ?>"><?php echo esc_html(get_the_title($vendor)); ?></a></span>
+                                    <span><?php printf(esc_html__('By %s', 'topten'), '<a href="' . esc_url(get_permalink($vendor)) . '">' . esc_html(get_the_title($vendor)) . '</a>'); ?></span>
                                 <?php endif; ?>
 
                                 <?php if (!empty($location) && is_string($location)) : ?>
@@ -415,7 +415,7 @@ add_shortcode('top_ten', function ($atts) {
 
                         <?php if ($price !== '' && $price !== null && is_scalar($price)) : ?>
                             <div class="topten__price">
-                                <small>From</small>
+                                <small><?php esc_html_e('From', 'topten'); ?></small>
                                 <strong><?php echo esc_html($a['currency'] . (is_numeric($price) ? number_format_i18n((float) $price, 0) : $price)); ?></strong>
                             </div>
                         <?php endif; ?>

@@ -1,4 +1,16 @@
 <?php
+// Translations for the theme's own text (home page, pricing, map picker…): languages/{locale}.mo.
+// Arabic variants such as ar_AE fall back to languages/ar.mo.
+add_action('after_setup_theme', function () {
+    $dir = get_stylesheet_directory() . '/languages';
+    if (!load_child_theme_textdomain('topten', $dir)) {
+        $lang = strtok(determine_locale(), '_');
+        if ($lang && is_readable("$dir/$lang.mo")) {
+            load_textdomain('topten', "$dir/$lang.mo");
+        }
+    }
+});
+
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('listinghive-parent', get_template_directory_uri() . '/style.css');
     wp_enqueue_style('listinghive-child', get_stylesheet_uri(), ['listinghive-parent']);

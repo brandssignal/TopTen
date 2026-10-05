@@ -1,0 +1,502 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TopTen\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: topten\n"
+
+#: inc/location-fallback.php:35
+msgid "Latitude"
+msgstr ""
+
+#: inc/location-fallback.php:36
+msgid "Longitude"
+msgstr ""
+
+#: inc/seed/importer.php:190 inc/seed/importer.php:190 inc/seed/importer.php:204
+msgid "TopTen Import"
+msgstr ""
+
+#: inc/seed/importer.php:220
+#, php-format
+msgid "Importing… %1$d of %2$d done. Keep this page open."
+msgstr ""
+
+#: inc/seed/importer.php:223
+msgid "Continue"
+msgstr ""
+
+#: inc/seed/importer.php:229
+msgid "Import finished."
+msgstr ""
+
+#: inc/seed/importer.php:235
+#, php-format
+msgid "Removed %d imported listing."
+msgid_plural "Removed %d imported listings."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/seed/importer.php:248
+#, php-format
+msgid "Adds %1$d well-known UAE businesses (10 per category) with a category photo and a map position. Listings start with no reviews. Imported so far: %2$d."
+msgstr ""
+
+#: inc/seed/importer.php:252
+msgid "It takes a few minutes: each listing downloads a photo and looks up its map position (one lookup per second)."
+msgstr ""
+
+#: inc/seed/importer.php:256
+msgid "Import missing listings"
+msgstr ""
+
+#: inc/seed/importer.php:256
+msgid "Import listings"
+msgstr ""
+
+#: inc/seed/importer.php:258
+msgid "Delete all imported listings and their photos?"
+msgstr ""
+
+#: inc/seed/importer.php:259
+msgid "Remove imported listings"
+msgstr ""
+
+#: inc/seed/importer.php:264
+msgid "Log"
+msgstr ""
+
+#: inc/seed/importer.php:270
+msgid "Photos: Unsplash (free to use under the Unsplash License). Map positions: © OpenStreetMap contributors."
+msgstr ""
+
+#: inc/location-picker.php:26
+msgid "Pick on map"
+msgstr ""
+
+#: inc/location-picker.php:27
+msgid "Choose the location"
+msgstr ""
+
+#: inc/location-picker.php:28
+msgid "Search for a place or address"
+msgstr ""
+
+#: inc/location-picker.php:29 inc/topten-directory.php:967
+msgid "Search"
+msgstr ""
+
+#: inc/location-picker.php:30
+msgid "My location"
+msgstr ""
+
+#: inc/location-picker.php:31
+msgid "Click the map to drop a pin, then drag it to the exact spot."
+msgstr ""
+
+#: inc/location-picker.php:32
+msgid "Finding the address…"
+msgstr ""
+
+#: inc/location-picker.php:33
+msgid "No address found here. The exact coordinates will still be saved."
+msgstr ""
+
+#: inc/location-picker.php:34
+msgid "No places found. Try another search."
+msgstr ""
+
+#: inc/location-picker.php:35
+msgid "Your location is not available."
+msgstr ""
+
+#: inc/location-picker.php:36
+msgid "The map could not load. Check your connection and try again."
+msgstr ""
+
+#: inc/location-picker.php:37
+msgid "Use this location"
+msgstr ""
+
+#: inc/location-picker.php:38
+msgid "Cancel"
+msgstr ""
+
+#: inc/location-picker.php:39
+msgid "Close"
+msgstr ""
+
+#: inc/top-ten.php:203
+#, php-format
+msgid "Rated %s out of 5"
+msgstr ""
+
+#: inc/top-ten.php:203 inc/topten-directory.php:1183
+msgid "No reviews yet"
+msgstr ""
+
+#: inc/top-ten.php:353
+msgid "No businesses in this category yet. Add a listing to start the ranking."
+msgstr ""
+
+#: inc/top-ten.php:379 inc/topten-directory.php:1060 inc/topten-directory.php:1169
+msgid "Featured"
+msgstr ""
+
+#: inc/top-ten.php:387 inc/topten-directory.php:1174
+#, php-format
+msgid "Rank %d:"
+msgstr ""
+
+#: inc/top-ten.php:401 inc/topten-directory.php:1198
+#, php-format
+msgid "By %s"
+msgstr ""
+
+#: inc/top-ten.php:411 inc/topten-directory.php:1181
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/top-ten.php:418 inc/topten-directory.php:1210
+msgid "From"
+msgstr ""
+
+#: inc/listing-access.php:95
+msgid "Choose a plan to list your business"
+msgstr ""
+
+#: inc/listing-access.php:96
+msgid "Pick a package, pay securely with PayPal, and add your listing right away."
+msgstr ""
+
+#: inc/listing-access.php:103
+msgid "Pricing: install HivePress Paid Listings and publish at least one listing package."
+msgstr ""
+
+#: inc/listing-access.php:135
+#, php-format
+msgid "You can add %d more listing with your plan."
+msgid_plural "You can add %d more listings with your plan."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/listing-access.php:136
+msgid "Add a listing"
+msgstr ""
+
+#: inc/listing-access.php:140
+msgid "You need an active plan before you can add a listing."
+msgstr ""
+
+#: inc/listing-access.php:144
+msgid "Sign in or create an account, then choose a plan."
+msgstr ""
+
+#: inc/listing-access.php:145
+msgid "Sign in"
+msgstr ""
+
+#: inc/listing-access.php:152
+msgid "Secure payment with PayPal"
+msgstr ""
+
+#: inc/listing-access.php:153
+msgid "Your listing is submitted as soon as payment is confirmed"
+msgstr ""
+
+#: inc/topten-directory.php:186
+#, php-format
+msgid "%d m away"
+msgstr ""
+
+#: inc/topten-directory.php:187
+#, php-format
+msgid "%s km away"
+msgstr ""
+
+#: inc/topten-directory.php:849
+msgid "Businesses"
+msgstr ""
+
+#: inc/topten-directory.php:852
+#, php-format
+msgid "Top %1$d Best %2$s Near You – Within %3$d km"
+msgstr ""
+
+#: inc/topten-directory.php:854
+#, php-format
+msgid "Top %1$d Best %2$s Near %3$s – With Real Reviews"
+msgstr ""
+
+#: inc/topten-directory.php:855
+#, php-format
+msgid "Top %1$d Best %2$s – With Real Reviews"
+msgstr ""
+
+#: inc/topten-directory.php:924
+#, php-format
+msgid "Discover the best of %s"
+msgstr ""
+
+#: inc/topten-directory.php:925
+msgid "Discover the best places near you"
+msgstr ""
+
+#: inc/topten-directory.php:927
+msgid "Top 10 rankings built from real reviews, so you can choose with confidence."
+msgstr ""
+
+#: inc/topten-directory.php:931
+msgid "Categories"
+msgstr ""
+
+#: inc/topten-directory.php:932
+msgid "Search all"
+msgstr ""
+
+#: inc/topten-directory.php:943
+msgid "What are you looking for?"
+msgstr ""
+
+#: inc/topten-directory.php:944
+#, php-format
+msgid "Search %s…"
+msgstr ""
+
+#: inc/topten-directory.php:944
+msgid "Spas, clinics, hotels, restaurants…"
+msgstr ""
+
+#: inc/topten-directory.php:948 inc/topten-directory.php:1066
+msgid "Location"
+msgstr ""
+
+#: inc/topten-directory.php:949
+msgid "Near you"
+msgstr ""
+
+#: inc/topten-directory.php:949
+msgid "City or area"
+msgstr ""
+
+#: inc/topten-directory.php:950
+msgid "Location access is blocked. Allow it in your browser settings, or type a city or area."
+msgstr ""
+
+#: inc/topten-directory.php:950
+msgid "We couldn’t find your location. Please try again or type a city or area."
+msgstr ""
+
+#: inc/topten-directory.php:950
+msgid "Your browser can’t share your location. Please type a city or area."
+msgstr ""
+
+#: inc/topten-directory.php:950
+msgid "Near me"
+msgstr ""
+
+#: inc/topten-directory.php:979
+msgid "Explore by category"
+msgstr ""
+
+#: inc/topten-directory.php:980
+msgid "See the top-ranked places in every category."
+msgstr ""
+
+#: inc/topten-directory.php:983
+msgid "Previous"
+msgstr ""
+
+#: inc/topten-directory.php:984
+msgid "Next"
+msgstr ""
+
+#: inc/topten-directory.php:995
+#, php-format
+msgid "%s place"
+msgid_plural "%s places"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/topten-directory.php:1010
+#, php-format
+msgid "%d filter"
+msgid_plural "%d filters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/topten-directory.php:1010
+msgid "Filters"
+msgstr ""
+
+#: inc/topten-directory.php:1014
+msgid "Clear all"
+msgstr ""
+
+#: inc/topten-directory.php:1020
+msgid "Distance from you"
+msgstr ""
+
+#: inc/topten-directory.php:1025
+#, php-format
+msgid "Within %d km"
+msgstr ""
+
+#: inc/topten-directory.php:1030
+msgid "Anywhere"
+msgstr ""
+
+#: inc/topten-directory.php:1036
+msgid "Traveler rating"
+msgstr ""
+
+#: inc/topten-directory.php:1043
+#, php-format
+msgid "%s & up"
+msgstr ""
+
+#: inc/topten-directory.php:1045
+msgid "Any rating"
+msgstr ""
+
+#: inc/topten-directory.php:1052
+msgid "Suggested"
+msgstr ""
+
+#: inc/topten-directory.php:1059
+msgid "Has reviews"
+msgstr ""
+
+#: inc/topten-directory.php:1061 inc/topten-directory.php:1151
+msgid "Apply"
+msgstr ""
+
+#: inc/topten-directory.php:1069
+#, php-format
+msgid "Remove location %s"
+msgstr ""
+
+#: inc/topten-directory.php:1083
+msgid "Category"
+msgstr ""
+
+#: inc/topten-directory.php:1102
+msgid "Map of results"
+msgstr ""
+
+#: inc/topten-directory.php:1110
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/topten-directory.php:1111
+msgid "All categories"
+msgstr ""
+
+#: inc/topten-directory.php:1128
+#, php-format
+msgid "%s business"
+msgid_plural "%s businesses"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/topten-directory.php:1140
+msgid "Sort by"
+msgstr ""
+
+#: inc/topten-directory.php:1143
+msgid "Recommended"
+msgstr ""
+
+#: inc/topten-directory.php:1144
+msgid "Highest rated"
+msgstr ""
+
+#: inc/topten-directory.php:1145
+msgid "Most reviewed"
+msgstr ""
+
+#: inc/topten-directory.php:1146
+msgid "Newest"
+msgstr ""
+
+#: inc/topten-directory.php:1147
+msgid "Nearest"
+msgstr ""
+
+#: inc/topten-directory.php:1157
+msgid "No businesses match these filters"
+msgstr ""
+
+#: inc/topten-directory.php:1158
+msgid "Try a different category or location, or clear the filters to see every business."
+msgstr ""
+
+#: inc/topten-directory.php:1159
+msgid "Clear filters"
+msgstr ""
+
+#: inc/topten-directory.php:1214
+msgid "View details"
+msgstr ""
+
+#: inc/topten-directory.php:1215
+msgid "Write a review"
+msgstr ""
+
+#: inc/topten-directory.php:1222
+msgid "Pages"
+msgstr ""
+
+#: inc/topten-directory.php:1224
+msgid "Previous page"
+msgstr ""
+
+#: inc/topten-directory.php:1234
+msgid "Next page"
+msgstr ""
+
+#: inc/topten-directory.php:1247
+msgid "Why trust our Top 10 rankings"
+msgstr ""
+
+#: inc/topten-directory.php:1252
+msgid "Real reviews only"
+msgstr ""
+
+#: inc/topten-directory.php:1253
+msgid "Every ranking comes from approved reviews written by real customers."
+msgstr ""
+
+#: inc/topten-directory.php:1257
+msgid "Fair scoring"
+msgstr ""
+
+#: inc/topten-directory.php:1258
+msgid "We weigh the rating by the number of reviews, so a few lucky scores can’t top the list."
+msgstr ""
+
+#: inc/topten-directory.php:1262
+msgid "Always up to date"
+msgstr ""
+
+#: inc/topten-directory.php:1263
+msgid "Rankings refresh as soon as new reviews come in."
+msgstr ""
+
+#: inc/topten-directory.php:1273
+msgid "Own a business? Get it ranked."
+msgstr ""
+
+#: inc/topten-directory.php:1274
+msgid "List your business, collect reviews and climb to the Top 10."
+msgstr ""
+
+#: inc/topten-directory.php:1276
+msgid "Add your business"
+msgstr ""
+
