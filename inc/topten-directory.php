@@ -418,7 +418,9 @@ add_action('save_post_hp_listing', function ($id, $post) {
 /* ---------- Assets ---------- */
 
 function ttd_enqueue($with_map) {
-    wp_enqueue_style('topten-font', 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap', [], null);
+    $arabic = strpos(determine_locale(), 'ar') === 0;  // Arabic letters come from Tajawal
+    wp_enqueue_style('topten-font', 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800'
+        . ($arabic ? '&family=Tajawal:wght@400;500;700;800' : '') . '&display=swap', [], null);
     if ($with_map) {
         wp_enqueue_style('leaflet', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', [], '1.9.4');
         wp_enqueue_script('leaflet', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', [], '1.9.4', true);
@@ -576,7 +578,7 @@ function ttd_print_styles() {
     .ttd{--ttd-ink:#1a1a1a;--ttd-muted:#5c5c5c;--ttd-line:#e0e0e0;--ttd-soft:#f2f2f2;--ttd-mint:#34e0a1;--ttd-mint-soft:#e1f8ee;--ttd-green:#00aa6c;
          --ttd-gutter:clamp(1rem,3vw,2.5rem);--ttd-radius:14px;
          container:ttd/inline-size;color:var(--ttd-ink);background:#fff;
-         font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+         font-family:"Plus Jakarta Sans","Tajawal",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
     .ttd--bleed{width:100vw;max-width:100vw;margin-inline:calc(50% - 50vw)}
     .ttd *{box-sizing:border-box}
     .ttd a{color:inherit}
@@ -784,6 +786,8 @@ function ttd_print_styles() {
       .ttd-badge{display:none}
     }
     @media (prefers-reduced-motion:reduce){.ttd *{transition:none!important}}
+    /* Arabic: tight letter-spacing breaks joined letters */
+    .rtl .ttd *,[dir="rtl"] .ttd *,.ttd:lang(ar) *{letter-spacing:normal}
     </style>
     <?php
 }
@@ -1271,7 +1275,7 @@ add_shortcode('topten_directory', function ($atts) {
                     <div class="ttd-cta">
                         <div>
                             <h2><?php esc_html_e('Own a business? Get it ranked.', 'topten'); ?></h2>
-                            <p><?php esc_html_e('List your business for free, collect reviews and climb to the Top 10.', 'topten'); ?></p>
+                            <p><?php esc_html_e('List your business, collect reviews and climb to the Top 10.', 'topten'); ?></p>
                         </div>
                         <a class="ttd-btn ttd-btn--dark" href="<?php echo esc_url($submit_url); ?>"><?php echo ttd_icon('plus'); ?><?php esc_html_e('Add your business', 'topten'); ?></a>
                     </div>
