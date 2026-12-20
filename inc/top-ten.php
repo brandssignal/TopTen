@@ -359,7 +359,7 @@ add_shortcode('top_ten', function ($atts) {
                     $featured = (bool) get_post_meta($id, 'hp_featured', true);
                     $location = get_post_meta($id, 'hp_location', true);
                     $price    = get_post_meta($id, $price_key, true);
-                    $desc     = wp_trim_words(wp_strip_all_tags(strip_shortcodes(get_post_field('post_content', $id))), 24, '…');
+                    $desc     = wp_trim_words(wp_strip_all_tags(strip_shortcodes(topten_listing_text($id, 'description', get_post_field('post_content', $id)))), 24, '…');
 
                     $terms = wp_get_post_terms($id, 'hp_listing_category');
                     $term  = (!is_wp_error($terms) && $terms) ? $terms[0] : null;

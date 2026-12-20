@@ -19,6 +19,7 @@ const TOPTEN_SEED_BATCH = 4;
 
 function topten_seed_items() {
     $data  = require __DIR__ . '/uae-listings.php';
+    $ar    = require __DIR__ . '/uae-listings-ar.php';
     $items = [];
     foreach ($data as $category => $group) {
         foreach ($group['items'] as $i => $item) {
@@ -31,6 +32,7 @@ function topten_seed_items() {
                 'area'        => $item[1] . ', United Arab Emirates',
                 'description' => $item[3],
                 'photo'       => $group['photos'][$i % count($group['photos'])],
+                'ar'          => isset($ar[$item[0]]) ? $ar[$item[0]] : null,  // [title, location, description]
             ];
         }
     }
@@ -137,6 +139,7 @@ function topten_seed_one($item) {
 
     update_post_meta($id, TOPTEN_SEED_META, $item['key']);
     update_post_meta($id, 'hp_location', $item['location']);
+    topten_seed_set_arabic($id, $item);
     if ($category_id) {
         wp_set_object_terms($id, [$category_id], 'hp_listing_category');
     }
@@ -160,6 +163,36 @@ function topten_seed_one($item) {
     }
 
     return sprintf('%s: added to %s, %s, %s', $item['name'], $item['category'], $image, $where);
+}
+
+/** Fills the listing's Arabic title, location and description, keeping any already entered. */
+function topten_seed_set_arabic($listing_id, $item) {
+    if (empty($item['ar'])) {
+        return false;
+    }
+    $changed = false;
+    foreach (['hp_title_ar' => 0, 'hp_location_ar' => 1, 'hp_description_ar' => 2] as $key => $i) {
+        if (trim((string) get_post_meta($listing_id, $key, true)) === '') {
+            update_post_meta($listing_id, $key, $item['ar'][$i]);
+            $changed = true;
+        }
+    }
+    return $changed;
+}
+
+/** Adds the Arabic text to listings this tool imported earlier. Returns how many were updated. */
+function topten_seed_add_arabic() {
+    $count = 0;
+    foreach (topten_seed_items() as $item) {
+        $id = topten_seed_existing($item['key']);
+        if ($id && topten_seed_set_arabic($id, $item)) {
+            $count++;
+        }
+    }
+    if (function_exists('topten_flush_cache')) {
+        topten_flush_cache();
+    }
+    return $count;
 }
 
 function topten_seed_remove() {
@@ -225,9 +258,11 @@ function topten_seed_page() {
             if (function_exists('topten_flush_cache')) {
                 topten_flush_cache();
             }
-            delete_transient('ttd_locations_' . (function_exists('topten_cache_version') ? topten_cache_version() : 1));
             echo '<div class="notice notice-success"><p>' . esc_html__('Import finished.', 'topten') . '</p></div>';
         }
+    } elseif ($action === 'arabic' && check_admin_referer('topten_seed_arabic')) {
+        $updated = topten_seed_add_arabic();
+        echo '<div class="notice notice-success"><p>' . esc_html(sprintf(_n('Added Arabic text to %d imported listing.', 'Added Arabic text to %d imported listings.', $updated, 'topten'), $updated)) . '</p></div>';
     } elseif ($action === 'remove' && check_admin_referer('topten_seed_remove')) {
         $removed = topten_seed_remove();
         delete_option('topten_seed_log');
@@ -255,6 +290,8 @@ function topten_seed_page() {
     echo '<a class="button button-primary" href="' . esc_url(wp_nonce_url(add_query_arg(['topten_seed' => 'run', 'step' => 0], $page), 'topten_seed_run')) . '">'
         . esc_html($imported ? __('Import missing listings', 'topten') : __('Import listings', 'topten')) . '</a> ';
     if ($imported) {
+        echo '<a class="button" href="' . esc_url(wp_nonce_url(add_query_arg(['topten_seed' => 'arabic'], $page), 'topten_seed_arabic')) . '">'
+            . esc_html__('Add Arabic to imported listings', 'topten') . '</a> ';
         echo '<a class="button" href="' . esc_url(wp_nonce_url(add_query_arg(['topten_seed' => 'remove'], $page), 'topten_seed_remove')) . '" onclick="return confirm(' . esc_attr(wp_json_encode(__('Delete all imported listings and their photos?', 'topten'))) . ')">'
             . esc_html__('Remove imported listings', 'topten') . '</a>';
     }

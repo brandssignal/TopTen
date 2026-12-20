@@ -80,7 +80,11 @@ function ttd_search($f, $min_reviews) {
 
     $meta_query = [];
     if ($f['loc'] !== '' && !$f['near']) {
-        $meta_query[] = ['key' => 'hp_location', 'value' => $f['loc'], 'compare' => 'LIKE'];
+        $meta_query[] = [
+            'relation' => 'OR',
+            ['key' => 'hp_location', 'value' => $f['loc'], 'compare' => 'LIKE'],
+            ['key' => 'hp_location_ar', 'value' => $f['loc'], 'compare' => 'LIKE'],
+        ];
     }
     if ($f['featured']) {
         $meta_query[] = ['key' => 'hp_featured', 'value' => ['', '0'], 'compare' => 'NOT IN'];
@@ -90,6 +94,20 @@ function ttd_search($f, $min_reviews) {
     }
 
     $ids = get_posts($args);
+
+    // Keywords typed in Arabic: also match the listings' Arabic title and description.
+    if ($f['q'] !== '') {
+        $ar_args = $args;
+        unset($ar_args['s']);
+        $ar_args['meta_query']   = isset($args['meta_query']) ? $args['meta_query'] : [];
+        $ar_args['meta_query'][] = [
+            'relation' => 'OR',
+            ['key' => 'hp_title_ar', 'value' => $f['q'], 'compare' => 'LIKE'],
+            ['key' => 'hp_description_ar', 'value' => $f['q'], 'compare' => 'LIKE'],
+        ];
+        $ids = array_values(array_unique(array_merge($ids, get_posts($ar_args))));
+    }
+
     if (!$ids) {
         return [];
     }
@@ -269,7 +287,7 @@ function ttd_term_image($term) {
 function ttd_listing($id, $price_key) {
     $vendor_id = (int) wp_get_post_parent_id($id);
     $terms     = wp_get_post_terms($id, 'hp_listing_category');
-    $content   = wp_strip_all_tags(strip_shortcodes(get_post_field('post_content', $id)));
+    $content   = wp_strip_all_tags(strip_shortcodes(topten_listing_text($id, 'description', get_post_field('post_content', $id))));
 
     return [
         'url'      => get_permalink($id),
@@ -290,23 +308,27 @@ function ttd_listing($id, $price_key) {
  * plus HivePress regions when the Geolocation extension creates them. Most used first.
  */
 function ttd_locations($limit = 60) {
-    $cache_key = 'ttd_locations_' . topten_cache_version();
+    // Arabic pages suggest places from the listings' Arabic locations, when there are any.
+    $meta_key  = function_exists('topten_listing_ar_active') && topten_listing_ar_active() ? 'hp_location_ar' : 'hp_location';
+    $cache_key = 'ttd_locations_' . $meta_key . '_' . topten_cache_version();
     $cached    = get_transient($cache_key);
     if ($cached !== false) {
         return array_slice($cached, 0, $limit);
     }
 
     global $wpdb;
-    $addresses = $wpdb->get_col(
-        "SELECT pm.meta_value FROM {$wpdb->postmeta} pm
+    $query = "SELECT pm.meta_value FROM {$wpdb->postmeta} pm
          INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-         WHERE pm.meta_key = 'hp_location' AND pm.meta_value <> ''
-           AND p.post_type = 'hp_listing' AND p.post_status = 'publish'"
-    );
+         WHERE pm.meta_key = %s AND pm.meta_value <> ''
+           AND p.post_type = 'hp_listing' AND p.post_status = 'publish'";
+    $addresses = $wpdb->get_col($wpdb->prepare($query, $meta_key));
+    if (!$addresses && $meta_key !== 'hp_location') {
+        $addresses = $wpdb->get_col($wpdb->prepare($query, 'hp_location'));
+    }
 
     $counts = [];
     foreach ((array) $addresses as $address) {
-        foreach (array_unique(array_map('trim', explode(',', $address))) as $part) {
+        foreach (array_unique(array_map('trim', preg_split('/[,،]/u', $address))) as $part) {
             // Skip street numbers, postcodes and other fragments that aren't place names.
             if (mb_strlen($part) < 2 || preg_match('/\d/', $part)) {
                 continue;
@@ -379,7 +401,7 @@ function ttd_coords($id, $allow_lookup = true, &$looked_up = false) {
         }
     }
 
-    $address = trim((string) get_post_meta($id, 'hp_location', true));
+    $address = trim((string) topten_raw_meta($id, 'hp_location'));  // English address, even on Arabic pages
     if ($address === '') {
         return null;
     }
