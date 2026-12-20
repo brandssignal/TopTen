@@ -32,6 +32,25 @@ jobs:
         if: env.FTP_SERVER == ''
         run: echo "::notice::No FTP secrets for ${{ matrix.site }} (${{ matrix.secret_prefix }}FTP_SERVER). Skipping this site."
 
+      # The FTP account must point at the child theme's folder. If it points at the site root,
+      # the theme's files (its .htaccess included) would overwrite WordPress's and take the site down.
+      - name: Refuse to upload into a site root
+        if: env.FTP_SERVER != ''
+        env:
+          SITE: ${{ matrix.site }}
+          TLS: ${{ matrix.protocol == 'ftps' && '--ssl-reqd --insecure' || '' }}
+        run: |
+          # shellcheck disable=SC2086
+          if ! listing=$(curl --silent --show-error --max-time 60 $TLS --user "$FTP_USERNAME:$FTP_PASSWORD" --list-only "ftp://$FTP_SERVER/"); then
+            echo "::error::Could not list the FTP folder for $SITE; not uploading."
+            exit 1
+          fi
+          if printf '%s\n' "$listing" | grep -qxE 'wp-config\.php|wp-admin|wp-includes|wp-content|public_html'; then
+            echo "::error::The FTP account for $SITE opens the website root, not the theme folder. Set its directory to public_html/wp-content/themes/<theme-folder>. Nothing was uploaded."
+            exit 1
+          fi
+          echo "FTP folder looks like a theme folder: OK"
+
       - uses: actions/checkout@v4
         if: env.FTP_SERVER != ''
 
