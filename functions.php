@@ -16,6 +16,9 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('listinghive-child', get_stylesheet_uri(), ['listinghive-parent']);
 });
 
+// Arabic translations for HivePress, its extensions and ListingHive, installed into wp-content/languages.
+require_once get_stylesheet_directory() . '/inc/bundled-translations.php';
+
 // Top 10 ranking shortcode: [top_ten category="salons-spas"]
 require_once get_stylesheet_directory() . '/inc/top-ten.php';
 

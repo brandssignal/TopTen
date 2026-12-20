@@ -1,0 +1,169 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: HivePress Geolocation\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11) ? 4 : 5))));\n"
+"X-Generator: TopTen theme (Arabic translation)\n"
+
+msgid "Enable sorting by distance"
+msgstr "تفعيل الترتيب حسب المسافة"
+
+msgid "Check this option to sort entries by distance instead of date when searched by location."
+msgstr "فعّل هذا الخيار لترتيب العناصر حسب المسافة بدلًا من التاريخ عند البحث بالموقع."
+
+msgid "Use the legacy version of Places API"
+msgstr "استخدام الإصدار القديم من Places API"
+
+msgid "Check this option to prevent displaying exact locations."
+msgstr "فعّل هذا الخيار لمنع عرض المواقع الدقيقة."
+
+msgid "Postcode"
+msgstr "الرمز البريدي"
+
+msgid "District"
+msgstr "الحي"
+
+msgid "City"
+msgstr "المدينة"
+
+msgid "Subregion"
+msgstr "المنطقة الفرعية"
+
+msgid "Country"
+msgstr "الدولة"
+
+msgid "Select which region types should have page creation and location search enabled."
+msgstr "اختر أنواع المناطق التي يُفعَّل لها إنشاء الصفحات والبحث بالموقع."
+
+msgid "Region Types"
+msgstr "أنواع المناطق"
+
+msgid "Check this option to create pages for regions and enable region-specific search."
+msgstr "فعّل هذا الخيار لإنشاء صفحات للمناطق وتفعيل البحث حسب المنطقة."
+
+msgid "Allow users to adjust the radius"
+msgstr "السماح للمستخدمين بتعديل نطاق البحث"
+
+msgid "Set the maximum radius allowed for the location search."
+msgstr "حدّد أقصى نطاق مسموح به للبحث بالموقع."
+
+msgid "Maximum Radius"
+msgstr "أقصى نطاق"
+
+msgid "Set the default radius used for the location search."
+msgstr "حدّد النطاق الافتراضي المستخدم للبحث بالموقع."
+
+msgid "Longitude"
+msgstr "خط الطول"
+
+msgid "Latitude"
+msgstr "خط العرض"
+
+msgid "Use miles instead of kilometers"
+msgstr "استخدام الأميال بدلًا من الكيلومترات"
+
+msgid "Set the maximum allowed zoom level for maps."
+msgstr "حدّد أقصى مستوى تكبير مسموح به للخرائط."
+
+msgid "Select countries to restrict the location of the search results."
+msgstr "اختر الدول لتقييد موقع نتائج البحث."
+
+msgid "Choose the map provider and set the API credentials for it in the Integrations section."
+msgstr "اختر مزوّد الخرائط واضبط بيانات API الخاصة به في قسم التكاملات."
+
+msgid "Select the content types that should have the location features."
+msgstr "اختر أنواع المحتوى التي يجب أن تتوفر فيها ميزات الموقع."
+
+msgid "Content Types"
+msgstr "أنواع المحتوى"
+
+msgctxt "kilometers"
+msgid "km"
+msgstr "كم"
+
+msgctxt "miles"
+msgid "mi"
+msgstr "ميل"
+
+msgid "Set the API key without HTTP restrictions used for generating regions from locations."
+msgstr "اضبط مفتاح API بدون قيود HTTP المستخدم لإنشاء المناطق من المواقع."
+
+msgctxt "sort order"
+msgid "Distance"
+msgstr "المسافة"
+
+msgid "Generate regions from locations"
+msgstr "إنشاء المناطق من المواقع"
+
+msgid "Map Provider"
+msgstr "مزوّد الخرائط"
+
+msgid "Map"
+msgstr "الخريطة"
+
+msgid "No regions found"
+msgstr "لم يُعثر على مناطق"
+
+msgid "Search Regions"
+msgstr "البحث في المناطق"
+
+msgid "Parent Region"
+msgstr "المنطقة الأم"
+
+msgid "View Region"
+msgstr "عرض المنطقة"
+
+msgid "Update Region"
+msgstr "تحديث المنطقة"
+
+msgid "Edit Region"
+msgstr "تحرير المنطقة"
+
+msgid "Add Region"
+msgstr "إضافة منطقة"
+
+msgid "Region"
+msgstr "المنطقة"
+
+msgid "Regions"
+msgstr "المناطق"
+
+msgid "Hide the exact address"
+msgstr "إخفاء العنوان الدقيق"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Zoom"
+msgstr "التكبير"
+
+msgid "Radius"
+msgstr "نطاق البحث"
+
+msgid "Countries"
+msgstr "الدول"
+
+msgid "Geolocation"
+msgstr "تحديد الموقع الجغرافي"
+
+msgid "Allow users to search listings by location."
+msgstr "السماح للمستخدمين بالبحث في القوائم حسب الموقع."
+
+msgid "https://hivepress.io/"
+msgstr "https://hivepress.io/"
+
+msgid "HivePress"
+msgstr "HivePress"
+
+msgid "HivePress Geolocation"
+msgstr "HivePress Geolocation"
+
+msgid "Location"
+msgstr "الموقع"
+
+msgid "Locate Me"
+msgstr "حدّد موقعي"

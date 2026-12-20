@@ -1,0 +1,423 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ListingHive\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11) ? 4 : 5))));\n"
+"X-Generator: TopTen theme (Arabic translation)\n"
+
+msgid "A multipurpose WordPress theme designed for directories, classifieds, and marketplaces. By default, it's a lightweight yet customizable blog theme that allows changing colors, fonts, and backgrounds to match your brand. Paired with the HivePress plugin, it can be used to build any type of directory or listing website — from business directories and job boards to real estate, classified ads, and service marketplaces. There are no niche limitations for listing-based websites, so whether it’s a car dealership, member or staff directory, store locator, event or restaurant guide, neighborhood business directory, or basically any website based on posting and searching listings — ListingHive is a solid choice."
+msgstr "قالب ووردبريس متعدد الأغراض مصمم للأدلة والإعلانات المبوبة والأسواق الإلكترونية. افتراضيًا، هو قالب مدونة خفيف وقابل للتخصيص يتيح تغيير الألوان والخطوط والخلفيات لتناسب علامتك التجارية. وعند استخدامه مع إضافة HivePress، يمكن استخدامه لبناء أي نوع من مواقع الأدلة أو القوائم — من أدلة الأعمال ولوحات الوظائف إلى العقارات والإعلانات المبوبة وأسواق الخدمات. لا توجد قيود على المجال لمواقع القوائم، فسواء كان معرض سيارات أو دليل أعضاء أو موظفين أو محدد مواقع متاجر أو دليل فعاليات أو مطاعم أو دليل أعمال محلي، أو أي موقع يقوم على نشر القوائم والبحث فيها — فإن ListingHive خيار قوي."
+
+msgid "ListingHive"
+msgstr "ListingHive"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "%s Post"
+msgid_plural "%s Posts"
+msgstr[0] "لا توجد منشورات"
+msgstr[1] "منشور واحد"
+msgstr[2] "منشوران"
+msgstr[3] "%s منشورات"
+msgstr[4] "%s منشورًا"
+msgstr[5] "%s منشور"
+
+msgid "Enable parallax effect"
+msgstr "تفعيل تأثير المنظر المتحرك"
+
+msgctxt "post"
+msgid "Pinned"
+msgstr "مثبّت"
+
+msgctxt "noun"
+msgid "Search"
+msgstr "بحث"
+
+msgid "Reply"
+msgstr "رد"
+
+msgid "Read More"
+msgstr "اقرأ المزيد"
+
+msgid "By %s"
+msgstr "بواسطة %s"
+
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
+msgstr "عذرًا، لا توجد نتائج تطابق كلمات البحث. يُرجى المحاولة مرة أخرى بكلمات مختلفة."
+
+msgid "Nothing found"
+msgstr "لم يُعثر على شيء"
+
+msgid "Cancel Reply"
+msgstr "إلغاء الرد"
+
+msgid "Comments"
+msgstr "التعليقات"
+
+msgid "https://hivepress.io/themes/listinghive"
+msgstr "https://hivepress.io/themes/listinghive"
+
+msgid "https://hivepress.io"
+msgstr "https://hivepress.io"
+
+msgid "HivePress"
+msgstr "HivePress"
+
+msgid "If you want to start with the %1$s demo content, please follow <a href=\"%2$s\" target=\"_blank\">this screencast</a> to import it."
+msgstr "إذا أردت البدء بمحتوى %1$s التجريبي، يُرجى اتباع <a href=\"%2$s\" target=\"_blank\">هذا الفيديو التوضيحي</a> لاستيراده."
+
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+msgid "Layout"
+msgstr "التخطيط"
+
+msgid "Hide page title"
+msgstr "إخفاء عنوان الصفحة"
+
+msgid "Hide site header"
+msgstr "إخفاء ترويسة الموقع"
+
+msgid "Hide site footer"
+msgstr "إخفاء تذييل الموقع"
+
+msgid "Hide post header"
+msgstr "إخفاء ترويسة المقالة"
+
+msgid "Blog"
+msgstr "المدونة"
+
+msgctxt "area"
+msgid "sidebar"
+msgstr "الشريط الجانبي"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Shop"
+msgstr "المتجر"
+
+msgid "Site"
+msgstr "الموقع"
+
+msgctxt "area"
+msgid "footer"
+msgstr "التذييل"
+
+msgid "Header"
+msgstr "الترويسة"
+
+msgid "Footer"
+msgstr "التذييل"
+
+msgid "Copyright Notice"
+msgstr "إشعار حقوق النشر"
+
+msgid "Enable page loading screen"
+msgstr "تفعيل شاشة تحميل الصفحة"
+
+msgid "Colors"
+msgstr "الألوان"
+
+msgid "Primary Color"
+msgstr "اللون الأساسي"
+
+msgid "Secondary Color"
+msgstr "اللون الثانوي"
+
+msgid "Fonts"
+msgstr "الخطوط"
+
+msgid "Heading Font"
+msgstr "خط العناوين"
+
+msgid "Heading Font Weight"
+msgstr "سماكة خط العناوين"
+
+msgid "Body Font"
+msgstr "خط النص"
+
+msgid "Install Required Plugins"
+msgstr "تثبيت الإضافات المطلوبة"
+
+msgid "Install Plugins"
+msgstr "تثبيت الإضافات"
+
+msgid "Installing Plugin: %s"
+msgstr "جارٍ تثبيت الإضافة: %s"
+
+msgid "Updating Plugin: %s"
+msgstr "جارٍ تحديث الإضافة: %s"
+
+msgid "Something went wrong with the plugin API."
+msgstr "حدث خطأ في واجهة برمجة الإضافات."
+
+msgid "Begin installing plugin"
+msgid_plural "Begin installing plugins"
+msgstr[0] "بدء تثبيت الإضافات"
+msgstr[1] "بدء تثبيت الإضافة"
+msgstr[2] "بدء تثبيت الإضافتين"
+msgstr[3] "بدء تثبيت الإضافات"
+msgstr[4] "بدء تثبيت الإضافات"
+msgstr[5] "بدء تثبيت الإضافات"
+
+msgid "Begin updating plugin"
+msgid_plural "Begin updating plugins"
+msgstr[0] "بدء تحديث الإضافات"
+msgstr[1] "بدء تحديث الإضافة"
+msgstr[2] "بدء تحديث الإضافتين"
+msgstr[3] "بدء تحديث الإضافات"
+msgstr[4] "بدء تحديث الإضافات"
+msgstr[5] "بدء تحديث الإضافات"
+
+msgid "Begin activating plugin"
+msgid_plural "Begin activating plugins"
+msgstr[0] "بدء تفعيل الإضافات"
+msgstr[1] "بدء تفعيل الإضافة"
+msgstr[2] "بدء تفعيل الإضافتين"
+msgstr[3] "بدء تفعيل الإضافات"
+msgstr[4] "بدء تفعيل الإضافات"
+msgstr[5] "بدء تفعيل الإضافات"
+
+msgid "Return to Required Plugins Installer"
+msgstr "العودة إلى مثبّت الإضافات المطلوبة"
+
+msgid "Return to the Dashboard"
+msgstr "العودة إلى لوحة التحكم"
+
+msgid "Plugin activated successfully."
+msgstr "تم تفعيل الإضافة بنجاح."
+
+msgid "The following plugin was activated successfully:"
+msgid_plural "The following plugins were activated successfully:"
+msgstr[0] "تم تفعيل الإضافات التالية بنجاح:"
+msgstr[1] "تم تفعيل الإضافة التالية بنجاح:"
+msgstr[2] "تم تفعيل الإضافتين التاليتين بنجاح:"
+msgstr[3] "تم تفعيل الإضافات التالية بنجاح:"
+msgstr[4] "تم تفعيل الإضافات التالية بنجاح:"
+msgstr[5] "تم تفعيل الإضافات التالية بنجاح:"
+
+msgid "No action taken. Plugin %1$s was already active."
+msgstr "لم يُتخذ أي إجراء. الإضافة %1$s مفعّلة بالفعل."
+
+msgid "Plugin not activated. A higher version of %s is needed for this theme. Please update the plugin."
+msgstr "لم يتم تفعيل الإضافة. يلزم إصدار أحدث من %s لهذا القالب. يُرجى تحديث الإضافة."
+
+msgid "All plugins installed and activated successfully. %1$s"
+msgstr "تم تثبيت جميع الإضافات وتفعيلها بنجاح. %1$s"
+
+msgid "Dismiss this notice"
+msgstr "تجاهل هذا الإشعار"
+
+msgid "There are one or more required or recommended plugins to install, update or activate."
+msgstr "هناك إضافة أو أكثر مطلوبة أو موصى بها للتثبيت أو التحديث أو التفعيل."
+
+msgid "Please contact the administrator of this site for help."
+msgstr "يُرجى التواصل مع مسؤول هذا الموقع للمساعدة."
+
+msgid "This plugin needs to be updated to be compatible with your theme."
+msgstr "هذه الإضافة بحاجة إلى تحديث لتتوافق مع قالبك."
+
+msgid "Update Required"
+msgstr "التحديث مطلوب"
+
+msgid "The remote plugin package does not contain a folder with the desired slug and renaming did not work."
+msgstr "حزمة الإضافة البعيدة لا تحتوي على مجلد بالاسم المطلوب، ولم تنجح إعادة التسمية."
+
+msgid "Please contact the plugin provider and ask them to package their plugin according to the WordPress guidelines."
+msgstr "يُرجى التواصل مع مزوّد الإضافة ومطالبته بتغليف إضافته وفق إرشادات ووردبريس."
+
+msgid "The remote plugin package consists of more than one file, but the files are not packaged in a folder."
+msgstr "حزمة الإضافة البعيدة تتكون من أكثر من ملف، لكن الملفات غير مضمّنة في مجلد."
+
+msgctxt "plugin A *and* plugin B"
+msgid "and"
+msgstr "و"
+
+msgid "TGMPA v%s"
+msgstr "TGMPA الإصدار %s"
+
+msgid "Required"
+msgstr "مطلوبة"
+
+msgid "Recommended"
+msgstr "موصى بها"
+
+msgid "WordPress Repository"
+msgstr "مستودع ووردبريس"
+
+msgid "External Source"
+msgstr "مصدر خارجي"
+
+msgid "Pre-Packaged"
+msgstr "مضمّنة مسبقًا"
+
+msgid "Not Installed"
+msgstr "غير مثبتة"
+
+msgid "Installed But Not Activated"
+msgstr "مثبتة لكن غير مفعّلة"
+
+msgid "Active"
+msgstr "مفعّلة"
+
+msgid "Required Update not Available"
+msgstr "التحديث المطلوب غير متاح"
+
+msgid "Requires Update"
+msgstr "تتطلب تحديثًا"
+
+msgid "Update recommended"
+msgstr "يُنصح بالتحديث"
+
+msgctxt "Install/Update Status"
+msgid "%1$s, %2$s"
+msgstr "%1$s، %2$s"
+
+msgctxt "plugins"
+msgid "All <span class=\"count\">(%s)</span>"
+msgid_plural "All <span class=\"count\">(%s)</span>"
+msgstr[0] "الكل <span class=\"count\">(%s)</span>"
+msgstr[1] "الكل <span class=\"count\">(%s)</span>"
+msgstr[2] "الكل <span class=\"count\">(%s)</span>"
+msgstr[3] "الكل <span class=\"count\">(%s)</span>"
+msgstr[4] "الكل <span class=\"count\">(%s)</span>"
+msgstr[5] "الكل <span class=\"count\">(%s)</span>"
+
+msgid "To Install <span class=\"count\">(%s)</span>"
+msgid_plural "To Install <span class=\"count\">(%s)</span>"
+msgstr[0] "للتثبيت <span class=\"count\">(%s)</span>"
+msgstr[1] "للتثبيت <span class=\"count\">(%s)</span>"
+msgstr[2] "للتثبيت <span class=\"count\">(%s)</span>"
+msgstr[3] "للتثبيت <span class=\"count\">(%s)</span>"
+msgstr[4] "للتثبيت <span class=\"count\">(%s)</span>"
+msgstr[5] "للتثبيت <span class=\"count\">(%s)</span>"
+
+msgid "Update Available <span class=\"count\">(%s)</span>"
+msgid_plural "Update Available <span class=\"count\">(%s)</span>"
+msgstr[0] "تحديث متاح <span class=\"count\">(%s)</span>"
+msgstr[1] "تحديث متاح <span class=\"count\">(%s)</span>"
+msgstr[2] "تحديث متاح <span class=\"count\">(%s)</span>"
+msgstr[3] "تحديثات متاحة <span class=\"count\">(%s)</span>"
+msgstr[4] "تحديثات متاحة <span class=\"count\">(%s)</span>"
+msgstr[5] "تحديثات متاحة <span class=\"count\">(%s)</span>"
+
+msgid "To Activate <span class=\"count\">(%s)</span>"
+msgid_plural "To Activate <span class=\"count\">(%s)</span>"
+msgstr[0] "للتفعيل <span class=\"count\">(%s)</span>"
+msgstr[1] "للتفعيل <span class=\"count\">(%s)</span>"
+msgstr[2] "للتفعيل <span class=\"count\">(%s)</span>"
+msgstr[3] "للتفعيل <span class=\"count\">(%s)</span>"
+msgstr[4] "للتفعيل <span class=\"count\">(%s)</span>"
+msgstr[5] "للتفعيل <span class=\"count\">(%s)</span>"
+
+msgctxt "as in: \"version nr unknown\""
+msgid "unknown"
+msgstr "غير معروف"
+
+msgid "Installed version:"
+msgstr "الإصدار المثبت:"
+
+msgid "Minimum required version:"
+msgstr "أدنى إصدار مطلوب:"
+
+msgid "Available version:"
+msgstr "الإصدار المتاح:"
+
+msgid "No plugins to install, update or activate."
+msgstr "لا توجد إضافات للتثبيت أو التحديث أو التفعيل."
+
+msgid "Plugin"
+msgstr "الإضافة"
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Version"
+msgstr "الإصدار"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Install %2$s"
+msgstr "تثبيت %2$s"
+
+msgid "Update %2$s"
+msgstr "تحديث %2$s"
+
+msgid "Activate %2$s"
+msgstr "تفعيل %2$s"
+
+msgid "Upgrade message from the plugin author:"
+msgstr "رسالة الترقية من مطوّر الإضافة:"
+
+msgid "Install"
+msgstr "تثبيت"
+
+msgid "Update"
+msgstr "تحديث"
+
+msgid "Activate"
+msgstr "تفعيل"
+
+msgid "No plugins were selected to be installed. No action taken."
+msgstr "لم يتم اختيار أي إضافات للتثبيت. لم يُتخذ أي إجراء."
+
+msgid "No plugins were selected to be updated. No action taken."
+msgstr "لم يتم اختيار أي إضافات للتحديث. لم يُتخذ أي إجراء."
+
+msgid "No plugins are available to be installed at this time."
+msgstr "لا توجد إضافات متاحة للتثبيت حاليًا."
+
+msgid "No plugins are available to be updated at this time."
+msgstr "لا توجد إضافات متاحة للتحديث حاليًا."
+
+msgid "No plugins were selected to be activated. No action taken."
+msgstr "لم يتم اختيار أي إضافات للتفعيل. لم يُتخذ أي إجراء."
+
+msgid "No plugins are available to be activated at this time."
+msgstr "لا توجد إضافات متاحة للتفعيل حاليًا."
+
+msgid "Plugin activation failed."
+msgstr "فشل تفعيل الإضافة."
+
+msgid "Updating Plugin %1$s (%2$d/%3$d)"
+msgstr "جارٍ تحديث الإضافة %1$s (%2$d/%3$d)"
+
+msgid "An error occurred while installing %1$s: <strong>%2$s</strong>."
+msgstr "حدث خطأ أثناء تثبيت %1$s: <strong>%2$s</strong>."
+
+msgid "The installation of %1$s failed."
+msgstr "فشل تثبيت %1$s."
+
+msgid "The installation and activation process is starting. This process may take a while on some hosts, so please be patient."
+msgstr "بدأت عملية التثبيت والتفعيل. قد تستغرق هذه العملية بعض الوقت على بعض الاستضافات، لذا يُرجى التحلي بالصبر."
+
+msgid "%1$s installed and activated successfully."
+msgstr "تم تثبيت %1$s وتفعيله بنجاح."
+
+msgid "All installations and activations have been completed."
+msgstr "اكتملت جميع عمليات التثبيت والتفعيل."
+
+msgid "Installing and Activating Plugin %1$s (%2$d/%3$d)"
+msgstr "جارٍ تثبيت الإضافة %1$s وتفعيلها (%2$d/%3$d)"
+
+msgid "The installation process is starting. This process may take a while on some hosts, so please be patient."
+msgstr "بدأت عملية التثبيت. قد تستغرق هذه العملية بعض الوقت على بعض الاستضافات، لذا يُرجى التحلي بالصبر."
+
+msgid "%1$s installed successfully."
+msgstr "تم تثبيت %1$s بنجاح."
+
+msgid "All installations have been completed."
+msgstr "اكتملت جميع عمليات التثبيت."
+
+msgid "Installing Plugin %1$s (%2$d/%3$d)"
+msgstr "جارٍ تثبيت الإضافة %1$s (%2$d/%3$d)"

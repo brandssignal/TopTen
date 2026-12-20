@@ -560,3 +560,7 @@ msgstr[3] "تمت إضافة النص العربي إلى %d قوائم مستو
 msgstr[4] "تمت إضافة النص العربي إلى %d قائمة مستوردة."
 msgstr[5] "تمت إضافة النص العربي إلى %d قائمة مستوردة."
 
+#: inc/bundled-translations.php
+msgid "TopTen could not install the Arabic translations for HivePress and the theme, because WordPress cannot write to these files:"
+msgstr "تعذّر على TopTen تثبيت الترجمة العربية لـ HivePress والقالب، لأن ووردبريس لا يستطيع الكتابة إلى هذه الملفات:"
+

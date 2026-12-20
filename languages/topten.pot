@@ -531,3 +531,7 @@ msgid_plural "Added Arabic text to %d imported listings."
 msgstr[0] ""
 msgstr[1] ""
 
+#: inc/bundled-translations.php
+msgid "TopTen could not install the Arabic translations for HivePress and the theme, because WordPress cannot write to these files:"
+msgstr ""
+

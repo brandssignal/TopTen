@@ -1,0 +1,119 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: HivePress Paid Listings\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11) ? 4 : 5))));\n"
+"X-Generator: TopTen theme (Arabic translation)\n"
+
+msgid "Return Link"
+msgstr "رابط العودة"
+
+msgid "Change Details"
+msgstr "تغيير التفاصيل"
+
+msgid "Check this option to allow selecting free packages multiple times."
+msgstr "فعّل هذا الخيار للسماح باختيار الباقات المجانية عدة مرات."
+
+msgid "Allow multiple free packages"
+msgstr "السماح بعدة باقات مجانية"
+
+msgid "Free Packages"
+msgstr "الباقات المجانية"
+
+msgid "Recommend this package"
+msgstr "التوصية بهذه الباقة"
+
+msgctxt "package"
+msgid "Recommended"
+msgstr "موصى بها"
+
+msgid "Thank you! Your listing \"%s\" is featured and will appear at the top of the page."
+msgstr "شكرًا لك! أصبحت قائمتك \"%s\" مميّزة وستظهر في أعلى الصفحة."
+
+msgid "Listing Featured"
+msgstr "تم تمييز القائمة"
+
+msgid "Charge users for adding, featuring and renewing listings."
+msgstr "فرض رسوم على المستخدمين لإضافة القوائم وتمييزها وتجديدها."
+
+msgctxt "listing"
+msgid "Featured"
+msgstr "مميّزة"
+
+msgid "Feature"
+msgstr "تمييز"
+
+msgid "Featuring Period"
+msgstr "مدة التمييز"
+
+msgid "Choose a product that must be purchased in order to feature a listing."
+msgstr "اختر منتجًا يجب شراؤه لتمييز قائمة."
+
+msgid "Set the number of days after which a listing loses featured status."
+msgstr "حدّد عدد الأيام التي تفقد بعدها القائمة صفة التمييز."
+
+msgid "Listing Packages"
+msgstr "باقات القوائم"
+
+msgid "Featuring"
+msgstr "التمييز"
+
+msgctxt "imperative"
+msgid "Select Package"
+msgstr "اختر باقة"
+
+msgid "Set the maximum number of listing submissions."
+msgstr "حدّد الحد الأقصى لعدد القوائم التي يمكن إرسالها."
+
+msgctxt "package"
+msgid "Add New"
+msgstr "إضافة جديدة"
+
+msgid "Add Package"
+msgstr "إضافة باقة"
+
+msgid "Feature Listing"
+msgstr "تمييز القائمة"
+
+msgid "Buy Package"
+msgstr "شراء الباقة"
+
+msgid "Limit Exceeded"
+msgstr "تم تجاوز الحد"
+
+msgid "Listing Limit"
+msgstr "حد القوائم"
+
+msgid "Choose a product that must be purchased in order to get this package."
+msgstr "اختر منتجًا يجب شراؤه للحصول على هذه الباقة."
+
+msgid "No packages found."
+msgstr "لم يُعثر على باقات."
+
+msgid "Search Packages"
+msgstr "البحث في الباقات"
+
+msgid "Edit Package"
+msgstr "تحرير الباقة"
+
+msgid "Package"
+msgstr "الباقة"
+
+msgid "Packages"
+msgstr "الباقات"
+
+msgid "Select Package"
+msgstr "اختر باقة"
+
+msgid "https://hivepress.io/"
+msgstr "https://hivepress.io/"
+
+msgid "HivePress"
+msgstr "HivePress"
+
+msgid "HivePress Paid Listings"
+msgstr "HivePress Paid Listings"
