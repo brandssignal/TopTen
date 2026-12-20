@@ -525,3 +525,11 @@ msgstr "أدرج نشاطك التجاري، واجمع التقييمات، و�
 msgid "Add your business"
 msgstr "أضف نشاطك التجاري"
 
+#: inc/category-names-ar.php
+msgid "Arabic name"
+msgstr "الاسم بالعربية"
+
+#: inc/category-names-ar.php
+msgid "Shown instead of the name when the site is in Arabic. Leave empty to use the built-in Arabic name, if there is one."
+msgstr "يُعرض بدلاً من الاسم عندما يكون الموقع باللغة العربية. اتركه فارغًا لاستخدام الاسم العربي المدمج إن وُجد."
+
