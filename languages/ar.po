@@ -533,3 +533,30 @@ msgstr "الاسم بالعربية"
 msgid "Shown instead of the name when the site is in Arabic. Leave empty to use the built-in Arabic name, if there is one."
 msgstr "يُعرض بدلاً من الاسم عندما يكون الموقع باللغة العربية. اتركه فارغًا لاستخدام الاسم العربي المدمج إن وُجد."
 
+#: inc/listing-ar.php inc/seed/importer.php
+msgid "Title in Arabic"
+msgstr "العنوان بالعربية"
+
+#: inc/listing-ar.php inc/seed/importer.php
+msgid "Description in Arabic"
+msgstr "الوصف بالعربية"
+
+#: inc/listing-ar.php inc/seed/importer.php
+msgid "Location in Arabic"
+msgstr "الموقع بالعربية"
+
+#: inc/listing-ar.php inc/seed/importer.php
+msgid "Add Arabic to imported listings"
+msgstr "إضافة العربية إلى القوائم المستوردة"
+
+#: inc/listing-ar.php inc/seed/importer.php
+#, php-format
+msgid "Added Arabic text to %d imported listing."
+msgid_plural "Added Arabic text to %d imported listings."
+msgstr[0] "لم تتم إضافة نص عربي إلى أي قائمة مستوردة."
+msgstr[1] "تمت إضافة النص العربي إلى قائمة مستوردة واحدة."
+msgstr[2] "تمت إضافة النص العربي إلى قائمتين مستوردتين."
+msgstr[3] "تمت إضافة النص العربي إلى %d قوائم مستوردة."
+msgstr[4] "تمت إضافة النص العربي إلى %d قائمة مستوردة."
+msgstr[5] "تمت إضافة النص العربي إلى %d قائمة مستوردة."
+

@@ -508,3 +508,26 @@ msgstr ""
 msgid "Shown instead of the name when the site is in Arabic. Leave empty to use the built-in Arabic name, if there is one."
 msgstr ""
 
+#: inc/listing-ar.php inc/seed/importer.php
+msgid "Title in Arabic"
+msgstr ""
+
+#: inc/listing-ar.php inc/seed/importer.php
+msgid "Description in Arabic"
+msgstr ""
+
+#: inc/listing-ar.php inc/seed/importer.php
+msgid "Location in Arabic"
+msgstr ""
+
+#: inc/listing-ar.php inc/seed/importer.php
+msgid "Add Arabic to imported listings"
+msgstr ""
+
+#: inc/listing-ar.php inc/seed/importer.php
+#, php-format
+msgid "Added Arabic text to %d imported listing."
+msgid_plural "Added Arabic text to %d imported listings."
+msgstr[0] ""
+msgstr[1] ""
+
