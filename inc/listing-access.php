@@ -11,7 +11,7 @@
  *   - A paywall before the form: users without listings left in a package are sent to the
  *     pricing page instead of the "Add listing" form. Administrators are never blocked.
  *   - Login before buying, so the purchase is attached to the user's account.
- *   - [topten_pricing] shortcode for the pricing page (packages + the user's remaining listings).
+ *   - The pricing page URL used by the paywall ([topten_pricing] is in inc/pricing-page.php).
  *
  * The pricing page is the page with the slug "pricing"; change it with:
  *   add_filter('topten_pricing_url', fn () => home_url('/plans/'));
@@ -88,71 +88,4 @@ add_action('template_redirect', function () {
     }
 }, 1);
 
-/* ---------- [topten_pricing] ---------- */
-
-add_shortcode('topten_pricing', function ($atts) {
-    $a = shortcode_atts([
-        'title'    => __('Choose a plan to list your business', 'topten'),
-        'subtitle' => __('Pick a package, pay securely with PayPal, and add your listing right away.', 'topten'),
-        'columns'  => 3,
-        'number'   => 12,
-    ], $atts, 'topten_pricing');
-
-    if (!topten_paid_listings_active()) {
-        return current_user_can('manage_options')
-            ? '<p><strong>' . esc_html__('Pricing: install HivePress Paid Listings and publish at least one listing package.', 'topten') . '</strong></p>'
-            : '';
-    }
-
-    $user_id  = get_current_user_id();
-    $left     = topten_listings_left($user_id);
-    $required = isset($_GET['plan']) && $_GET['plan'] === 'required';
-    $submit   = function_exists('hivepress') ? hivepress()->router->get_url('listing_submit_page') : home_url('/submit-listing/');
-
-    ob_start();
-    ?>
-    <style>
-    .ttpr{--ttpr-ink:#1a1a1a;--ttpr-muted:#5c5c5c;--ttpr-mint:#34e0a1;--ttpr-mint-soft:#e1f8ee;max-width:1180px;margin:2.5rem auto;padding-inline:1rem;color:var(--ttpr-ink)}
-    .ttpr__head{text-align:center;margin-block-end:2rem}
-    .ttpr__head h2{font-size:clamp(1.8rem,4vw,2.75rem);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:0 0 .6rem}
-    .ttpr__head p{color:var(--ttpr-muted);font-size:1.1rem;margin:0 auto;max-width:36rem}
-    .ttpr__note{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0 auto 2rem;max-width:760px;padding:1rem 1.25rem;border-radius:14px;background:var(--ttpr-mint-soft);font-weight:600}
-    .ttpr__note--warn{background:#fff4e0}
-    .ttpr__btn{display:inline-flex;align-items:center;padding:.6rem 1.2rem;border-radius:999px;background:var(--ttpr-ink);color:#fff!important;font-weight:700;text-decoration:none}
-    .ttpr__trust{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem 1.5rem;margin-block-start:1.75rem;color:var(--ttpr-muted);font-size:.92rem}
-    .ttpr .hp-listing-package{border-radius:16px!important;transition:box-shadow .2s}
-    .ttpr .hp-listing-package:hover{box-shadow:0 6px 24px rgba(0,0,0,.1)}
-    .ttpr .hp-listing-package__button.button--primary{background:var(--ttpr-ink)!important;border-color:var(--ttpr-ink)!important;color:#fff!important;border-radius:999px!important}
-    </style>
-    <section class="ttpr">
-        <header class="ttpr__head">
-            <h2><?php echo esc_html($a['title']); ?></h2>
-            <p><?php echo esc_html($a['subtitle']); ?></p>
-        </header>
-
-        <?php if ($left > 0) : ?>
-            <div class="ttpr__note">
-                <span><?php echo esc_html(sprintf(_n('You can add %d more listing with your plan.', 'You can add %d more listings with your plan.', $left, 'topten'), $left)); ?></span>
-                <a class="ttpr__btn" href="<?php echo esc_url($submit); ?>"><?php esc_html_e('Add a listing', 'topten'); ?></a>
-            </div>
-        <?php elseif ($required) : ?>
-            <div class="ttpr__note ttpr__note--warn">
-                <span><?php esc_html_e('You need an active plan before you can add a listing.', 'topten'); ?></span>
-            </div>
-        <?php elseif (!is_user_logged_in()) : ?>
-            <div class="ttpr__note">
-                <span><?php esc_html_e('Sign in or create an account, then choose a plan.', 'topten'); ?></span>
-                <a class="ttpr__btn" href="<?php echo esc_url(wp_login_url(get_permalink())); ?>"><?php esc_html_e('Sign in', 'topten'); ?></a>
-            </div>
-        <?php endif; ?>
-
-        <?php echo do_shortcode('[hivepress_listing_packages columns="' . (int) $a['columns'] . '" number="' . (int) $a['number'] . '"]'); ?>
-
-        <div class="ttpr__trust">
-            <span><?php esc_html_e('Secure payment with PayPal', 'topten'); ?></span>
-            <span><?php esc_html_e('Your listing is submitted as soon as payment is confirmed', 'topten'); ?></span>
-        </div>
-    </section>
-    <?php
-    return ob_get_clean();
-});
+// The [topten_pricing] page itself lives in inc/pricing-page.php.

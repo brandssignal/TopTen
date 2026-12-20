@@ -1,10 +1,11 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: TopTen\n"
+"Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Domain: topten\n"
 
@@ -564,3 +565,263 @@ msgstr[5] "تمت إضافة النص العربي إلى %d قائمة مستو
 msgid "TopTen could not install the Arabic translations for HivePress and the theme, because WordPress cannot write to these files:"
 msgstr "تعذّر على TopTen تثبيت الترجمة العربية لـ HivePress والقالب، لأن ووردبريس لا يستطيع الكتابة إلى هذه الملفات:"
 
+#: inc/pricing-page.php
+msgid "Free"
+msgstr "مجانًا"
+
+#: inc/pricing-page.php
+msgid "Get your business in front of more customers"
+msgstr "اجعل نشاطك التجاري أمام المزيد من العملاء"
+
+#: inc/pricing-page.php
+msgid "Choose a plan, pay securely with PayPal and publish your listing today. One-time payment, no subscription."
+msgstr "اختر باقة، وادفع بأمان عبر PayPal، وانشر قائمتك اليوم. دفعة واحدة، بدون اشتراك."
+
+#: inc/pricing-page.php
+msgid "Pricing"
+msgstr "الأسعار"
+
+#: inc/pricing-page.php
+msgid "Secure checkout with PayPal"
+msgstr "دفع آمن عبر PayPal"
+
+#: inc/pricing-page.php
+msgid "One-time payment, no subscription"
+msgstr "دفعة واحدة، بدون اشتراك"
+
+#: inc/pricing-page.php
+msgid "Reviewed quickly after payment"
+msgstr "مراجعة سريعة بعد الدفع"
+
+#: inc/pricing-page.php
+msgid "Live as soon as you pay"
+msgstr "تظهر فور الدفع"
+
+#: inc/pricing-page.php
+msgid "Plans will be available soon."
+msgstr "ستتوفر الباقات قريبًا."
+
+#: inc/pricing-page.php
+msgid "Most popular"
+msgstr "الأكثر طلبًا"
+
+#: inc/pricing-page.php
+msgid "one-time"
+msgstr "دفعة واحدة"
+
+#: inc/pricing-page.php
+#, php-format
+msgid "About %s per listing"
+msgstr "حوالي %s للقائمة الواحدة"
+
+#: inc/pricing-page.php
+#, php-format
+msgid "%d business listing"
+msgid_plural "%d business listings"
+msgstr[0] "لا توجد قوائم أعمال"
+msgstr[1] "قائمة أعمال واحدة"
+msgstr[2] "قائمتا أعمال"
+msgstr[3] "%d قوائم أعمال"
+msgstr[4] "%d قائمة أعمال"
+msgstr[5] "%d قائمة أعمال"
+
+#: inc/pricing-page.php
+#, php-format
+msgid "Live for %d day"
+msgid_plural "Live for %d days"
+msgstr[0] "تظهر لمدة أقل من يوم"
+msgstr[1] "تظهر لمدة يوم واحد"
+msgstr[2] "تظهر لمدة يومين"
+msgstr[3] "تظهر لمدة %d أيام"
+msgstr[4] "تظهر لمدة %d يومًا"
+msgstr[5] "تظهر لمدة %d يوم"
+
+#: inc/pricing-page.php
+msgid "Stays live with no expiry date"
+msgstr "تبقى ظاهرة بدون تاريخ انتهاء"
+
+#: inc/pricing-page.php
+msgid "Featured badge and top placement"
+msgstr "شارة التمييز وظهور في الأعلى"
+
+#: inc/pricing-page.php
+msgid "Eligible for the Top 10 rankings"
+msgstr "مؤهلة لقوائم أفضل 10"
+
+#: inc/pricing-page.php
+msgid "Map pin and \"Near me\" search"
+msgstr "دبوس على الخريطة وبحث «بالقرب مني»"
+
+#: inc/pricing-page.php
+#, php-format
+msgid "For: %s"
+msgstr "لفئة: %s"
+
+#: inc/pricing-page.php
+#, php-format
+msgid "Choose %s"
+msgstr "اختر %s"
+
+#: inc/pricing-page.php
+msgid "Every plan includes"
+msgstr "تشمل جميع الباقات"
+
+#: inc/pricing-page.php
+msgid "Everything your business needs to be found and chosen."
+msgstr "كل ما يحتاجه نشاطك التجاري ليجده العملاء ويختاروه."
+
+#: inc/pricing-page.php
+msgid "Top 10 rankings"
+msgstr "قوائم أفضل 10"
+
+#: inc/pricing-page.php
+msgid "Rank among the best in your category based on real customer reviews."
+msgstr "نافس على مراتب الأفضل في فئتك بناءً على تقييمات عملاء حقيقية."
+
+#: inc/pricing-page.php
+msgid "Customer reviews"
+msgstr "تقييمات العملاء"
+
+#: inc/pricing-page.php
+msgid "Collect ratings and reviews that build trust with new customers."
+msgstr "اجمع التقييمات والمراجعات التي تبني الثقة مع العملاء الجدد."
+
+#: inc/pricing-page.php
+msgid "Map and \"Near me\""
+msgstr "الخريطة و«بالقرب مني»"
+
+#: inc/pricing-page.php
+msgid "Show up on the map and in searches for businesses nearby."
+msgstr "اظهر على الخريطة وفي عمليات البحث عن الأنشطة القريبة."
+
+#: inc/pricing-page.php
+msgid "Arabic and English"
+msgstr "العربية والإنجليزية"
+
+#: inc/pricing-page.php
+msgid "Add your name, description and location in both languages."
+msgstr "أضف اسم نشاطك ووصفه وموقعه باللغتين."
+
+#: inc/pricing-page.php
+msgid "Photos and details"
+msgstr "الصور والتفاصيل"
+
+#: inc/pricing-page.php
+msgid "Showcase your business with photos, a description and your location."
+msgstr "اعرض نشاطك التجاري بالصور والوصف والموقع."
+
+#: inc/pricing-page.php
+msgid "Edit anytime"
+msgstr "التعديل في أي وقت"
+
+#: inc/pricing-page.php
+msgid "Update your listing from your account whenever you need."
+msgstr "حدّث قائمتك من حسابك متى احتجت."
+
+#: inc/pricing-page.php
+msgid "How it works"
+msgstr "كيف يعمل"
+
+#: inc/pricing-page.php
+msgid "Get listed in three simple steps."
+msgstr "أدرج نشاطك في ثلاث خطوات بسيطة."
+
+#: inc/pricing-page.php
+msgid "Choose a plan"
+msgstr "اختر باقة"
+
+#: inc/pricing-page.php
+msgid "Pick the plan that fits how many businesses you want to list."
+msgstr "اختر الباقة المناسبة لعدد الأنشطة التي تريد إدراجها."
+
+#: inc/pricing-page.php
+msgid "Pay securely"
+msgstr "ادفع بأمان"
+
+#: inc/pricing-page.php
+msgid "Check out with PayPal. Your plan is added to your account right away."
+msgstr "أكمل الدفع عبر PayPal، وتُضاف باقتك إلى حسابك فورًا."
+
+#: inc/pricing-page.php
+msgid "Add your listing"
+msgstr "أضف قائمتك"
+
+#: inc/pricing-page.php
+msgid "Fill in your details and photos. We review it and it goes live."
+msgstr "أدخل تفاصيلك وصورك، ثم نراجعها وتصبح ظاهرة."
+
+#: inc/pricing-page.php
+msgid "Fill in your details and photos. It goes live immediately."
+msgstr "أدخل تفاصيلك وصورك، وتصبح ظاهرة فورًا."
+
+#: inc/pricing-page.php
+msgid "Is this a subscription?"
+msgstr "هل هذا اشتراك؟"
+
+#: inc/pricing-page.php
+msgid "No. You pay once for a plan. Nothing renews automatically and you will never be charged again unless you buy another plan."
+msgstr "لا. تدفع مرة واحدة مقابل الباقة. لا يتجدد شيء تلقائيًا، ولن تُخصم منك أي مبالغ أخرى ما لم تشترِ باقة جديدة."
+
+#: inc/pricing-page.php
+msgid "How do I pay?"
+msgstr "كيف أدفع؟"
+
+#: inc/pricing-page.php
+msgid "Payments are processed securely by PayPal. You can pay with your PayPal account or the other options PayPal offers at checkout."
+msgstr "تتم معالجة المدفوعات بأمان عبر PayPal. يمكنك الدفع بحساب PayPal أو بالخيارات الأخرى التي يوفرها PayPal عند الدفع."
+
+#: inc/pricing-page.php
+msgid "When does my listing appear?"
+msgstr "متى تظهر قائمتي؟"
+
+#: inc/pricing-page.php
+msgid "Right after payment you can add your listing. Once our team has reviewed it, it appears on the site."
+msgstr "بعد الدفع مباشرة يمكنك إضافة قائمتك، وبعد مراجعتها من فريقنا تظهر على الموقع."
+
+#: inc/pricing-page.php
+msgid "Right after payment you can add your listing, and it appears on the site as soon as you publish it."
+msgstr "بعد الدفع مباشرة يمكنك إضافة قائمتك، وتظهر على الموقع فور نشرها."
+
+#: inc/pricing-page.php
+msgid "Can I edit my listing later?"
+msgstr "هل يمكنني تعديل قائمتي لاحقًا؟"
+
+#: inc/pricing-page.php
+msgid "Yes. Go to My Account, open your listings and edit the details, photos or location at any time."
+msgstr "نعم. انتقل إلى حسابي، وافتح قوائمك، وعدّل التفاصيل أو الصور أو الموقع في أي وقت."
+
+#: inc/pricing-page.php
+msgid "How are the Top 10 rankings decided?"
+msgstr "كيف تُحدَّد قوائم أفضل 10؟"
+
+#: inc/pricing-page.php
+msgid "Rankings are based only on real customer reviews. We weigh the average rating by the number of reviews, so a few lucky ratings can't top the list."
+msgstr "تعتمد التصنيفات على تقييمات العملاء الحقيقية فقط. نوازن متوسط التقييم بعدد المراجعات، حتى لا تتصدر القائمة بضع تقييمات محظوظة."
+
+#: inc/pricing-page.php
+msgid "What happens when my plan ends?"
+msgstr "ماذا يحدث عند انتهاء باقتي؟"
+
+#: inc/pricing-page.php
+msgid "When your plan's period ends, your listing is hidden. Choose a new plan to renew it and it comes back."
+msgstr "عند انتهاء مدة باقتك تُخفى قائمتك. اختر باقة جديدة لتجديدها فتعود للظهور."
+
+#: inc/pricing-page.php
+msgid "Frequently asked questions"
+msgstr "الأسئلة الشائعة"
+
+#: inc/pricing-page.php
+msgid "Everything you need to know before you start."
+msgstr "كل ما تحتاج معرفته قبل البدء."
+
+#: inc/pricing-page.php
+msgid "Ready to grow your business?"
+msgstr "مستعد لتنمية نشاطك التجاري؟"
+
+#: inc/pricing-page.php
+msgid "Join the businesses customers find and trust every day."
+msgstr "انضم إلى الأنشطة التي يجدها العملاء ويثقون بها كل يوم."
+
+#: inc/pricing-page.php
+msgid "See plans"
+msgstr "عرض الباقات"
