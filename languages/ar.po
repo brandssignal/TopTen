@@ -825,3 +825,104 @@ msgstr "انضم إلى الأنشطة التي يجدها العملاء ويث
 #: inc/pricing-page.php
 msgid "See plans"
 msgstr "عرض الباقات"
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%s: already exists, skipped"
+msgstr "%s: موجودة بالفعل، تم التخطي"
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%s listing plan"
+msgstr "باقة قوائم %s"
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%1$s: could not be created (%2$s)"
+msgstr "%1$s: تعذّر الإنشاء (%2$s)"
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%1$s: created, %2$s"
+msgstr "%1$s: تم الإنشاء، %2$s"
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%s: created, free"
+msgstr "%s: تم الإنشاء، مجانية"
+
+#: inc/seed/plans.php
+msgid "TopTen Plans"
+msgstr "باقات TopTen"
+
+#: inc/seed/plans.php
+msgid "Activate WooCommerce and HivePress Paid Listings first."
+msgstr "فعّل WooCommerce وإضافة HivePress Paid Listings أولًا."
+
+#: inc/seed/plans.php
+#, php-format
+msgid "Removed %d plan."
+msgid_plural "Removed %d plans."
+msgstr[0] "لم تتم إزالة أي باقة."
+msgstr[1] "تمت إزالة باقة واحدة."
+msgstr[2] "تمت إزالة باقتين."
+msgstr[3] "تمت إزالة %d باقات."
+msgstr[4] "تمت إزالة %d باقة."
+msgstr[5] "تمت إزالة %d باقة."
+
+#: inc/seed/plans.php
+msgid "Creates four listing plans for the pricing page. Your existing packages are not changed."
+msgstr "ينشئ أربع باقات قوائم لصفحة الأسعار. لن تتغير باقاتك الحالية."
+
+#: inc/seed/plans.php
+msgid "Plan"
+msgstr "الباقة"
+
+#: inc/seed/plans.php
+msgid "Price"
+msgstr "السعر"
+
+#: inc/seed/plans.php
+msgid "Listings"
+msgstr "القوائم"
+
+#: inc/seed/plans.php
+msgid "Days live"
+msgstr "أيام الظهور"
+
+#: inc/seed/plans.php
+msgid "Status"
+msgstr "الحالة"
+
+#: inc/seed/plans.php
+msgid "Created"
+msgstr "تم الإنشاء"
+
+#: inc/seed/plans.php
+msgid "Not created"
+msgstr "لم تُنشأ"
+
+#: inc/seed/plans.php
+#, php-format
+msgid "Prices use your store currency (%s). PayPal does not accept every currency; USD is the safest choice."
+msgstr "تستخدم الأسعار عملة متجرك (%s). لا يقبل PayPal جميع العملات؛ الدولار الأمريكي هو الخيار الأكثر أمانًا."
+
+#: inc/seed/plans.php
+msgid "You can change names, prices and limits afterwards in Listings > Packages and Products."
+msgstr "يمكنك تغيير الأسماء والأسعار والحدود لاحقًا من القوائم > الباقات والمنتجات."
+
+#: inc/seed/plans.php
+msgid "Create plans"
+msgstr "إنشاء الباقات"
+
+#: inc/seed/plans.php
+msgid "Delete the plans and products this tool created?"
+msgstr "حذف الباقات والمنتجات التي أنشأتها هذه الأداة؟"
+
+#: inc/seed/plans.php
+msgid "Remove these plans"
+msgstr "إزالة هذه الباقات"
+
+#: inc/seed/plans.php
+msgid "Arabic"
+msgstr "العربية"

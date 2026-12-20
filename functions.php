@@ -46,4 +46,5 @@ require_once get_stylesheet_directory() . '/inc/category-names-ar.php';
 // Tools > TopTen Import: starter UAE listings (admin only).
 if (is_admin()) {
     require_once get_stylesheet_directory() . '/inc/seed/importer.php';
+    require_once get_stylesheet_directory() . '/inc/seed/plans.php';
 }

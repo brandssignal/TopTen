@@ -55,10 +55,19 @@ function topten_pricing_plans() {
                 $categories[] = $term->name;
             }
         }
+        // Arabic pages show the package's Arabic name and description, when filled in.
+        $name = $package->get_name();
+        $desc = (string) $package->get_description();
+        if (function_exists('topten_listing_ar_active') && topten_listing_ar_active()) {
+            $name_ar = trim((string) get_post_meta($package->get_id(), '_topten_name_ar', true));
+            $desc_ar = trim((string) get_post_meta($package->get_id(), '_topten_description_ar', true));
+            $name    = $name_ar !== '' ? $name_ar : $name;
+            $desc    = $desc_ar !== '' ? $desc_ar : $desc;
+        }
         $plans[] = [
             'id'          => $package->get_id(),
-            'name'        => $package->get_name(),
-            'description' => wp_trim_words(wp_strip_all_tags((string) $package->get_description()), 26, '…'),
+            'name'        => $name,
+            'description' => wp_trim_words(wp_strip_all_tags($desc), 26, '…'),
             'limit'       => max(1, (int) $package->get_submit_limit()),
             'days'        => (int) $package->get_expire_period(),
             'featured'    => (bool) $package->is_featured(),

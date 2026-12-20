@@ -788,3 +788,100 @@ msgstr ""
 #: inc/pricing-page.php
 msgid "See plans"
 msgstr ""
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%s: already exists, skipped"
+msgstr ""
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%s listing plan"
+msgstr ""
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%1$s: could not be created (%2$s)"
+msgstr ""
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%1$s: created, %2$s"
+msgstr ""
+
+#: inc/seed/plans.php
+#, php-format
+msgid "%s: created, free"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "TopTen Plans"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Activate WooCommerce and HivePress Paid Listings first."
+msgstr ""
+
+#: inc/seed/plans.php
+#, php-format
+msgid "Removed %d plan."
+msgid_plural "Removed %d plans."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/seed/plans.php
+msgid "Creates four listing plans for the pricing page. Your existing packages are not changed."
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Plan"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Price"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Listings"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Days live"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Status"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Created"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Not created"
+msgstr ""
+
+#: inc/seed/plans.php
+#, php-format
+msgid "Prices use your store currency (%s). PayPal does not accept every currency; USD is the safest choice."
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "You can change names, prices and limits afterwards in Listings > Packages and Products."
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Create plans"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Delete the plans and products this tool created?"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Remove these plans"
+msgstr ""
+
+#: inc/seed/plans.php
+msgid "Arabic"
+msgstr ""
