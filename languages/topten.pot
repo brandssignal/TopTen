@@ -500,3 +500,11 @@ msgstr ""
 msgid "Add your business"
 msgstr ""
 
+#: inc/category-names-ar.php
+msgid "Arabic name"
+msgstr ""
+
+#: inc/category-names-ar.php
+msgid "Shown instead of the name when the site is in Arabic. Leave empty to use the built-in Arabic name, if there is one."
+msgstr ""
+
