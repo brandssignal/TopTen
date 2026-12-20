@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: TopTen\n"
@@ -535,3 +536,255 @@ msgstr[1] ""
 msgid "TopTen could not install the Arabic translations for HivePress and the theme, because WordPress cannot write to these files:"
 msgstr ""
 
+#: inc/pricing-page.php
+msgid "Free"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Get your business in front of more customers"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Choose a plan, pay securely with PayPal and publish your listing today. One-time payment, no subscription."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Pricing"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Secure checkout with PayPal"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "One-time payment, no subscription"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Reviewed quickly after payment"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Live as soon as you pay"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Plans will be available soon."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Most popular"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "one-time"
+msgstr ""
+
+#: inc/pricing-page.php
+#, php-format
+msgid "About %s per listing"
+msgstr ""
+
+#: inc/pricing-page.php
+#, php-format
+msgid "%d business listing"
+msgid_plural "%d business listings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/pricing-page.php
+#, php-format
+msgid "Live for %d day"
+msgid_plural "Live for %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/pricing-page.php
+msgid "Stays live with no expiry date"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Featured badge and top placement"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Eligible for the Top 10 rankings"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Map pin and \"Near me\" search"
+msgstr ""
+
+#: inc/pricing-page.php
+#, php-format
+msgid "For: %s"
+msgstr ""
+
+#: inc/pricing-page.php
+#, php-format
+msgid "Choose %s"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Every plan includes"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Everything your business needs to be found and chosen."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Top 10 rankings"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Rank among the best in your category based on real customer reviews."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Customer reviews"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Collect ratings and reviews that build trust with new customers."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Map and \"Near me\""
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Show up on the map and in searches for businesses nearby."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Arabic and English"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Add your name, description and location in both languages."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Photos and details"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Showcase your business with photos, a description and your location."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Edit anytime"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Update your listing from your account whenever you need."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "How it works"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Get listed in three simple steps."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Choose a plan"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Pick the plan that fits how many businesses you want to list."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Pay securely"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Check out with PayPal. Your plan is added to your account right away."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Add your listing"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Fill in your details and photos. We review it and it goes live."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Fill in your details and photos. It goes live immediately."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Is this a subscription?"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "No. You pay once for a plan. Nothing renews automatically and you will never be charged again unless you buy another plan."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "How do I pay?"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Payments are processed securely by PayPal. You can pay with your PayPal account or the other options PayPal offers at checkout."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "When does my listing appear?"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Right after payment you can add your listing. Once our team has reviewed it, it appears on the site."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Right after payment you can add your listing, and it appears on the site as soon as you publish it."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Can I edit my listing later?"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Yes. Go to My Account, open your listings and edit the details, photos or location at any time."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "How are the Top 10 rankings decided?"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Rankings are based only on real customer reviews. We weigh the average rating by the number of reviews, so a few lucky ratings can't top the list."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "What happens when my plan ends?"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "When your plan's period ends, your listing is hidden. Choose a new plan to renew it and it comes back."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Frequently asked questions"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Everything you need to know before you start."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Ready to grow your business?"
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "Join the businesses customers find and trust every day."
+msgstr ""
+
+#: inc/pricing-page.php
+msgid "See plans"
+msgstr ""
