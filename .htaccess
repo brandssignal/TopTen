@@ -1,0 +1,11 @@
+# Theme folder: block web access to files that come along with Git deployment
+# (.git, .github, .gitignore) and macOS folder files (.DS_Store). They return 404.
+<IfModule mod_alias.c>
+    RedirectMatch 404 /\.(git|DS_Store)
+</IfModule>
+<IfModule !mod_alias.c>
+    <IfModule mod_rewrite.c>
+        RewriteEngine On
+        RewriteRule (^|/)\.(git|DS_Store) - [R=404,L]
+    </IfModule>
+</IfModule>
