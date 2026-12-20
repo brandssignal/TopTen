@@ -1,0 +1,1702 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: HivePress\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11) ? 4 : 5))));\n"
+"X-Generator: TopTen theme (Arabic translation)\n"
+
+msgid "Generate Credentials"
+msgstr "إنشاء بيانات الاعتماد"
+
+msgid "Please check your email to verify the new address."
+msgstr "يُرجى التحقق من بريدك الإلكتروني لتأكيد العنوان الجديد."
+
+msgid "%s API key is missing or invalid."
+msgstr "مفتاح API الخاص بـ %s مفقود أو غير صالح."
+
+msgid "Use it as the Authorization header value for AI agents that ask for a header or an API key."
+msgstr "استخدمه كقيمة لترويسة Authorization لوكلاء الذكاء الاصطناعي الذين يطلبون ترويسة أو مفتاح API."
+
+msgid "Use it with your username for AI agents that ask for a username and password."
+msgstr "استخدمه مع اسم المستخدم لوكلاء الذكاء الاصطناعي الذين يطلبون اسم مستخدم وكلمة مرور."
+
+msgid "Application Password"
+msgstr "كلمة مرور التطبيق"
+
+msgid "Credentials give AI agents access via your account and are shown only once. Generating again replaces them, or you can revoke them in <a href=\"%s\" target=\"_blank\">your profile</a>."
+msgstr "تمنح بيانات الاعتماد وكلاء الذكاء الاصطناعي وصولًا عبر حسابك، وتُعرض مرة واحدة فقط. إنشاؤها مجددًا يستبدلها، ويمكنك إلغاؤها من <a href=\"%s\" target=\"_blank\">ملفك الشخصي</a>."
+
+msgid "Credentials"
+msgstr "بيانات الاعتماد"
+
+msgid "Manage HivePress with prompts in AI agents, for example to add listings or change settings."
+msgstr "أدِر HivePress عبر الأوامر في وكلاء الذكاء الاصطناعي، مثل إضافة القوائم أو تغيير الإعدادات."
+
+msgid "Invalid file name."
+msgstr "اسم الملف غير صالح."
+
+msgid "Delete Attachment"
+msgstr "حذف المرفق"
+
+msgid "Update Attachment"
+msgstr "تحديث المرفق"
+
+msgid "Upload Attachment"
+msgstr "رفع مرفق"
+
+msgid "View Attachment"
+msgstr "عرض المرفق"
+
+msgid "The %1$s plugin must be installed and activated for %2$s to work."
+msgstr "يجب تثبيت إضافة %1$s وتفعيلها لكي يعمل %2$s."
+
+msgid "Allow access via MCP"
+msgstr "السماح بالوصول عبر MCP"
+
+msgid "AI Agents"
+msgstr "وكلاء الذكاء الاصطناعي"
+
+msgid "Check this option to cache query results for better performance."
+msgstr "فعّل هذا الخيار لتخزين نتائج الاستعلامات مؤقتًا لأداء أفضل."
+
+msgid "Enable query caching"
+msgstr "تفعيل التخزين المؤقت للاستعلامات"
+
+msgid "Abilities that retrieve or manage listings and other HivePress content."
+msgstr "قدرات لاسترجاع القوائم ومحتوى HivePress الآخر أو إدارته."
+
+msgctxt "plural"
+msgid "General"
+msgstr "عامة"
+
+msgid "Apply search filters automatically"
+msgstr "تطبيق عوامل تصفية البحث تلقائيًا"
+
+msgid "Cache"
+msgstr "التخزين المؤقت"
+
+msgid "Leave blank to use the maximum size allowed by the server."
+msgstr "اتركه فارغًا لاستخدام أقصى حجم يسمح به الخادم."
+
+msgid "Maximum File Size (MB)"
+msgstr "الحد الأقصى لحجم الملف (ميغابايت)"
+
+msgid "Check this option to allow users to register as vendors without adding a listing first."
+msgstr "فعّل هذا الخيار للسماح للمستخدمين بالتسجيل كمزوّدين دون إضافة قائمة أولًا."
+
+msgid "Choose a vendor attribute to display as the vendor name instead of the user name."
+msgstr "اختر خاصية مزوّد لعرضها كاسم للمزوّد بدلًا من اسم المستخدم."
+
+msgid "Check this option to allow browsing images in search results without opening the page."
+msgstr "فعّل هذا الخيار للسماح بتصفح الصور في نتائج البحث دون فتح الصفحة."
+
+msgid "Choose an event to override its default email notification with this one."
+msgstr "اختر حدثًا لاستبدال إشعار البريد الإلكتروني الافتراضي الخاص به بهذا الإشعار."
+
+msgid "Choose a page to override its default layout with this template."
+msgstr "اختر صفحة لاستبدال تخطيطها الافتراضي بهذا النموذج."
+
+msgid "Check this option to send the entry for review each time the attribute value is changed."
+msgstr "فعّل هذا الخيار لإرسال العنصر للمراجعة في كل مرة تتغير فيها قيمة الخاصية."
+
+msgid "Too many requests, please try again later."
+msgstr "طلبات كثيرة جدًا، يُرجى المحاولة لاحقًا."
+
+msgid "Please <a href=\"%1$s\">add the license keys</a> for the installed premium HivePress themes and extensions to keep receiving security and feature updates: %2$s."
+msgstr "يُرجى <a href=\"%1$s\">إضافة مفاتيح الترخيص</a> لقوالب وإضافات HivePress المميزة المثبتة لمواصلة تلقي تحديثات الأمان والميزات: %2$s."
+
+msgid "The file size must not exceed %s."
+msgstr "يجب ألا يتجاوز حجم الملف %s."
+
+msgid "Check this option to add a random, hard-to-guess string to uploaded file names."
+msgstr "فعّل هذا الخيار لإضافة سلسلة عشوائية يصعب تخمينها إلى أسماء الملفات المرفوعة."
+
+msgid "Hi, %user_name%! Your account has been deleted, along with any associated content."
+msgstr "مرحبًا %user_name%! تم حذف حسابك مع أي محتوى مرتبط به."
+
+msgid "Account Deleted"
+msgstr "تم حذف الحساب"
+
+msgid "This email is sent to users after their account is deleted."
+msgstr "يُرسل هذا البريد إلى المستخدمين بعد حذف حساباتهم."
+
+msgid "User Deleted"
+msgstr "تم حذف المستخدم"
+
+msgid "Expired %s"
+msgstr "انتهت %s"
+
+msgid "Expires %s"
+msgstr "تنتهي %s"
+
+msgctxt "checkbox"
+msgid "Checked by default"
+msgstr "محدد افتراضيًا"
+
+msgid "Default Value"
+msgstr "القيمة الافتراضية"
+
+msgid "Select an image to display when no image is uploaded."
+msgstr "اختر صورة لعرضها عند عدم رفع أي صورة."
+
+msgid "Placeholder Image"
+msgstr "صورة بديلة"
+
+msgid "Thanks for using HivePress ❤️ Your <a href=\"%s\" target=\"_blank\">review</a> matters."
+msgstr "شكرًا لاستخدامك HivePress ❤️ <a href=\"%s\" target=\"_blank\">تقييمك</a> يهمّنا."
+
+msgid "%s / year"
+msgstr "%s / سنويًا"
+
+msgid "Save up to %s"
+msgstr "وفّر حتى %s"
+
+msgid "Set a regular expression pattern to validate the field value."
+msgstr "حدّد نمط تعبير نمطي للتحقق من قيمة الحقل."
+
+msgid "Check this option to match any selected choice rather than all choices at once."
+msgstr "فعّل هذا الخيار لمطابقة أي خيار محدد بدلًا من جميع الخيارات معًا."
+
+msgid "Color"
+msgstr "اللون"
+
+msgid "Check this option to load dropdown choices while typing instead of all at once."
+msgstr "فعّل هذا الخيار لتحميل خيارات القائمة المنسدلة أثناء الكتابة بدلًا من تحميلها كلها مرة واحدة."
+
+msgid "Load options dynamically"
+msgstr "تحميل الخيارات ديناميكيًا"
+
+msgid "Show"
+msgstr "عرض"
+
+msgid "Set the option display format."
+msgstr "حدّد تنسيق عرض الخيار."
+
+msgid "You can add fallback values for empty tokens, separated with %1$s from the token name and placed before the ending %2$s."
+msgstr "يمكنك إضافة قيم بديلة للرموز الفارغة، مفصولة بـ %1$s عن اسم الرمز وموضوعة قبل علامة %2$s الختامية."
+
+msgid "Check this option if you want this attribute to determine related listings."
+msgstr "فعّل هذا الخيار إذا أردت أن تحدد هذه الخاصية القوائم ذات الصلة."
+
+msgid "Include in related criteria"
+msgstr "التضمين في معايير القوائم ذات الصلة"
+
+msgctxt "attribute"
+msgid "Related"
+msgstr "ذات صلة"
+
+msgid "Choose an icon to include in the display format with the %icon% token."
+msgstr "اختر أيقونة لتضمينها في تنسيق العرض باستخدام الرمز %icon%."
+
+msgid "Choose an icon for this attribute to include in the display format with the %icon% token."
+msgstr "اختر أيقونة لهذه الخاصية لتضمينها في تنسيق العرض باستخدام الرمز %icon%."
+
+msgid "Check this option to enable a category-like page for each attribute option."
+msgstr "فعّل هذا الخيار لتفعيل صفحة شبيهة بصفحة الفئة لكل خيار من خيارات الخاصية."
+
+msgid "Create a page for each option"
+msgstr "إنشاء صفحة لكل خيار"
+
+msgid "Allow attaching images"
+msgstr "السماح بإرفاق الصور"
+
+msgid "Related Listing Criteria"
+msgstr "معايير القوائم ذات الصلة"
+
+msgid "Version"
+msgstr "الإصدار"
+
+msgid "Load More"
+msgstr "تحميل المزيد"
+
+msgid "Sorting"
+msgstr "الترتيب"
+
+msgid "Select the criteria used to determine which related listings are shown on the listing page."
+msgstr "اختر المعايير المستخدمة لتحديد القوائم ذات الصلة المعروضة في صفحة القائمة."
+
+msgid "Performance"
+msgstr "الأداء"
+
+msgid "Display online status for users"
+msgstr "عرض حالة الاتصال للمستخدمين"
+
+msgid "Last seen %s ago"
+msgstr "آخر ظهور منذ %s"
+
+msgid "Online"
+msgstr "متصل"
+
+msgid "Offline"
+msgstr "غير متصل"
+
+msgid "Default Sorting"
+msgstr "الترتيب الافتراضي"
+
+msgctxt "plural"
+msgid "Ternary"
+msgstr "ثلاثية"
+
+msgid "Allow users to delete their accounts"
+msgstr "السماح للمستخدمين بحذف حساباتهم"
+
+msgctxt "area"
+msgid "ternary"
+msgstr "ثلاثي"
+
+msgid "Enable gallery preview"
+msgstr "تفعيل معاينة المعرض"
+
+msgid "Check this option to sync the value with the vendor field of the same name."
+msgstr "فعّل هذا الخيار لمزامنة القيمة مع حقل المزوّد الذي يحمل الاسم نفسه."
+
+msgid "Sync with the vendor field"
+msgstr "المزامنة مع حقل المزوّد"
+
+msgctxt "attribute"
+msgid "Synced"
+msgstr "متزامن"
+
+msgid "No users found."
+msgstr "لم يُعثر على مستخدمين."
+
+msgid "Profile of %s"
+msgstr "الملف الشخصي لـ %s"
+
+msgid "Display profiles on the front-end"
+msgstr "عرض الملفات الشخصية في واجهة الموقع"
+
+msgctxt "user"
+msgid "Verified"
+msgstr "موثّق"
+
+msgid "Confirm the email verification"
+msgstr "تأكيد التحقق من البريد الإلكتروني"
+
+msgid "Are you a developer familiar with HivePress? Join the <a href=\"%s\" target=\"_blank\">HivePress Experts</a> program to regularly get new clients."
+msgstr "هل أنت مطوّر على دراية بـ HivePress؟ انضم إلى برنامج <a href=\"%s\" target=\"_blank\">خبراء HivePress</a> لتحصل على عملاء جدد بانتظام."
+
+msgid "Have you already launched this website? Please submit it to the <a href=\"%s\" target=\"_blank\">HivePress Showcase</a> to inspire others."
+msgstr "هل أطلقت هذا الموقع بالفعل؟ يُرجى إرساله إلى <a href=\"%s\" target=\"_blank\">معرض HivePress</a> لإلهام الآخرين."
+
+msgid "Allow uploading videos"
+msgstr "السماح برفع مقاطع الفيديو"
+
+msgid "Gallery"
+msgstr "المعرض"
+
+msgid "Select the country calling code displayed by default."
+msgstr "اختر رمز الاتصال الدولي المعروض افتراضيًا."
+
+msgid "Default Country"
+msgstr "الدولة الافتراضية"
+
+msgid "First Letter of First Name and Last Name"
+msgstr "الحرف الأول من الاسم الأول واسم العائلة"
+
+msgid "First Name and First Letter of Last Name"
+msgstr "الاسم الأول والحرف الأول من اسم العائلة"
+
+msgid "Share Usage Data"
+msgstr "مشاركة بيانات الاستخدام"
+
+msgid "Help us make HivePress better by sharing <a href=\"%s\" target=\"_blank\">non-sensitive usage data</a> or dismiss this notice to opt out."
+msgstr "ساعدنا في تحسين HivePress بمشاركة <a href=\"%s\" target=\"_blank\">بيانات استخدام غير حساسة</a>، أو أغلق هذا الإشعار لرفض المشاركة."
+
+msgid "Select countries to restrict the available calling codes."
+msgstr "اختر الدول لتقييد رموز الاتصال المتاحة."
+
+msgid "Countries"
+msgstr "الدول"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Check this option to allow tracking <a href=\"%s\" target=\"_blank\">non-sensitive usage data</a> and help us make HivePress better."
+msgstr "فعّل هذا الخيار للسماح بتتبع <a href=\"%s\" target=\"_blank\">بيانات استخدام غير حساسة</a> ومساعدتنا في تحسين HivePress."
+
+msgid "Allow usage tracking"
+msgstr "السماح بتتبع الاستخدام"
+
+msgid "Usage Tracking"
+msgstr "تتبع الاستخدام"
+
+msgid "Something went wrong."
+msgstr "حدث خطأ ما."
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Set the field name used for storing the attribute values."
+msgstr "حدّد اسم الحقل المستخدم لتخزين قيم الخاصية."
+
+msgid "Submit & Deactivate"
+msgstr "إرسال وإلغاء التفعيل"
+
+msgid "Extra details, e.g. conflicting themes, plugins, missing features or docs."
+msgstr "تفاصيل إضافية، مثل القوالب أو الإضافات المتعارضة أو الميزات أو الوثائق الناقصة."
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "The docs are not helpful"
+msgstr "الوثائق غير مفيدة"
+
+msgid "It conflicts with other plugins"
+msgstr "تتعارض مع إضافات أخرى"
+
+msgid "Poor integration with page builders"
+msgstr "تكامل ضعيف مع أدوات بناء الصفحات"
+
+msgid "The layout is too basic or broken"
+msgstr "التخطيط بسيط جدًا أو معطّل"
+
+msgid "It lacks the required features"
+msgstr "تفتقر إلى الميزات المطلوبة"
+
+msgid "Please help us improve by sharing the deactivation reason. Select \"Other\" to proceed without sharing."
+msgstr "يُرجى مساعدتنا على التحسين بمشاركة سبب إلغاء التفعيل. اختر \"أخرى\" للمتابعة دون مشاركة."
+
+msgid "Hi, %user_name%! Thank you for registering, now you can access website areas that require an account."
+msgstr "مرحبًا %user_name%! شكرًا لتسجيلك، يمكنك الآن الوصول إلى أقسام الموقع التي تتطلب حسابًا."
+
+msgid "Listing Category"
+msgstr "فئة القائمة"
+
+msgid "Please enter the license keys for purchased themes and extensions, each key on a new line."
+msgstr "يُرجى إدخال مفاتيح الترخيص للقوالب والإضافات المشتراة، كل مفتاح في سطر جديد."
+
+msgid "License Keys"
+msgstr "مفاتيح الترخيص"
+
+msgid "HivePress Store"
+msgstr "متجر HivePress"
+
+msgid "Deactivate %s"
+msgstr "إلغاء تفعيل %s"
+
+msgid "Page Description"
+msgstr "وصف الصفحة"
+
+msgid "Summary"
+msgstr "الملخص"
+
+msgid "Page Title"
+msgstr "عنوان الصفحة"
+
+msgctxt "plural"
+msgid "Related"
+msgstr "ذات صلة"
+
+msgctxt "plural"
+msgid "Secondary"
+msgstr "ثانوية"
+
+msgctxt "plural"
+msgid "Primary"
+msgstr "أساسية"
+
+msgid "Widgets"
+msgstr "الودجات"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Pagination"
+msgstr "ترقيم الصفحات"
+
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Message"
+msgstr "الرسالة"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "Toolbar"
+msgstr "شريط الأدوات"
+
+msgid "Result Count"
+msgstr "عدد النتائج"
+
+msgid "Sort Form"
+msgstr "نموذج الترتيب"
+
+msgid "Filter Form"
+msgstr "نموذج التصفية"
+
+msgid "Form"
+msgstr "النموذج"
+
+msgid "Pages"
+msgstr "الصفحات"
+
+msgid "Use lowercase letters, numbers, and underscores only."
+msgstr "استخدم الأحرف الإنجليزية الصغيرة والأرقام والشرطات السفلية فقط."
+
+msgid "Field Name"
+msgstr "اسم الحقل"
+
+msgid "Mark this user as verified"
+msgstr "وسم هذا المستخدم كموثّق"
+
+msgctxt "user"
+msgid "Unverified"
+msgstr "غير موثّق"
+
+msgid "Restrict access to the WordPress back-end"
+msgstr "تقييد الوصول إلى لوحة تحكم ووردبريس"
+
+msgid "Check this option to block the WordPress back-end access for regular users."
+msgstr "فعّل هذا الخيار لمنع المستخدمين العاديين من الوصول إلى لوحة تحكم ووردبريس."
+
+msgid "Security"
+msgstr "الأمان"
+
+msgid "Add Item"
+msgstr "إضافة عنصر"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Display categories instead of listings"
+msgstr "عرض الفئات بدلًا من القوائم"
+
+msgid "Display subcategories instead of listings"
+msgstr "عرض الفئات الفرعية بدلًا من القوائم"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Great start with HivePress! Check out our <a href=\"%1$s\">premium themes</a> and <a href=\"%2$s\">extensions</a> for more tailored design and functionality."
+msgstr "بداية رائعة مع HivePress! اطّلع على <a href=\"%1$s\">القوالب المميزة</a> و<a href=\"%2$s\">الإضافات</a> للحصول على تصميم ووظائف أكثر ملاءمة لموقعك."
+
+msgid "Protect files from direct access"
+msgstr "حماية الملفات من الوصول المباشر"
+
+msgctxt "attachment"
+msgid "Protected"
+msgstr "محمي"
+
+msgid "Allowed File Types"
+msgstr "أنواع الملفات المسموح بها"
+
+msgid "Allow file attachments"
+msgstr "السماح بالمرفقات"
+
+msgid "Attachments"
+msgstr "المرفقات"
+
+msgid "It's been more than 2 weeks since you installed HivePress, that's awesome! If you find it useful, please leave a review on <a href=\"%s\" target=\"_blank\">WordPress.org</a> to help us spread the word."
+msgstr "مرّ أكثر من أسبوعين على تثبيتك HivePress، هذا رائع! إذا وجدته مفيدًا، يُرجى ترك تقييم على <a href=\"%s\" target=\"_blank\">WordPress.org</a> لمساعدتنا في نشره."
+
+msgid "Recipient"
+msgstr "المستلم"
+
+msgid "Subject"
+msgstr "الموضوع"
+
+msgid "User Login Form"
+msgstr "نموذج تسجيل الدخول"
+
+msgid "User"
+msgstr "المستخدم"
+
+msgid "Event"
+msgstr "الحدث"
+
+msgid "No templates found."
+msgstr "لم يُعثر على نماذج."
+
+msgid "Search Templates"
+msgstr "البحث في النماذج"
+
+msgid "Edit Template"
+msgstr "تحرير النموذج"
+
+msgid "Add Template"
+msgstr "إضافة نموذج"
+
+msgctxt "template"
+msgid "Add New"
+msgstr "إضافة جديد"
+
+msgid "Template"
+msgstr "النموذج"
+
+msgid "Templates"
+msgstr "النماذج"
+
+msgid "No emails found."
+msgstr "لم يُعثر على رسائل بريد."
+
+msgid "Search Emails"
+msgstr "البحث في رسائل البريد"
+
+msgid "Edit Email"
+msgstr "تحرير رسالة البريد"
+
+msgid "Add Email"
+msgstr "إضافة رسالة بريد"
+
+msgctxt "email"
+msgid "Add New"
+msgstr "إضافة جديدة"
+
+msgid "Set the title display format to generate titles based on attributes."
+msgstr "حدّد تنسيق عرض العنوان لإنشاء العناوين استنادًا إلى الخصائص."
+
+msgid "A new vendor profile has been registered, click on the following link to view it: %vendor_url%"
+msgstr "تم تسجيل ملف مزوّد جديد، انقر على الرابط التالي لعرضه: %vendor_url%"
+
+msgid "Allow direct registration"
+msgstr "السماح بالتسجيل المباشر"
+
+msgid "Vendor Registered"
+msgstr "تم تسجيل مزوّد"
+
+msgid "Registered Users"
+msgstr "المستخدمون المسجلون"
+
+msgid "All Users"
+msgstr "جميع المستخدمين"
+
+msgid "Include in keyword search"
+msgstr "التضمين في البحث بالكلمات المفتاحية"
+
+msgctxt "attribute"
+msgid "Indexable"
+msgstr "قابل للفهرسة"
+
+msgctxt "attribute"
+msgid "Filterable"
+msgstr "قابل للتصفية"
+
+msgctxt "imperative"
+msgid "Complete Profile"
+msgstr "أكمل الملف الشخصي"
+
+msgid "Set the number of days after today to define the minimum date."
+msgstr "حدّد عدد الأيام بعد اليوم لتحديد أقل تاريخ."
+
+msgid "Date Offset"
+msgstr "إزاحة التاريخ"
+
+msgid "Bottom"
+msgstr "أسفل"
+
+msgid "Top"
+msgstr "أعلى"
+
+msgid "Right"
+msgstr "يمين"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "Left"
+msgstr "يسار"
+
+msgid "Crop Position"
+msgstr "موضع القص"
+
+msgid "Height"
+msgstr "الارتفاع"
+
+msgid "Width"
+msgstr "العرض"
+
+msgid "Price"
+msgstr "السعر"
+
+msgctxt "size"
+msgid "large"
+msgstr "كبير"
+
+msgid "Landscape size"
+msgstr "حجم أفقي"
+
+msgctxt "size"
+msgid "small"
+msgstr "صغير"
+
+msgid "Square size"
+msgstr "حجم مربع"
+
+msgid "Default Fields"
+msgstr "الحقول الافتراضية"
+
+msgid "Enable image zoom"
+msgstr "تفعيل تكبير الصورة"
+
+msgid "The current theme doesn't declare HivePress support, if you notice any styling issues please consider using one of the <a href=\"%s\">official themes</a> instead."
+msgstr "القالب الحالي لا يعلن دعمه لـ HivePress، إذا لاحظت أي مشاكل في التنسيق فيُرجى التفكير في استخدام أحد <a href=\"%s\">القوالب الرسمية</a> بدلًا منه."
+
+msgid "Reporting"
+msgstr "الإبلاغ"
+
+msgid "Display only verified vendors"
+msgstr "عرض المزوّدين الموثّقين فقط"
+
+msgid "Allow reporting listings"
+msgstr "السماح بالإبلاغ عن القوائم"
+
+msgid "Display only verified listings"
+msgstr "عرض القوائم الموثّقة فقط"
+
+msgid "Allow user registration"
+msgstr "السماح بتسجيل المستخدمين"
+
+msgid "Mark this vendor as verified"
+msgstr "وسم هذا المزوّد كموثّق"
+
+msgid "\"%s\" field contains too many values."
+msgstr "يحتوي الحقل \"%s\" على قيم كثيرة جدًا."
+
+msgctxt "vendor"
+msgid "Verified"
+msgstr "موثّق"
+
+msgid "Maximum Selection"
+msgstr "الحد الأقصى للاختيار"
+
+msgctxt "theme"
+msgid "Active"
+msgstr "مفعّل"
+
+msgid "Preview"
+msgstr "معاينة"
+
+msgid "Theme Details"
+msgstr "تفاصيل القالب"
+
+msgid "Themes"
+msgstr "القوالب"
+
+msgid "Thank you! Your email address has been verified and you can start using your account."
+msgstr "شكرًا لك! تم التحقق من بريدك الإلكتروني ويمكنك البدء في استخدام حسابك."
+
+msgid "Email Verified"
+msgstr "تم التحقق من البريد الإلكتروني"
+
+msgid "Hi, %user_name%! Please click on the following link to verify your email address: %email_verify_url%"
+msgstr "مرحبًا %user_name%! يُرجى النقر على الرابط التالي للتحقق من بريدك الإلكتروني: %email_verify_url%"
+
+msgid "This email is sent to users when email verification is required."
+msgstr "يُرسل هذا البريد إلى المستخدمين عندما يكون التحقق من البريد الإلكتروني مطلوبًا."
+
+msgid "Email Verification"
+msgstr "التحقق من البريد الإلكتروني"
+
+msgid "Require email address verification"
+msgstr "اشتراط التحقق من عنوان البريد الإلكتروني"
+
+msgid "Icon"
+msgstr "الأيقونة"
+
+msgid "File Types"
+msgstr "أنواع الملفات"
+
+msgid "Attachment"
+msgstr "المرفق"
+
+msgid "Allow setting time"
+msgstr "السماح بتحديد الوقت"
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "Search any of the selected options"
+msgstr "البحث بأي من الخيارات المحددة"
+
+msgid "Please check your email to activate your account."
+msgstr "يُرجى التحقق من بريدك الإلكتروني لتفعيل حسابك."
+
+msgid "Generate username from the email address"
+msgstr "إنشاء اسم المستخدم من عنوان البريد الإلكتروني"
+
+msgid "Unhide"
+msgstr "إظهار"
+
+msgid "Hide"
+msgstr "إخفاء"
+
+msgid "Vendor Attributes"
+msgstr "خصائص المزوّد"
+
+msgid "Listing Attributes"
+msgstr "خصائص القائمة"
+
+msgid "Manually approve changes"
+msgstr "الموافقة على التغييرات يدويًا"
+
+msgctxt "attribute"
+msgid "Moderated"
+msgstr "خاضع للإشراف"
+
+msgctxt "noun"
+msgid "Support"
+msgstr "الدعم"
+
+msgid "Docs"
+msgstr "الوثائق"
+
+msgctxt "extension"
+msgid "Active"
+msgstr "مفعّلة"
+
+msgid "Update"
+msgstr "تحديث"
+
+msgid "Install"
+msgstr "تثبيت"
+
+msgid "Purchase"
+msgstr "شراء"
+
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+msgid "User Name"
+msgstr "اسم المستخدم"
+
+msgctxt "noun"
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+msgid "Display vendors on the front-end"
+msgstr "عرض المزوّدين في واجهة الموقع"
+
+msgid "Authorization"
+msgstr "التفويض"
+
+msgid "Redirect URL"
+msgstr "رابط إعادة التوجيه"
+
+msgid "Client Secret"
+msgstr "المفتاح السري للعميل"
+
+msgid "Click to copy"
+msgstr "انقر للنسخ"
+
+msgid "Please set Google Client ID and Secret to proceed."
+msgstr "يُرجى تعيين معرّف العميل والمفتاح السري لـ Google للمتابعة."
+
+msgid "Revoke Access"
+msgstr "إلغاء الوصول"
+
+msgid "Grant Access"
+msgstr "منح الوصول"
+
+msgid "Set the number of days after which an expired listing is deleted."
+msgstr "حدّد عدد الأيام التي تُحذف بعدها القائمة المنتهية."
+
+msgid "User Registration Form"
+msgstr "نموذج تسجيل المستخدم"
+
+msgid "Choose a page that displays all vendors."
+msgstr "اختر صفحة تعرض جميع المزوّدين."
+
+msgid "Vendors per Page"
+msgstr "عدد المزوّدين في الصفحة"
+
+msgid "Vendors Page"
+msgstr "صفحة المزوّدين"
+
+msgid "Vendor Search Form"
+msgstr "نموذج البحث عن المزوّدين"
+
+msgid "Set a date on which the listing will lose featured status."
+msgstr "حدّد تاريخًا تفقد فيه القائمة صفة التمييز."
+
+msgid "Set a date on which the listing will expire."
+msgstr "حدّد تاريخًا تنتهي فيه صلاحية القائمة."
+
+msgid "Related Listings per Page"
+msgstr "عدد القوائم ذات الصلة في الصفحة"
+
+msgid "Thank you! Your listing \"%s\" has been renewed and will appear at the top of the page."
+msgstr "شكرًا لك! تم تجديد قائمتك \"%s\" وستظهر في أعلى الصفحة."
+
+msgid "Listing Renewed"
+msgstr "تم تجديد القائمة"
+
+msgid "Renew Listing"
+msgstr "تجديد القائمة"
+
+msgid "Related Listings"
+msgstr "قوائم ذات صلة"
+
+msgctxt "sort order"
+msgid "Date Registered"
+msgstr "تاريخ التسجيل"
+
+msgid "Storage Period"
+msgstr "مدة الاحتفاظ"
+
+msgid "Storage"
+msgstr "التخزين"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Expiration Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Featuring Date"
+msgstr "تاريخ التمييز"
+
+msgid "Hi, %user_name%! Your listing \"%listing_title%\" has expired, click on the following link to renew it: %listing_url%"
+msgstr "مرحبًا %user_name%! انتهت صلاحية قائمتك \"%listing_title%\"، انقر على الرابط التالي لتجديدها: %listing_url%"
+
+msgctxt "field"
+msgid "Embed"
+msgstr "تضمين"
+
+msgid "Regex Pattern"
+msgstr "نمط التعبير النمطي"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Edit"
+msgstr "تحرير"
+
+msgctxt "imperative"
+msgid "Add Details"
+msgstr "أضف التفاصيل"
+
+msgctxt "imperative"
+msgid "Select Category"
+msgstr "اختر الفئة"
+
+msgctxt "sort order"
+msgid "Random"
+msgstr "عشوائي"
+
+msgctxt "sort order"
+msgid "Title"
+msgstr "العنوان"
+
+msgctxt "sort order"
+msgid "Date Added"
+msgstr "تاريخ الإضافة"
+
+msgctxt "sort order"
+msgid "Item Count"
+msgstr "عدد العناصر"
+
+msgctxt "sort order"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "sort"
+msgid "Order"
+msgstr "الترتيب"
+
+msgctxt "quantity"
+msgid "Number"
+msgstr "العدد"
+
+msgctxt "quantity"
+msgid "Columns"
+msgstr "الأعمدة"
+
+msgctxt "listing"
+msgid "Pending"
+msgstr "قيد المراجعة"
+
+msgctxt "listing"
+msgid "Hidden"
+msgstr "مخفية"
+
+msgid "This email is sent to users when a password reset is requested."
+msgstr "يُرسل هذا البريد إلى المستخدمين عند طلب إعادة تعيين كلمة المرور."
+
+msgid "This email is sent to users after registration."
+msgstr "يُرسل هذا البريد إلى المستخدمين بعد التسجيل."
+
+msgid "This email is sent to users when listing is expired."
+msgstr "يُرسل هذا البريد إلى المستخدمين عند انتهاء صلاحية القائمة."
+
+msgid "This email is sent to users when listing is rejected."
+msgstr "يُرسل هذا البريد إلى المستخدمين عند رفض القائمة."
+
+msgid "This email is sent to users when listing is approved."
+msgstr "يُرسل هذا البريد إلى المستخدمين عند الموافقة على القائمة."
+
+msgid "Search Categories"
+msgstr "البحث في الفئات"
+
+msgid "Parent Category"
+msgstr "الفئة الأم"
+
+msgid "View Category"
+msgstr "عرض الفئة"
+
+msgid "Update Category"
+msgstr "تحديث الفئة"
+
+msgid "Edit Category"
+msgstr "تحرير الفئة"
+
+msgid "Add Category"
+msgstr "إضافة فئة"
+
+msgid "Categories"
+msgstr "الفئات"
+
+msgid "Add Vendor"
+msgstr "إضافة مزوّد"
+
+msgid "Make listings featured"
+msgstr "تمييز القوائم"
+
+msgid "Listing Expiration"
+msgstr "انتهاء صلاحية القوائم"
+
+msgid "View Listings"
+msgstr "عرض القوائم"
+
+msgid "Featured Listings"
+msgstr "القوائم المميزة"
+
+msgid "Featuring of Listings"
+msgstr "تمييز القوائم"
+
+msgid "%s extension is incompatible with the current HivePress version, please update HivePress or deactivate it."
+msgstr "إضافة %s غير متوافقة مع إصدار HivePress الحالي، يُرجى تحديث HivePress أو إلغاء تفعيلها."
+
+msgid "The following tokens are available: %s."
+msgstr "الرموز التالية متاحة: %s."
+
+msgid "%s Product"
+msgstr "منتج %s"
+
+msgid "App ID"
+msgstr "معرّف التطبيق"
+
+msgid "Client ID"
+msgstr "معرّف العميل"
+
+msgid "API Key"
+msgstr "مفتاح API"
+
+msgid "Free"
+msgstr "مجاني"
+
+msgctxt "vendor"
+msgid "Add New"
+msgstr "إضافة جديد"
+
+msgid "Add Attribute"
+msgstr "إضافة خاصية"
+
+msgctxt "attribute"
+msgid "Add New"
+msgstr "إضافة جديدة"
+
+msgctxt "listing"
+msgid "Add New"
+msgstr "إضافة جديدة"
+
+msgctxt "sort priority"
+msgid "Order"
+msgstr "الأولوية"
+
+msgid "Set the attribute display format."
+msgstr "حدّد تنسيق عرض الخاصية."
+
+msgid "Page"
+msgstr "الصفحة"
+
+msgctxt "area"
+msgid "secondary"
+msgstr "ثانوية"
+
+msgctxt "area"
+msgid "primary"
+msgstr "أساسية"
+
+msgid "Block"
+msgstr "الكتلة"
+
+msgctxt "noun"
+msgid "Display"
+msgstr "العرض"
+
+msgid "Display as a sorting option"
+msgstr "العرض كخيار للترتيب"
+
+msgctxt "attribute"
+msgid "Sortable"
+msgstr "قابل للترتيب"
+
+msgctxt "attribute"
+msgid "Searchable"
+msgstr "قابل للبحث"
+
+msgctxt "noun"
+msgid "Search"
+msgstr "البحث"
+
+msgctxt "attribute"
+msgid "Editable"
+msgstr "قابل للتحرير"
+
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+msgid "Changes have been saved."
+msgstr "تم حفظ التغييرات."
+
+msgid "\"%s\" field is required."
+msgstr "الحقل \"%s\" مطلوب."
+
+msgctxt "field"
+msgid "optional"
+msgstr "اختياري"
+
+msgctxt "field"
+msgid "Required"
+msgstr "مطلوب"
+
+msgid "\"%s\" field contains an invalid value."
+msgstr "يحتوي الحقل \"%s\" على قيمة غير صالحة."
+
+msgctxt "selection"
+msgid "Multiple"
+msgstr "متعدد"
+
+msgctxt "field"
+msgid "Select"
+msgstr "اختيار"
+
+msgid "Allow HTML formatting"
+msgstr "السماح بتنسيق HTML"
+
+msgid "Formatting"
+msgstr "التنسيق"
+
+msgid "Radio Buttons"
+msgstr "أزرار اختيار"
+
+msgctxt "quantity"
+msgid "Decimals"
+msgstr "المنازل العشرية"
+
+msgctxt "plural"
+msgid "Installed"
+msgstr "المثبتة"
+
+msgctxt "plural"
+msgid "All"
+msgstr "الكل"
+
+msgctxt "listing"
+msgid "Verified"
+msgstr "موثّقة"
+
+msgctxt "listing"
+msgid "Featured"
+msgstr "مميّزة"
+
+msgid "I agree to the <a href=\"%s\" target=\"_blank\">terms and conditions</a>"
+msgstr "أوافق على <a href=\"%s\" target=\"_blank\">الشروط والأحكام</a>"
+
+msgctxt "field"
+msgid "requires review"
+msgstr "يتطلب مراجعة"
+
+msgid "No options found."
+msgstr "لم يُعثر على خيارات."
+
+msgid "Search Options"
+msgstr "البحث في الخيارات"
+
+msgid "Parent Option"
+msgstr "الخيار الأب"
+
+msgid "Update Option"
+msgstr "تحديث الخيار"
+
+msgid "Edit Option"
+msgstr "تحرير الخيار"
+
+msgid "Add Option"
+msgstr "إضافة خيار"
+
+msgid "Listing \"%listing_title%\" %listing_url% has been updated with the following details: %listing_attributes%."
+msgstr "تم تحديث القائمة \"%listing_title%\" %listing_url% بالتفاصيل التالية: %listing_attributes%."
+
+msgid "\"%1$s\" can't be later than %2$s."
+msgstr "لا يمكن أن يكون \"%1$s\" بعد %2$s."
+
+msgid "\"%1$s\" can't be earlier than %2$s."
+msgstr "لا يمكن أن يكون \"%1$s\" قبل %2$s."
+
+msgid "Maximum Date"
+msgstr "أقصى تاريخ"
+
+msgid "Minimum Date"
+msgstr "أدنى تاريخ"
+
+msgid "Date Range"
+msgstr "نطاق التاريخ"
+
+msgid "Display only featured listings"
+msgstr "عرض القوائم المميزة فقط"
+
+msgid "Edit Options"
+msgstr "تحرير الخيارات"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Please provide details that will help us verify that this listing violates the terms of service."
+msgstr "يُرجى تقديم تفاصيل تساعدنا في التحقق من أن هذه القائمة تنتهك شروط الخدمة."
+
+msgid "Add Listing"
+msgstr "أضف قائمة"
+
+msgid "Mark this listing as verified"
+msgstr "وسم هذه القائمة كموثّقة"
+
+msgid "Set the number of days after which a listing expires."
+msgstr "حدّد عدد الأيام التي تنتهي بعدها صلاحية القائمة."
+
+msgid "Expiration Period"
+msgstr "مدة الصلاحية"
+
+msgid "Expiration"
+msgstr "انتهاء الصلاحية"
+
+msgid "Allow submitting new listings"
+msgstr "السماح بإرسال قوائم جديدة"
+
+msgid "Featured Listings per Page"
+msgstr "عدد القوائم المميزة في الصفحة"
+
+msgid "Regular Listings per Page"
+msgstr "عدد القوائم العادية في الصفحة"
+
+msgid "Options"
+msgstr "الخيارات"
+
+msgid "URL"
+msgstr "الرابط"
+
+msgid "Listing Expired"
+msgstr "انتهت صلاحية القائمة"
+
+msgid "Multipurpose directory, listing & classifieds plugin."
+msgstr "إضافة متعددة الأغراض للأدلة والقوائم والإعلانات المبوبة."
+
+msgid "Extensions"
+msgstr "الإضافات"
+
+msgid "Listing Search Form"
+msgstr "نموذج البحث عن القوائم"
+
+msgid "Password reset key is expired or invalid."
+msgstr "مفتاح إعادة تعيين كلمة المرور منتهي الصلاحية أو غير صالح."
+
+msgid "Only up to %s files can be uploaded."
+msgstr "يمكن رفع %s ملفات كحد أقصى."
+
+msgid "No vendors found."
+msgstr "لم يُعثر على مزوّدين."
+
+msgid "Search Vendors"
+msgstr "البحث في المزوّدين"
+
+msgid "View Vendor"
+msgstr "عرض المزوّد"
+
+msgid "Edit Vendor"
+msgstr "تحرير المزوّد"
+
+msgid "Vendor"
+msgstr "المزوّد"
+
+msgid "Vendors"
+msgstr "المزوّدون"
+
+msgid "Display in the filter form"
+msgstr "العرض في نموذج التصفية"
+
+msgid "Display in the search form"
+msgstr "العرض في نموذج البحث"
+
+msgid "Field Type"
+msgstr "نوع الحقل"
+
+msgid "Allow front-end editing"
+msgstr "السماح بالتحرير من واجهة الموقع"
+
+msgid "Editing"
+msgstr "التحرير"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "No"
+msgstr "لا"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "Make this field required"
+msgstr "جعل هذا الحقل مطلوبًا"
+
+msgid "\"%1$s\" can't be longer than %2$s characters."
+msgstr "لا يمكن أن يتجاوز طول \"%1$s\" %2$s حرفًا."
+
+msgid "\"%1$s\" should be at least %2$s characters long."
+msgstr "يجب ألا يقل طول \"%1$s\" عن %2$s أحرف."
+
+msgid "Maximum Length"
+msgstr "الحد الأقصى للطول"
+
+msgid "Minimum Length"
+msgstr "الحد الأدنى للطول"
+
+msgid "Maximum Value"
+msgstr "القيمة القصوى"
+
+msgid "Minimum Value"
+msgstr "القيمة الدنيا"
+
+msgid "Placeholder"
+msgstr "نص توضيحي"
+
+msgid "Textarea"
+msgstr "مربع نص"
+
+msgid "Caption"
+msgstr "التسمية التوضيحية"
+
+msgid "Select Files"
+msgstr "اختر الملفات"
+
+msgid "\"%1$s\" can't be greater than %2$s."
+msgstr "لا يمكن أن يكون \"%1$s\" أكبر من %2$s."
+
+msgid "\"%1$s\" can't be lower than %2$s."
+msgstr "لا يمكن أن يكون \"%1$s\" أقل من %2$s."
+
+msgid "Number Range"
+msgstr "نطاق الأرقام"
+
+msgid "Allow multiple selection"
+msgstr "السماح بالاختيار المتعدد"
+
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
+msgstr "عذرًا، لا توجد نتائج تطابق كلمات البحث. يُرجى المحاولة مرة أخرى بكلمات مختلفة."
+
+msgid "Nothing found"
+msgstr "لم يُعثر على شيء"
+
+msgid "%s Extensions"
+msgstr "إضافات %s"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Listing Categories"
+msgstr "فئات القوائم"
+
+msgid "Make this listing featured"
+msgstr "تمييز هذه القائمة"
+
+msgid "Version %s"
+msgstr "الإصدار %s"
+
+msgid "Activate"
+msgstr "تفعيل"
+
+msgid "https://hivepress.io/"
+msgstr "https://hivepress.io/"
+
+msgid "HivePress"
+msgstr "HivePress"
+
+msgid "Member since %s"
+msgstr "عضو منذ %s"
+
+msgid "Listings by %s"
+msgstr "قوائم %s"
+
+msgid "Please enter your password below to permanently delete your account."
+msgstr "يُرجى إدخال كلمة المرور أدناه لحذف حسابك نهائيًا."
+
+msgid "Please enter a new password below."
+msgstr "يُرجى إدخال كلمة مرور جديدة أدناه."
+
+msgid "Please enter your username or email address, you will receive a link to create a new password via email."
+msgstr "يُرجى إدخال اسم المستخدم أو البريد الإلكتروني، وستصلك رسالة برابط لإنشاء كلمة مرور جديدة."
+
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+msgid "Forgot password?"
+msgstr "نسيت كلمة المرور؟"
+
+msgid "Don't have an account yet?"
+msgstr "ليس لديك حساب بعد؟"
+
+msgid "My Account"
+msgstr "حسابي"
+
+msgid "Sign Out"
+msgstr "تسجيل الخروج"
+
+msgid "Change Category"
+msgstr "تغيير الفئة"
+
+msgid "Return to My Account"
+msgstr "العودة إلى حسابي"
+
+msgid "Thank you! Your listing \"%s\" has been submitted and will be reviewed as soon as possible."
+msgstr "شكرًا لك! تم إرسال قائمتك \"%s\" وستتم مراجعتها في أقرب وقت ممكن."
+
+msgid "View"
+msgstr "عرض"
+
+msgid "No listings found."
+msgstr "لم يُعثر على قوائم."
+
+msgid "Are you sure you want to permanently delete this listing?"
+msgstr "هل أنت متأكد من حذف هذه القائمة نهائيًا؟"
+
+msgid "Added on %s"
+msgstr "أُضيفت في %s"
+
+msgid "No categories found."
+msgstr "لم يُعثر على فئات."
+
+msgid "%s Listing"
+msgid_plural "%s Listings"
+msgstr[0] "لا توجد قوائم"
+msgstr[1] "قائمة واحدة"
+msgstr[2] "قائمتان"
+msgstr[3] "%s قوائم"
+msgstr[4] "%s قائمة"
+msgstr[5] "%s قائمة"
+
+msgid "Listing has been reported."
+msgstr "تم الإبلاغ عن القائمة."
+
+msgid "Report Listing"
+msgstr "الإبلاغ عن القائمة"
+
+msgid "Delete Listing"
+msgstr "حذف القائمة"
+
+msgid "Select Images"
+msgstr "اختر الصور"
+
+msgid "Images"
+msgstr "الصور"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "Submit Listing"
+msgstr "إرسال القائمة"
+
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Keywords"
+msgstr "الكلمات المفتاحية"
+
+msgid "Image"
+msgstr "الصورة"
+
+msgid "Choose the template areas where you want to display this attribute."
+msgstr "اختر مناطق النموذج التي تريد عرض هذه الخاصية فيها."
+
+msgid "Areas"
+msgstr "المناطق"
+
+msgid "Format"
+msgstr "التنسيق"
+
+msgid "Checkboxes"
+msgstr "مربعات اختيار"
+
+msgid "Checkbox"
+msgstr "مربع اختيار"
+
+msgid "Number"
+msgstr "رقم"
+
+msgid "Text"
+msgstr "نص"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "No attributes found."
+msgstr "لم يُعثر على خصائص."
+
+msgid "Search Attributes"
+msgstr "البحث في الخصائص"
+
+msgid "Edit Attribute"
+msgstr "تحرير الخاصية"
+
+msgid "Attribute"
+msgstr "الخاصية"
+
+msgid "Attributes"
+msgstr "الخصائص"
+
+msgid "Search Listings"
+msgstr "البحث في القوائم"
+
+msgid "All Listings"
+msgstr "جميع القوائم"
+
+msgid "View Listing"
+msgstr "عرض القائمة"
+
+msgid "Edit Listing"
+msgstr "تحرير القائمة"
+
+msgid "Listing"
+msgstr "القائمة"
+
+msgid "Listing \"%listing_title%\" %listing_url% has been reported with the following details: %report_details%"
+msgstr "تم الإبلاغ عن القائمة \"%listing_title%\" %listing_url% بالتفاصيل التالية: %report_details%"
+
+msgid "Listing Reported"
+msgstr "تم الإبلاغ عن قائمة"
+
+msgid "Listing Updated"
+msgstr "تم تحديث القائمة"
+
+msgid "A new listing \"%listing_title%\" has been submitted, click on the following link to view it: %listing_url%"
+msgstr "تم إرسال قائمة جديدة \"%listing_title%\"، انقر على الرابط التالي لعرضها: %listing_url%"
+
+msgid "Listing Submitted"
+msgstr "تم إرسال القائمة"
+
+msgid "Hi, %user_name%! Unfortunately, your listing \"%listing_title%\" has been rejected."
+msgstr "مرحبًا %user_name%! للأسف، تم رفض قائمتك \"%listing_title%\"."
+
+msgid "Listing Rejected"
+msgstr "تم رفض القائمة"
+
+msgid "Hi, %user_name%! Your listing \"%listing_title%\" has been approved, click on the following link to view it: %listing_url%"
+msgstr "مرحبًا %user_name%! تمت الموافقة على قائمتك \"%listing_title%\"، انقر على الرابط التالي لعرضها: %listing_url%"
+
+msgid "Listing Approved"
+msgstr "تمت الموافقة على القائمة"
+
+msgid "Manually approve new listings"
+msgstr "الموافقة على القوائم الجديدة يدويًا"
+
+msgid "Moderation"
+msgstr "الإشراف"
+
+msgid "Choose a page with terms that user has to accept before submitting a new listing."
+msgstr "اختر صفحة تحتوي على الشروط التي يجب على المستخدم قبولها قبل إرسال قائمة جديدة."
+
+msgid "Submission Terms Page"
+msgstr "صفحة شروط الإرسال"
+
+msgid "Submission"
+msgstr "الإرسال"
+
+msgid "Listings Page Display"
+msgstr "عرض صفحة القوائم"
+
+msgid "Choose a page that displays all listings."
+msgstr "اختر صفحة تعرض جميع القوائم."
+
+msgid "Listings Page"
+msgstr "صفحة القوائم"
+
+msgid "Listings"
+msgstr "القوائم"
+
+msgid "Delete Account"
+msgstr "حذف الحساب"
+
+msgid "Update Settings"
+msgstr "تحديث الإعدادات"
+
+msgid "Current Password"
+msgstr "كلمة المرور الحالية"
+
+msgid "Profile Info"
+msgstr "معلومات الملف الشخصي"
+
+msgid "Last Name"
+msgstr "اسم العائلة"
+
+msgid "First Name"
+msgstr "الاسم الأول"
+
+msgid "Select Image"
+msgstr "اختر صورة"
+
+msgid "Profile Image"
+msgstr "صورة الملف الشخصي"
+
+msgid "New Password"
+msgstr "كلمة المرور الجديدة"
+
+msgid "Send Email"
+msgstr "إرسال البريد"
+
+msgid "Password reset email has been sent."
+msgstr "تم إرسال بريد إعادة تعيين كلمة المرور."
+
+msgid "Reset Password"
+msgstr "إعادة تعيين كلمة المرور"
+
+msgid "Sign In"
+msgstr "تسجيل الدخول"
+
+msgid "Username or Email"
+msgstr "اسم المستخدم أو البريد الإلكتروني"
+
+msgid "Login User"
+msgstr "تسجيل دخول المستخدم"
+
+msgid "Register"
+msgstr "إنشاء حساب"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Register User"
+msgstr "تسجيل المستخدم"
+
+msgid "Registration Complete"
+msgstr "اكتمل التسجيل"
+
+msgid "Hi, %user_name%! Please click on the following link to set a new password: %password_reset_url%"
+msgstr "مرحبًا %user_name%! يُرجى النقر على الرابط التالي لتعيين كلمة مرور جديدة: %password_reset_url%"
+
+msgid "Password Reset"
+msgstr "إعادة تعيين كلمة المرور"
+
+msgid "User Registered"
+msgstr "تم تسجيل مستخدم"
+
+msgid "Emails"
+msgstr "رسائل البريد"
+
+msgid "Choose a page with terms that user has to accept before registering."
+msgstr "اختر صفحة تحتوي على الشروط التي يجب على المستخدم قبولها قبل التسجيل."
+
+msgid "Registration Terms Page"
+msgstr "صفحة شروط التسجيل"
+
+msgid "Registration"
+msgstr "التسجيل"
+
+msgid "Users"
+msgstr "المستخدمون"
+
+msgid "Protected Forms"
+msgstr "النماذج المحمية"
+
+msgid "Secret Key"
+msgstr "المفتاح السري"
+
+msgid "Site Key"
+msgstr "مفتاح الموقع"
+
+msgid "Integrations"
+msgstr "التكاملات"
+
+msgid "Password is incorrect."
+msgstr "كلمة المرور غير صحيحة."
+
+msgid "Current password is incorrect."
+msgstr "كلمة المرور الحالية غير صحيحة."
+
+msgid "Current password is required."
+msgstr "كلمة المرور الحالية مطلوبة."
+
+msgid "Password reset link is expired or invalid."
+msgstr "رابط إعادة تعيين كلمة المرور منتهي الصلاحية أو غير صالح."
+
+msgid "User with this username doesn't exist."
+msgstr "لا يوجد مستخدم بهذا الاسم."
+
+msgid "User with this email doesn't exist."
+msgstr "لا يوجد مستخدم بهذا البريد الإلكتروني."
+
+msgid "Username or password is incorrect."
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة."
+
+msgid "This email is already registered."
+msgstr "هذا البريد الإلكتروني مسجّل بالفعل."
+
+msgid "This username is already in use."
+msgstr "اسم المستخدم هذا مستخدم بالفعل."
+
+msgid "Username contains invalid characters."
+msgstr "يحتوي اسم المستخدم على أحرف غير صالحة."
+
+msgid "Showing %1$s-%2$s of %3$s results"
+msgstr "عرض %1$s-%2$s من %3$s نتيجة"
+
+msgid "Only %s files are allowed."
+msgstr "يُسمح بملفات %s فقط."
+
+msgid "Select File"
+msgstr "اختر ملفًا"
+
+msgid "Max"
+msgstr "الأقصى"
+
+msgid "Min"
+msgstr "الأدنى"
+
+msgid "Submit"
+msgstr "إرسال"
+
+msgid "Captcha is invalid."
+msgstr "رمز التحقق غير صالح."
+
+msgid "Category"
+msgstr "الفئة"
+
+msgid "All Categories"
+msgstr "جميع الفئات"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "View Profile"
+msgstr "عرض الملف الشخصي"
