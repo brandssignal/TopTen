@@ -7,16 +7,35 @@ on:
 
 jobs:
   deploy:
+    name: Deploy to ${{ matrix.site }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false  # one site failing doesn't stop the other
+      matrix:
+        include:
+          - site: topten.brandssignal.com
+            secret_prefix: ''          # FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+          - site: tenoram.com
+            secret_prefix: TENORAM_    # TENORAM_FTP_SERVER, TENORAM_FTP_USERNAME, TENORAM_FTP_PASSWORD
+    env:
+      FTP_SERVER: ${{ secrets[format('{0}FTP_SERVER', matrix.secret_prefix)] }}
+      FTP_USERNAME: ${{ secrets[format('{0}FTP_USERNAME', matrix.secret_prefix)] }}
+      FTP_PASSWORD: ${{ secrets[format('{0}FTP_PASSWORD', matrix.secret_prefix)] }}
     steps:
+      - name: Skip if FTP details are not saved yet
+        if: env.FTP_SERVER == ''
+        run: echo "::notice::No FTP secrets for ${{ matrix.site }} (${{ matrix.secret_prefix }}FTP_SERVER). Skipping this site."
+
       - uses: actions/checkout@v4
+        if: env.FTP_SERVER != ''
 
       - name: Upload theme via FTP
+        if: env.FTP_SERVER != ''
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          server: ${{ env.FTP_SERVER }}
+          username: ${{ env.FTP_USERNAME }}
+          password: ${{ env.FTP_PASSWORD }}
           server-dir: ./
           exclude: |
             **/.git*
