@@ -40,8 +40,23 @@ jobs:
           SITE: ${{ matrix.site }}
           TLS: ${{ matrix.protocol == 'ftps' && '--ssl-reqd --insecure' || '' }}
         run: |
-          # shellcheck disable=SC2086
-          if ! listing=$(curl --silent --show-error --max-time 60 $TLS --user "$FTP_USERNAME:$FTP_PASSWORD" --list-only "ftp://$FTP_SERVER/"); then
+          list() {
+            # shellcheck disable=SC2086
+            curl --silent --show-error --connect-timeout 20 --max-time 45 $TLS "$@" \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" --list-only "ftp://$FTP_SERVER/"
+          }
+          # Try extended passive mode, then classic passive mode (some servers hang on one), twice.
+          listing=""; ok=""
+          for attempt in 1 2; do
+            for mode in "" "--disable-epsv"; do
+              if listing=$(list $mode 2>"$RUNNER_TEMP/ftp-error"); then ok=1; break 2; fi
+              echo "Listing attempt $attempt ${mode:-(EPSV)} failed: $(cat "$RUNNER_TEMP/ftp-error")"
+            done
+            sleep 10
+          done
+          if [ -z "$ok" ]; then
+            echo "Connection details of the last attempt:"
+            list --disable-epsv --verbose 2>&1 | grep -E '^[*<>]' | grep -viE 'PASS|USER' || true
             echo "::error::Could not list the FTP folder for $SITE; not uploading."
             exit 1
           fi
