@@ -926,3 +926,7 @@ msgstr "إزالة هذه الباقات"
 #: inc/seed/plans.php
 msgid "Arabic"
 msgstr "العربية"
+
+#: inc/listing-language.php
+msgid "TopTen could not install the listing language helper, so English listing pages may show in Arabic. WordPress cannot write this file:"
+msgstr "تعذّر على TopTen تثبيت أداة لغة القوائم، لذا قد تظهر صفحات القوائم الإنجليزية بالعربية. لا يستطيع ووردبريس الكتابة إلى هذا الملف:"

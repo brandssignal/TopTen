@@ -37,6 +37,9 @@ require_once get_stylesheet_directory() . '/inc/listing-access.php';
 // The [topten_pricing] page: plan cards, what's included, how it works, FAQ.
 require_once get_stylesheet_directory() . '/inc/pricing-page.php';
 
+// Keeps the visitor's language (Polylang) on listing, vendor and category pages.
+require_once get_stylesheet_directory() . '/inc/listing-language.php';
+
 // Arabic title, description and location for listings (fields on the listing, shown when the site is in Arabic).
 require_once get_stylesheet_directory() . '/inc/listing-ar.php';
 
