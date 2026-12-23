@@ -885,3 +885,7 @@ msgstr ""
 #: inc/seed/plans.php
 msgid "Arabic"
 msgstr ""
+
+#: inc/listing-language.php
+msgid "TopTen could not install the listing language helper, so English listing pages may show in Arabic. WordPress cannot write this file:"
+msgstr ""
